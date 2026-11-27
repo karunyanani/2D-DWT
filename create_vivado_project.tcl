@@ -5,8 +5,11 @@
 # Target Device: Xilinx Artix-7 xc7a100tcsg324-1
 # ==============================================================================
 
-# 1. Base Directory - using DOS 8.3 short path (FINALY~1) to avoid space issues in Tcl
-set script_dir "C:/Users/KARUNYA/OneDrive/Desktop/FINALY~1"
+# 1. Base Directory - Automatically detect script location so it works on any computer/clone
+set script_dir [file normalize [file dirname [info script]]]
+if {$script_dir eq "" || $script_dir eq "."} {
+    set script_dir [file normalize [pwd]]
+}
 
 set proj_name "DWT_2D_VLSI_Project"
 set proj_dir  "$script_dir/vivado_project"

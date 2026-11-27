@@ -20,7 +20,65 @@ Based on the research paper:
 
 ---
 
-## 📌 Project Overview
+## ⚡ Quick Start: Running the Cloned Repository
+
+Clone the repository and choose any execution flow below:
+
+```bash
+git clone https://github.com/karunyanani/2D-DWT.git
+cd 2D-DWT
+```
+
+### Option A: Launch Interactive Streamlit Web Demo (1-Click)
+- **Windows:** Double-click `run_demo.bat` (or run in terminal):
+  ```cmd
+  pip install -r requirements.txt
+  streamlit run app.py
+  ```
+- **Linux / macOS / WSL:** Run:
+  ```bash
+  chmod +x run_demo.sh
+  ./run_demo.sh
+  ```
+*Opens an interactive graphical browser dashboard to upload any image, compute 3-level DWT subbands (LL, LH, HL, HH), inspect energy distributions, compute bit-true PSNR, and visualize reconstructed outputs in real time.*
+
+---
+
+### Option B: Run 7-Stage RTL Behavioral Test Suite (1-Click)
+- **Windows:** Double-click `run_tests.bat` (or run in terminal):
+  ```cmd
+  python test_rtl_behavioral.py
+  ```
+*Executes all 7 behavioral tests without requiring Vivado (Booth arithmetic accuracy, 1D filter lifting, Transpose ping-pong memory, Level-1 2-D DWT, 3-level critically sampled output counts, MATLAB bit-exact match, and 51-bit RAM packing).*
+
+---
+
+### Option C: Run MATLAB Benchmark & Evaluation Suite
+1. Launch **MATLAB**.
+2. Set the working directory to `matlab/` (or add to path).
+3. In the MATLAB Command Window, execute:
+   ```matlab
+   run_all_matlab
+   ```
+*Runs both `compare_and_evaluate.m` and `evaluate_multiple_images.m`, computing bit-true PSNR (>40 dB paper benchmark) and saving high-resolution 4-panel subband and error heatmaps.*
+
+---
+
+### Option D: Open & Synthesize in Xilinx Vivado (FPGA Hardware Flow)
+- **Automatic GUI Launcher:** Double-click `open_vivado.bat` (automatically detects Vivado installation and configures project).
+- **Direct Project Open:** Open `vivado_project/DWT_2D_VLSI_Project.xpr` in Vivado 2018.2 or newer.
+- **TCL Headless Script:** In Vivado TCL console or terminal:
+  ```cmd
+  vivado -mode batch -source syn/run_synth_vivado.tcl
+  ```
+- **Recreate Project from Scratch:**
+  ```cmd
+  vivado -mode batch -source create_vivado_project.tcl
+  ```
+
+---
+
+## 📌 Project Overview & Key Architectural Contributions
 
 The Discrete Wavelet Transform (DWT) is a foundational algorithm in contemporary image and video compression standards (JPEG 2000, medical imaging, high-resolution surveillance, and aerospace telemetry). Conventional 2-D DWT architectures face severe hardware bottlenecks:
 1. **High Hardware Complexity:** Heavy reliance on power- and area-hungry embedded DSP multipliers.
@@ -37,61 +95,66 @@ This project implements the state-of-the-art **IEEE TVLSI 2025** architecture fe
 ## 📁 Repository Structure
 
 ```
-final-year-prj/
-├── rtl/                          # Fully synthesizable Verilog-2001 source files
-│   ├── adu.v                     # Antisymmetric Data Unit (boundary extension)
-│   ├── booth_submodules.v        # Multiplierless Booth constant multipliers A-F
-│   ├── filter_computation_module.v # Pipelined 1-D DWT lifting computation unit
-│   ├── line_buffer_ram.v         # 51N-bit packed dual-port line buffer memory
-│   ├── transpose_module.v        # Ping-pong matrix transposition memory
-│   ├── dwt_2d_level1.v           # Level-1 2-D DWT engine (LL1, LH1, HL1, HH1)
-│   ├── dwt_2d_top_3level.v       # Complete 3-level pyramidal DWT cascade
-│   ├── idwt_submodules.v         # Inverse DWT reconstruction submodules
-│   └── idwt_2d_top.v             # Complete 2-D Inverse DWT reconstruction
+2D-DWT/
+├── rtl/                                  # Synthesizable Verilog RTL (9 core hardware modules)
+│   ├── dwt_2d_top_3level.v               # 3-level top pyramidal cascade
+│   ├── dwt_2d_level1.v                   # Level 1 rotating line buffer & FCM coordinator
+│   ├── filter_computation_module.v       # 1-D FCM implementing Eq. (2a)-(2h) & 51-bit RAM
+│   ├── booth_submodules.v                # Multiplierless Booth Submodules A to F (0 DSP)
+│   ├── transpose_module.v                # Ping-pong block transpose memory
+│   ├── line_buffer_ram.v                 # 51-bit dual-port synchronous line buffer
+│   ├── adu.v                             # Arithmetic Data Unit with folding logic
+│   ├── idwt_2d_top.v                     # Synthesizable 2-D IDWT reconstruction
+│   └── idwt_submodules.v                 # Table VI inverse Booth multiplier submodules
 │
-├── tb/                           # Self-checking Verilog testbenches
-│   ├── tb_dwt_2d_level1.v        # Testbench for Level-1 DWT
-│   ├── tb_dwt_2d_3level.v        # Testbench for 3-Level pyramidal DWT cascade
-│   └── tb_booth_submodules.v     # Unit testbench for Booth multipliers
+├── tb/                                   # Verilog Self-Checking Testbenches
+│   ├── tb_dwt_2d_3level.v                # Top-level 3-level behavioral testbench
+│   ├── tb_dwt_2d_level1.v                # Single-level verification testbench
+│   ├── tb_booth_submodules.v             # Exhaustive mathematical stimulus testbench
+│   └── verify_hardware_flow.py           # Automated simulation verification script
 │
-├── vivado_project/               # Xilinx Vivado 2018.2 Project files
-│   ├── DWT_2D_VLSI_Project.xpr   # Vivado project configuration
-│   ├── dwt_constraints.xdc       # Timing constraints (Basys 3 100 MHz / 232 MHz Fmax)
-│   └── ...                       # Synthesis and implementation runs
+├── matlab/                               # Complete MATLAB Simulation & Benchmark Suite
+│   ├── dwt2_paper_fixed.m                # Proposed Booth fixed-point 2-D DWT model
+│   ├── dwt2_cdf97_ref.m                  # Floating-point CDF 9/7 reference model
+│   ├── idwt2_cdf97_ref.m                 # Inverse reconstruction model
+│   ├── compare_and_evaluate.m            # Single-image MSE/PSNR (>40 dB) evaluator
+│   ├── evaluate_multiple_images.m        # Multi-image automated benchmark suite
+│   ├── run_all_matlab.m                  # Master batch runner
+│   └── images/                           # Diverse benchmark test images
 │
-├── python/                       # Python reference models, test suite & scripts
-│   ├── gold_cdf97_model.py       # Bit-accurate floating & fixed-point CDF 9/7 model
-│   ├── compare_models.py         # PSNR/MSE comparison across test images
-│   ├── create_benchmark_dataset.py # Standard benchmark test image generator
-│   ├── test_3level_cascade.py    # Cycle-accurate 3-level verification script
-│   ├── generate_comprehensive_report.py # 18-page comprehensive report generator
-│   └── build_pptx.py             # Seminar presentation generator script
+├── test_data/                            # Hardware Simulation Vectors & Benchmark Data
+│   ├── image_input_512x512.hex           # Test stimulus vectors
+│   ├── expected_LL1.hex & expected_LL3.hex# Golden reference output vectors
+│   └── images/                           # Test images (Barbara, Cameraman, Lena, etc.)
 │
-├── matlab/                       # Golden bit-true MATLAB simulation environment
-│   ├── run_all_evaluations.m     # Master evaluation script across all test cases
-│   ├── dwt2d_cdf97_gold.m        # 2D DWT floating-point golden model
-│   ├── dwt2d_booth_approx.m      # Bit-true Booth approximation model
-│   └── images/                   # Sample benchmark images
+├── vivado_project/                       # Vivado Project Files
+│   ├── DWT_2D_VLSI_Project.xpr           # Vivado project file
+│   ├── dwt_constraints.xdc               # Timing constraints (100 MHz, WNS = +3.368 ns)
+│   └── tb_dwt_2d_3level_behav.wcfg       # Simulation waveform configuration
 │
-├── doc/                          # Documentation, reports, and figures
-│   ├── Final_Year_Project_Report_Batch19_Comprehensive.docx # Master 18-page Word report
-│   ├── FINAL_YEAR_PROJECT_REPORT.md # Markdown version of the final project report
-│   ├── PROJECT_REPORT.md         # Synchronized comprehensive report
-│   ├── cameraman_3level_dwt_subbands.jpg # Fig 1: Cameraman 3-level DWT subbands
-│   ├── vivado_waveform_expo.png  # Fig 2: Vivado behavioral waveform bursts
-│   ├── benchmark_gallery.png     # Fig 3: 5-image visual reconstruction gallery
-│   ├── dwt_comparison_results.png# Fig 4: PSNR quality comparison curves
-│   ├── vivado_device_floorplan.jpg# Fig 5: Basys 3 placed logic floorplan
-│   ├── vivado_timing_summary_met.jpg # Fig 6: Timing summary (WNS = +3.368 ns)
-│   └── vivado_utilization_chart.png # Fig 7: Resource utilization & power dashboard
+├── python/                               # Functional Python Models
+│   ├── gold_cdf97_model.py               # Golden reference model (imported by app.py)
+│   ├── generate_test_vectors.py          # Generates .hex vectors for RTL simulation
+│   ├── compare_models.py                 # Algorithmic validation model
+│   ├── create_benchmark_dataset.py       # Benchmark dataset generator
+│   └── plot_benchmark_gallery.py         # Visual gallery plotter
 │
-├── Final_Year_Project_Report_Batch19_Comprehensive.docx # Root Word Report (Batch 19)
-├── Final_Year_Project_Report_Batch19_Updated.docx       # Synchronized Word Report
-├── Final_Year_Project_Report_Batch19.docx               # Primary Word Report
-├── Batch-19_Updated.pptx         # Official 18-slide presentation deck
-├── test_rtl_behavioral.py        # Automated 7-test Python verification suite
-├── create_vivado_project.tcl     # Script to recreate Vivado project from scratch
-└── open_vivado.bat               # One-click batch launcher for Vivado
+├── app.py                                # Streamlit interactive web demo application
+├── test_rtl_behavioral.py                # Standalone 7-stage Python RTL behavioral tester
+├── requirements.txt                      # Python dependencies list
+├── run_demo.bat & run_demo.sh            # 1-Click web demo launchers
+├── run_tests.bat                         # 1-Click test suite launcher
+├── open_vivado.bat                       # 1-Click Vivado project launcher
+├── create_vivado_project.tcl             # Recreate Vivado project from scratch
+├── sim/run_rtl_sim.bat                   # 1-click batch simulation script
+├── syn/run_synth_vivado.tcl              # 1-click Vivado synthesis TCL script
+│
+├── MATLAB_Code_Line_by_Line_Explanation.pdf  # Comprehensive line-by-line MATLAB PDF (8 pages)
+├── RTL_and_TB_Code_Line_by_Line_Explanation.pdf# Comprehensive line-by-line RTL/TB PDF (12 pages)
+├── Final_Year_Project_Report_Batch19.docx# Master 20.8-page project report document
+├── Batch-19_Updated.pptx                 # Project presentation deck
+├── README.md                             # Comprehensive project documentation
+└── .gitignore                            # Clean Git ignore rules
 ```
 
 ---
@@ -133,29 +196,3 @@ Target 2: **Xilinx Artix-7 100T** (`xc7a100tcsg324-1`)
    [`doc/vivado_timing_summary_met.jpg`](doc/vivado_timing_summary_met.jpg)
 7. **Fig. 7: Vivado Utilization & On-Chip Power Dashboard**  
    [`doc/vivado_utilization_chart.png`](doc/vivado_utilization_chart.png)
-
----
-
-## 🚀 How to Run the Project
-
-### 1. Run Automated 7-Test Python Verification Suite
-```bash
-python test_rtl_behavioral.py
-```
-*Executes all 7 behavioral tests (Booth multiplier accuracy, 1D filter lifting, Transpose memory, Level-1 2-D DWT, 3-level critically sampled output counts, MATLAB bit-exact match, and 51-bit RAM packing).*
-
-### 2. Launch the Interactive Project Web Demo
-```bash
-streamlit run app.py
-```
-*Opens an interactive graphical browser dashboard to upload any image, visualize the multi-level subbands ($LL, LH, HL, HH$), inspect PSNR, and compare reconstructed images.*
-
-### 3. Open in Xilinx Vivado GUI
-- Double-click `open_vivado.bat` or open `vivado_project/DWT_2D_VLSI_Project.xpr` directly in Vivado.
-- In the Flow Navigator, click **Open Implemented Design** to inspect the routed layout, timing summary, and power analysis reports.
-
-### 4. Regenerate Comprehensive 18-Page Project Report
-```bash
-python python/generate_comprehensive_report.py
-```
-*Compiles the complete 18.4-page formal academic report with preliminary pages and IEEE Transactions format into `Final_Year_Project_Report_Batch19_Comprehensive.docx`.*

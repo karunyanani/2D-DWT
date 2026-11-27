@@ -8,10 +8,19 @@ echo =========================================================================
 echo   COMPILING 2-D DWT VERILOG RTL SOURCES USING VIVADO XVLOG
 echo =========================================================================
 
-REM Setup Vivado environment if available
-if exist "C:\Xilinx\Vivado\2018.2\settings64.bat" (
-    call "C:\Xilinx\Vivado\2018.2\settings64.bat"
+cd /d "%~dp0\.."
+
+REM Setup Vivado environment dynamically if xvlog is not already in PATH
+where xvlog >nul 2>nul
+if %errorlevel% neq 0 (
+    for /d %%V in (C:\Xilinx\Vivado\20* D:\Xilinx\Vivado\20* E:\Xilinx\Vivado\20*) do (
+        if exist "%%V\settings64.bat" (
+            call "%%V\settings64.bat"
+            goto :XVLOG_READY
+        )
+    )
 )
+:XVLOG_READY
 
 echo [1/4] Compiling RTL Building Blocks...
 xvlog rtl\adu.v rtl\booth_submodules.v rtl\line_buffer_ram.v

@@ -1,0 +1,8 @@
+# Area-Efficient VLSI 2-D DWT Project Dependencies
+numpy>=1.21.0
+opencv-python>=4.5.0
+matplotlib>=3.3.0
+streamlit>=1.24.0
+pillow>=8.0.0
+reportlab>=3.6.0
+python-docx>=0.8.11

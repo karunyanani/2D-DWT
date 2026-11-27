@@ -5,12 +5,15 @@
 # Device: Xilinx Artix-7 (xc7a100tcsg324-1) / Zynq-7000 (xc7z020clg484-1)
 # ==============================================================================
 
-# Determine base directory
+# Determine base directory automatically
 set script_path [file normalize [info script]]
-if {$script_path ne ""} {
+if {$script_path ne "" && [file exists [file dirname [file dirname $script_path]]/rtl]} {
     set base_dir [file dirname [file dirname $script_path]]
 } else {
-    set base_dir "C:/Users/KARUNYA/OneDrive/Desktop/final year prj"
+    set base_dir [file normalize [pwd]]
+    if {![file exists "$base_dir/rtl"] && [file exists "[file dirname $base_dir]/rtl"]} {
+        set base_dir [file dirname $base_dir]
+    }
 }
 
 set part "xc7a100tcsg324-1"
