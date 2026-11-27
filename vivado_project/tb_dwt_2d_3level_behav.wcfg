@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_dwt_2d_3level_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_dwt_2d_3level" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0fs"></ZoomStartTime>
+      <ZoomEndTime time="15325000000fs"></ZoomEndTime>
+      <Cursor1Time time="15325000000fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="144"></NameColumnWidth>
+      <ValueColumnWidth column_width="67"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="24" />
+   <wvobject fp_name="/tb_dwt_2d_3level/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/rst_n" type="logic">
+      <obj_property name="ElementShortName">rst_n</obj_property>
+      <obj_property name="ObjectShortName">rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/pixel_in" type="array">
+      <obj_property name="ElementShortName">pixel_in[15:0]</obj_property>
+      <obj_property name="ObjectShortName">pixel_in[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/pixel_valid" type="logic">
+      <obj_property name="ElementShortName">pixel_valid</obj_property>
+      <obj_property name="ObjectShortName">pixel_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/LH1" type="array">
+      <obj_property name="ElementShortName">LH1[17:0]</obj_property>
+      <obj_property name="ObjectShortName">LH1[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/HL1" type="array">
+      <obj_property name="ElementShortName">HL1[17:0]</obj_property>
+      <obj_property name="ObjectShortName">HL1[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/HH1" type="array">
+      <obj_property name="ElementShortName">HH1[17:0]</obj_property>
+      <obj_property name="ObjectShortName">HH1[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/valid1" type="logic">
+      <obj_property name="ElementShortName">valid1</obj_property>
+      <obj_property name="ObjectShortName">valid1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/LH2" type="array">
+      <obj_property name="ElementShortName">LH2[17:0]</obj_property>
+      <obj_property name="ObjectShortName">LH2[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/HL2" type="array">
+      <obj_property name="ElementShortName">HL2[17:0]</obj_property>
+      <obj_property name="ObjectShortName">HL2[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/HH2" type="array">
+      <obj_property name="ElementShortName">HH2[17:0]</obj_property>
+      <obj_property name="ObjectShortName">HH2[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/valid2" type="logic">
+      <obj_property name="ElementShortName">valid2</obj_property>
+      <obj_property name="ObjectShortName">valid2</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/LL3" type="array">
+      <obj_property name="ElementShortName">LL3[17:0]</obj_property>
+      <obj_property name="ObjectShortName">LL3[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/LH3" type="array">
+      <obj_property name="ElementShortName">LH3[17:0]</obj_property>
+      <obj_property name="ObjectShortName">LH3[17:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/HL3" type="array">
+      <obj_property name="ElementShortName">HL3[17:0]</obj_property>
+      <obj_property name="ObjectShortName">HL3[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/HH3" type="array">
+      <obj_property name="ElementShortName">HH3[17:0]</obj_property>
+      <obj_property name="ObjectShortName">HH3[17:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/valid3" type="logic">
+      <obj_property name="ElementShortName">valid3</obj_property>
+      <obj_property name="ObjectShortName">valid3</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/busy" type="logic">
+      <obj_property name="ElementShortName">busy</obj_property>
+      <obj_property name="ObjectShortName">busy</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/r" type="array">
+      <obj_property name="ElementShortName">r[31:0]</obj_property>
+      <obj_property name="ObjectShortName">r[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/c" type="array">
+      <obj_property name="ElementShortName">c[31:0]</obj_property>
+      <obj_property name="ObjectShortName">c[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/PIXEL_WIDTH" type="array">
+      <obj_property name="ElementShortName">PIXEL_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PIXEL_WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/DATA_WIDTH" type="array">
+      <obj_property name="ElementShortName">DATA_WIDTH[31:0]</obj_property>
+      <obj_property name="ObjectShortName">DATA_WIDTH[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_dwt_2d_3level/TEST_N" type="array">
+      <obj_property name="ElementShortName">TEST_N[31:0]</obj_property>
+      <obj_property name="ObjectShortName">TEST_N[31:0]</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,2562 @@
+1292IEEETRANSACTIONSONVERYLARGESCALEINTEGRATION\(VLSI\SYSTEMS,VOL.33,NO.5,MAY2025
+AnArea-Ef\002cientVLSIArchitecturefor
+High-ThroughputComputation
+ofthe2-DDWT
+YuzhouDai
+,WeiZhang
+,LinShi,QitaoLi
+,ZhuolunWu
+,andYanyanLiu
+\227Inthisarticle,anarea-ef\002cientVLSIarchitecture
+schemeforhigh-throughputcomputationofthe2-Ddiscrete
+wavelettransform\(DWT\isproposed,effectivelyappliedinthe
+contextofaircraftcargoholdscenes.Theproposedarchitec-
+tureaimstoreducecomputationandstorageresourceswhile
+maintainingtheDWT-IDWTreconstructedimagequalityforthe
+1292)-21986(IEEE)-350(TRANSA)40(CTIONS)-350(ON)-350(VER)65(Y)-350(LARGE)-350(SCALE)-350(INTEGRA)111(TION)-350(\(VLSI\))-350(SYSTEMS,)-350(V)40(OL.)-350(33,)-350(NO.)-350(5,)-350(MA)105(Y)-350(2025)]TJ /T1_0 23.91 Tf 57.351 -42.114 Td [(An)-350(Area-Ef)25(\002cient)-350(VLSI)-350(Architecture)-350(for)]TJ 48.717 -27.896 Td [(High-Throughput)-350(Computation)]TJ 68.394 -27.895 Td [(of)-350(the)-350(2-D)-350(D)30(WT)]TJ /T1_0 10.959 Tf -104.989 -21.42 Td [(Y)111(uzhou)-350(Dai)]TJ ET q 1 0 0 1 171.572 639.53 cm 0 0 1 rg 0 0 1 RG /T1_0 10.959 Tf /Fm0 Do Q BT 179.671 636.541 Td [(,)-350(W)80(ei)-350(Zhang)]TJ ET q 1 0 0 1 235.463 639.53 cm 0 0 1 rg 0 0 1 RG /T1_0 10.959 Tf /Fm0 Do Q BT 243.562 636.541 Td [(,)-350(Lin)-350(Shi,)-350(Qitao)-349.999(Li)]TJ ET q 1 0 0 1 328.318 639.53 cm 0 0 1 rg 0 0 1 RG /T1_0 10.959 Tf /Fm0 Do Q BT 336.418 636.541 Td [(,)-350(Zhuolun)-350(W)50(u)]TJ ET q 1 0 0 1 399.245 639.53 cm 0 0 1 rg 0 0 1 RG /T1_0 10.959 Tf /Fm0 Do Q BT 407.345 636.541 Td [(,)-350(and)-350(Y)100(an)15.002(yan)-349.999(Liu)]TJ ET q 1 0 0 1 485.459 639.53 cm 0 0 1 rg 0 0 1 RG /T1_0 10.959 Tf /Fm0 Do Q BT /T1_1 8.966 Tf 58.922 612.304 Td (Abstract
+basedonthe\003ippingarchitecturehavebeenmodi\002edtoreduce
+RAMstoragebitwidth.Bytransformingthecoef\002cientsofthe
+formulaintohardware-friendlyvalues,therequiredmultiplica-
+tionoperationsaresplitintotwostagesofaddition.Onthis
+basis,apipelinedarchitectureisconstructedtosetthecritical
+pathdelay\(CPD\ofthearchitecturetobeclosetothedelayofa
+singleadder,
+,therebyachievingahighthroughput.Compared
+toexistingarchitecturesintheresearch\002eld,theproposed
+single-level2-DDWTarchitectureachievesresourcesavings
+onthe\002eld-programmablegatearray\(FPGA\platformwhile
+ensuringgoodimagereconstructionquality.Theadvantagesof
+themultilevel2-DDWTareevenmorepronounced.Inthe
+simulationresultsontheapplication-speci\002cintegratedcircuit
+based)-368.001(on)-368.001(the)-367.996(\003ipping)-368.007(ar)18.001(chitectur)18.001(e)-366.992(ha)24.993(v)10.004(e)-368.007(been)-367.996(modi\002ed)-367.996(to)-368.007(r)18.001(educe)]TJ 0 -9.962 TD [(RAM)-401(storage)-402(bit)-401(width.)-401(By)-402.001(transf)25.004(orming)-401.008(the)-400.997(coef\002cients)-402.001(of)-400.997(the)]TJ 0 -9.963 TD [(f)25(ormula)-411(into)-411(hard)15(war)18.001(e-friendly)-411.001(v)10(alues,)-411(the)-411(r)18.001(equir)18.001(ed)-411.001(multiplica-)]TJ T* [(tion)-533(operations)-533(ar)18.001(e)-534.005(split)-533.001(into)-533.001(tw)10.004(o)-533.001(stages)-533.001(of)-533.994(addition.)-533.001(On)-533.001(this)]TJ 0 -9.962 TD [(basis,)-445.999(a)-445(pipelined)-445.999(ar)18.001(chitectur)18.001(e)-445.998(is)-445.006(constructed)-445.998(to)-445.998(set)-445.006(the)-445.998(critical)]TJ 0 -9.963 TD [(path)-311(delay)-311(\(CPD\))-311(of)-310(the)-311.006(ar)18.001(chitectur)18.001(e)-310.994(to)-311.006(be)-310.994(close)-311.006(to)-310.002(the)-310.994(delay)-311(of)-311(a)]TJ T* [(single)-288(adder)92(,)]TJ /T1_1 8.966 Tf 51.202 0 Td (T
+a
+\(ASIC\platform,theproposedarchitecturereducescomputation
+timebyatleast35.54%whileachievingahigherlevelof
+decomposition,decreasesthearea\226delayproduct\(ADP\byat
+least25.41%,andsavesasigni\002cantamountofenergyperimage
+\(EPI\Furthermore,theproposedfoldedarchitectureachieves
+closeto100%hardwareutilizationef\002ciency\(HUE\inmultilevel
+2-DDWTcomputations.
+IndexTerms
+\227Discretewavelettransform\(DWT\imagepro-
+cessing,parallelcomputationarchitecture,pipelinearchitecture,
+VLSIarchitecture.
+I.I
+NTRODUCTION
+itsinitialproposalbyMallat
+,thediscrete
+wavelettransform\(DWT\hasfoundextensiveapplica-
+tionacrossvarious\002elds,whichcandecomposeasignal
+\(ASIC\))-309(pl)1(atf)25(orm,)-309(the)-309(pr)18.001(oposed)-308(ar)18.001(chitectur)18.001(e)-308.998(r)18.001(educes)-308.005(computation)]TJ T* [(time)-668.001(by)-668.001(at)-668.005(least)-667.994(35.54%)-668.001(while)-668.001(achie)15(ving)-668.001(a)-668.005(higher)-667.994(le)15(v)10.004(el)-668.005(of)]TJ 0 -9.962 TD [(decomposition,)-512(decr)18.001(eases)-512(the)-512(ar)18.001(ea\226delay)-513(pr)18.001(oduct)-512(\(ADP\))-512(by)-512(at)]TJ 0 -9.963 TD [(least)-288(25.41%,)-288(and)-287.997(sa)24.993(v)10.004(es)-287.997(a)-288.009(signi\002cant)-286.994(amount)-287.997(of)-288.009(ener)10.004(gy)-287.997(per)-287.997(image)]TJ T* [(\(EPI\).)-493.001(Furthermor)18.001(e,)-494(the)-493.001(pr)18.001(oposed)-493.001(f)25(olded)-494(ar)18.001(chitectur)18.001(e)-492.996(achie)14.989(v)10.004(es)]TJ 0 -9.962 TD [(close)-285(to)-286(100%)-285(hard)15(war)18.001(e)-284.997(utilization)-285.008(ef\002ciency)-286.001(\(HUE\))-284.997(in)-284.997(multile)15(v)10.004(el)]TJ 0 -9.963 TD [(2-D)-375(D)40(WT)-375(computations.)]TJ /T1_1 8.966 Tf 9.963 -15.501 Td [(Index)-368.001(T)92(erms)]TJ /T1_2 8.966 Tf [(\227)-167.001(Discr)18.001(ete)-366.992(wa)24.993(v)10.004(elet)-367.996(transf)24.993(orm)-367.996(\(D)39.994(WT\),)-366.992(image)-368.007(pr)18.001(o-)]TJ -9.963 -9.963 Td [(cessing,)-364.996(parallel)-365.007(computation)-364.996(ar)18.001(chitectur)18.001(e,)-365.007(pipeline)-364.996(ar)18.001(chitectur)18.001(e,)]TJ T* [(VLSI)-375(ar)18.001(chitectur)18.001(e.)]TJ /T1_0 9.963 Tf 86.656 -27.252 Td [(I)-50(.)-550(I)]TJ /T1_0 7.97 Tf 15.601 0 Td [(N)-62.001(T)-61.001(R)-21.995(O)-62.007(D)-61.994(U)-61.003(C)-62.001(T)-61.001(I)-61.994(O)-62.007(N)]TJ /T1_2 28.497 Tf 1.025 0 0 1.025 48.959 262.352 Tm (S
+INCE
+its)-631(initial)-631(proposal)-629.996(by)-631(Mallat)]TJ 0 0 1 rg 134.366 0 Td ([1]
+intosubsignalswithdifferentfrequenciesandresolutionsto
+extractusefulinformation.Insignalprocessing,itplaysa
+vitalroleintaskssuchasnoisereduction,featureextrac-
+tion,andtime\226frequencyanalysis.Intherealmofimage
+Received11September2024;revised18December2024and9January
+2025;accepted11January2025.Dateofpublication27January2025;date
+ofcurrentversion28April2025.ThisworkwassupportedbytheTianjinKey
+LaboratoryofAviationFireProtectionSystem\(OpenFund\underProject
+\(Correspondingauthor:YanyanLiu.\
+YuzhouDai,WeiZhang,QitaoLi,andZhuolunWuarewiththeSchool
+ofMicroelectronics,TianjinUniversity,Tianjin300072,China\(e-mail:
+daiyuzhou@tju.edu.cn;tjuzhangwei@tju.edu.cn;2022232022@tju.edu.cn;
+into)-437.004(subsignals)-437.998(with)-436.994(dif)24.993(ferent)-436.994(frequencies)-437.998(and)-437.004(resolutions)-437.004(to)]TJ T* [(e)14.996(xtract)-527.001(useful)-527.995(information.)-527.001(In)-527.001(signal)-527.001(processing,)-527.995(it)-527.001(plays)-527.001(a)]TJ T* [(vital)-528.005(role)-526.991(in)-528.005(tasks)-527.001(such)-527.995(as)-527.001(noise)-528.005(reduction,)-527.995(feature)-527.001(e)14.996(xtrac-)]TJ T* [(tion,)-576.004(and)-575.994(time\226frequenc)14.996(y)-575.994(analysis.)-576.004(In)-576.004(the)-575.994(realm)-576.004(of)-575.994(image)]TJ /T1_0 7.97 Tf 6.476 -18.866 Td [(Recei)24.993(v)15.006(ed)-443.006(11)-441.99(September)-443.006(2024;)-442.002(re)25.006(vised)-443.006(18)-441.99(December)-443.006(2024)-442.002(and)-442.994(9)-443.006(January)]TJ -6.476 -8.966 Td [(2025;)-372.003(accepted)-372.003(11)-370.999(January)-371.991(2025.)-372.003(Date)-370.999(of)-372.003(publication)-372.003(27)-371.991(January)-370.999(2025;)-372.003(date)]TJ 0 -8.966 TD [(of)-272.004(current)-271.001(v)15.006(ersion)-272.004(28)-271.992(April)-271.001(2025.)-272.004(This)-271.001(w)10(ork)-272.004(w)10(as)-271.992(supported)-271.001(by)-272.004(the)-271.001(T)35.006(ianjin)-272.004(K)25.006(e)14.994(y)]TJ 0 -8.967 TD [(Laboratory)-459.003(of)-459.995(A)74.002(viation)-459.003(Fire)-459.003(Protection)-459.003(System)-458.991(\(Open)-460.007(Fund\))-458.991(under)-459.003(Project)]TJ 0 -8.966 TD (FH2024-KF02.
+\(Corr)37.001(esponding)-349.996(author:)-350.008(Y)92.006(anyan)-350.008(Liu.\))]TJ /T1_0 7.97 Tf -45.242 -8.966 Td [(Y)111.002(uzhou)-413.006(Dai,)-413.998(W)79.999(ei)-412.994(Zhang,)-414.01(Qitao)-412.994(Li,)-412.994(and)-414.01(Zhuolun)-412.994(W)49.999(u)-413.006(are)-413.998(with)-412.994(the)-413.998(School)]TJ -6.476 -8.967 Td [(of)-680.005(Microelectronics,)-679.992(T)34.993(ianjin)-679.992(Uni)24.993(v)15.006(ersity)64.993(,)-680.996(T)34.993(ianjin)-679.992(300072,)-680.005(China)-680.005(\(e-mail:)]TJ T* [(daiyuzhou@tju.edu.cn;)-1008.997(tjuzhangwei@tju.edu.cn;)-1008.006(2022232022@tju.edu.cn;)]TJ T* (lunsang@tju.edu.cn\).
+Tianjin300000,China\(e-mail:linshi@tju.edu.cn\
+YanyanLiuiswiththeCollegeofElectronicInformationandOptical
+Engineering,NankaiUniversity,Tianjin300071,China\(e-mail:lyytianjin@
+DigitalObjectIdenti\002er10.1109/TVLSI.2025.3529690
+compression,DWTcapturesbothglobalstructuresandlocal
+details,enablingsuperiorcompressionratioswhilepreserv-
+ingessentialvisualinformation.VLSIimplementationof
+DWTprovidespowerfultoolsforreal-timesignalprocessing
+andhigh-performancecomputation,makingitindispensable
+innumerousapplicationsanddrivingtheadvancementand
+widespreadadoptionofdigitalsignal-processingtechnologies.
+Numerousresearchershaveexploredresourceandcomputa-
+tionalef\002ciencyinVLSIimplementationsofDWT,andthese
+architecturesincludebothconvolution-basedandlifting-based
+architectures.Intherealmofconvolution-basedarchitectures,
+ChakrabortyandBanerjee
+T)34.993(ianjin)-349.996(300000,)-349.996(China)-349.996(\(e-mail:)-350.008(linshi@tju.edu.cn\).)]TJ 6.476 -8.967 Td [(Y)99.999(an)15.006(yan)-543.005(Liu)-543.996(is)-543.005(with)-543.005(the)-542.992(Colle)14.994(ge)-543.996(of)-543.005(Electronic)-542.992(Information)-543.005(and)-543.996(Optical)]TJ -6.476 -8.966 Td [(Engineering,)-385.002(Nankai)-385.002(Uni)25.997(v)14.002(ers)1.004(ity)65.006(,)-385.002(T)34.993(ianjin)-385.002(300071,)-385.002(China)-383.998(\(e-mail:)-385.002(lyytianjin@)]TJ T* (nankai.edu.cn\).
+Digital)-349.996(Object)-350.008(Identi\002er)-349.996(10.1109/TVLSI.2025.3529690)]TJ /T1_0 9.963 Tf 256.538 552.927 Td [(compression,)-394.997(D)29.992(WT)-393.994(captures)-394.997(both)-394.004(global)-394.997(structures)-395.007(and)-393.994(local)]TJ 0 -11.955 TD [(details,)-474.003(enabling)-474.003(superior)-473.993(compression)-472.999(ratios)-474.003(while)-474.003(preserv-)]TJ 0 -11.956 TD [(ing)-631(essential)-629.996(visual)-631(information.)-631(VLSI)-630.006(implementation)-631(of)]TJ 0 -11.955 TD [(D)30.002(WT)-365.005(pro)15.006(vides)-364.001(po)24.993(werful)-364.995(tools)-364.001(for)-364.995(real-time)-365.005(signal)-364.001(processing)]TJ T* [(and)-468(high-performance)-469.004(computation,)-468(making)-468.994(it)-468(indispensable)]TJ T* [(in)-488.999(numerous)-488.005(applications)-488.999(and)-487.995(dri)24.993(ving)-488.999(the)-488.999(adv)25.004(ancement)-488.005(and)]TJ T* [(widespread)-290.998(adoption)-290.005(of)-290.998(digital)-290.998(signal-processi)1.004(ng)-291.008(technologies.)]TJ 9.963 -11.955 Td [(Numerous)-265.001(researchers)-265.995(ha)19.995(v)14.996(e)-264.991(e)14.996(xplored)-265.001(resource)-265.995(and)-265.001(computa-)]TJ -9.963 -11.956 Td [(tional)-325.005(ef)25.004(\002cienc)15.006(y)-324.002(in)-325.005(VLSI)-324.995(implementati)0.994(o)-0.994(ns)-324.002(of)-324.995(D)29.992(WT)74.007(,)-324.002(and)-325.005(these)]TJ T* [(architectures)-308.002(include)-308.996(both)-308.002(con)40(v)19.995(olution-based)-308.996(and)-308.002(lifting-based)]TJ T* [(architectures.)-330.998(In)-332.002(the)-332.002(realm)-330.998(of)-332.002(con)40(v)20.005(olution-based)-331.008(architectures,)]TJ T* [(Chakraborty)-391.996(and)-392.006(Banerjee)]TJ 0 0 1 rg 111.312 0 Td ([2]
+havedesignedaconvolutional
+DWTpipelinedstructureusingadistributedalgorithm\(DA\
+toenhancesystemthroughput.However,thereconstructed
+imagequalityisnothigh.Tausifetal.
+haveintroduced
+anovelhorizontalslidingwindow\(HSW\scanningmethod
+forpixelscanninginthevertical\002lterarea\(VFA\toreduce
+memoryrequirements,buttheoverlapofimagerowshas
+increasedcomputationalcomplexity.Additionally,Tausifetal.
+haveproposedanFrWF-basedarchitecturethathasthe
+samespeci\002citiesas
+.George
+haveproposedavertical-
+FrWF\(V-FrWF\architecture,butthereisalsotheproblem
+oflongcalculationtimes.Intermsoflifting-basedarchitec-
+tures,BasiriandBharadwaja
+haveutilizedrecon\002gurable
+ha)19.995(v)15.006(e)-391.996(designed)-392.006(a)-391.996(con)40(v)19.995(olutional)]TJ -126.844 -11.955 Td [(D)30.002(WT)-415.002(pipelined)-415.002(structure)-415.002(using)-413.998(a)-415.002(distrib)20.005(uted)-415.002(algorithm)-415.002(\(D)40(A\))]TJ T* [(to)-552.004(enhance)-551.001(system)-551.994(throughput.)-552.004(Ho)25.004(we)25.004(v)14.996(er)40(,)-551.001(the)-551.994(reconstructed)]TJ 0 -12.12 TD [(image)-453.998(quality)-453.998(is)-454.008(not)-453.998(high.)-453.998(T)79.999(ausif)-453.998(et)-453.998(al.)]TJ 0 0 1 rg 169.324 0 Td ([3]
+ha)20.005(v)14.996(e)-453.998(introduced)]TJ -185.464 -11.955 Td [(a)-448.999(no)14.996(v)15.006(el)-450.003(horizontal)-448.999(sliding)-450.003(windo)25.004(w)-448.999(\(HSW\))-450.003(scanning)-448.999(method)]TJ 0 -11.955 TD [(for)-391.996(pix)14.996(el)-391.996(scanning)-392.006(in)-391.996(the)-393(v)14.996(ertical)-391.996(\002lter)-392.006(area)-391.996(\(VF)73.997(A\))-391.996(to)-392.006(reduce)]TJ T* [(memory)-552.004(requirements,)-551.994(b)19.001(ut)-552.004(the)-551.994(o)14.996(v)14.996(erlap)-551.994(of)-552.998(image)-552.004(ro)25.004(ws)-552.004(has)]TJ 0 -11.956 TD [(increased)-270(computational)-271.004(comple)15.006(xity)64.993(.)-270(Additionally)65.003(,)-270(T)79.999(ausif)-271.004(et)-270(al.)]TJ 0 0 1 rg 0 -12.119 TD ([4]
+ha)19.995(v)15.006(e)-474.003(proposed)-474.996(an)-475.006(FrWF-based)-473.993(architecture)-475.006(that)-473.993(has)-475.006(the)]TJ -16.349 -12.12 Td [(same)-311.003(speci\002cities)-311.997(as)]TJ 0 0 1 rg 85.12 0 Td ([3]
+.)-311.997(Geor)17.997(ge)]TJ 0 0 1 rg 49.454 0 Td ([5]
+ha)20.005(v)14.996(e)-311.003(proposed)-311.997(a)-311.003(v)15.006(ertical-)]TJ -149.3 -11.955 Td [(FrWF)-468(\(V)100.004(-FrWF\))-467.007(architecture,)-468(b)20.005(ut)-467.007(there)-468(is)-468(also)-466.997(the)-468(problem)]TJ 0 -11.955 TD [(of)-418.003(long)-417.993(calculation)-418.003(times.)-418.003(In)-417(terms)-417.993(of)-418.003(lifting-based)-418.003(architec-)]TJ 0 -12.119 TD [(tures,)-373.005(Basiri)-372.995(and)-373.005(Bharadw)10.007(aja)]TJ 0 0 1 rg 122.401 0 Td ([6]
+reducesystemarea.However,ithasalsolimitedtheoverall
+operationalfrequencyofthearchitecture.Basiri
+hasalso
+proposedastructureemployingfusedmultiply\226add\(FMA\
+units,butitcannotguaranteereconstructionimagequal-
+ity.Janaetal.
+havereplacedmultiplicationoperations
+withanadder\226subtractorcombination,potentiallycompromis-
+ingimagequalityinhigher-order2-DDWT.Choubeyand
+haveadjustedthesizeandprocessingmethodof
+inputdatablockstoreducehardwarecomplexity.However,the
+schemehasincreasedmemoryusagetostoreintermediatedata
+andoutputresults.Mohanty
+hasproposedanapproximate
+mixedBoothmultipliertoreducedatapathwidth,lowering
+hardwarecomplexity,butthestructurefailstoadaptwellto
+reduce)-413.998(system)-415.002(area.)-413.998(Ho)24.993(we)25.004(v)15.006(er)40(,)-414.008(it)-414.992(has)-414.008(also)-413.998(limited)-415.002(the)-413.998(o)15.006(v)14.996(erall)]TJ 0 -12.119 TD [(operational)-399.002(frequenc)15.006(y)-400.006(of)-399.002(the)-398.992(architecture.)-399.002(Basiri)]TJ 0 0 1 rg 202.161 0 Td ([7]
+has)-399.002(also)]TJ -217.753 -11.955 Td [(proposed)-498.002(a)-498.996(structure)-498.002(emplo)9.997(ying)-497.992(fused)-499.006(multiply\226add)-498.002(\(FMA\))]TJ 0 -11.956 TD [(units,)-631(b)19.995(ut)-631(it)-631.994(c)0.994(annot)-631.994(guarantee)-631(reconstruction)-631(image)-631(qual-)]TJ 0 -12.119 TD [(ity)65.003(.)-538.002(Jana)-538.002(et)-538.002(al.)]TJ 0 0 1 rg 68.383 0 Td ([8]
+ha)20.005(v)14.996(e)-538.002(replaced)-538.002(multiplication)-537.992(operations)]TJ -85.36 -11.955 Td [(with)-282.998(an)-284.002(adder)20.005(\226subtractor)-283.008(combination,)-283.992(potentially)-282.998(compromis-)]TJ 0 -11.955 TD [(ing)-490.996(image)-491.006(quality)-489.993(in)-491.006(higher)20.005(-order)-491.006(2-D)-490.996(D)30.002(WT)73.997(.)-490.003(Choube)15.006(y)-491.006(and)]TJ 0 -12.12 TD (Mohanty
+[9]
+ha)19.995(v)15.006(e)-322.998(adjusted)-323.008(the)-322.998(size)-321.994(and)-323.008(processing)-322.998(method)-322.998(of)]TJ -54.027 -11.955 Td [(input)-252.002(data)-250.999(blocks)-252.002(to)-250.999(reduce)-252.002(hardw)10.007(are)-250.999(comple)14.996(xity)65.003(.)-252.002(Ho)25.004(we)24.993(v)15.006(er)40(,)-250.999(the)]TJ 0 -11.955 TD [(scheme)-262(has)-262(increased)-262(memory)-262(usage)-260.996(to)-262.01(store)-262(intermediate)-262(data)]TJ 0 -12.12 TD [(and)-265.001(output)-265.001(results.)-265.001(Mohanty)]TJ 0 0 1 rg 114.889 0 Td ([10]
+2-DDWTtobeenhanced.Zhangetal.
+andLietal.
+haveperformedmethodsoffoldingonvariousDWTlevels,
+achievinglowerlatencyandhigherthroughput,buthaving
+highresourcedemands.
+Anarea-ef\002cientVLSIarchitectureisproposedforachiev-
+inghigh-throughputcomputationofthe2-DDWT.Two
+methodsareemployedtoreducecircuitarea:\002rst,byapplying
+hardware-friendlyapproximationstothecoef\002cientsrequired
+1063-8210\2512025IEEE.Allrightsreserved,includingrightsfortextanddatamining,andtrainingofarti\002cialintelligence
+andsimilartechnologies.Personaluseispermitted,butrepublication/redistributionrequiresIEEEpermission.
+Seehttps://www.ieee.org/publications/rights/index.htmlformoreinformation.
+2-D)-311.003(D)30.002(WT)-311.003(to)-310.993(be)-311.003(enhanced.)-311.003(Zhang)-310.993(et)-311.003(al.)]TJ 0 0 1 rg 162.251 0 Td ([11]
+and)-311.003(Li)-310.993(et)-311.003(al.)]TJ 0 0 1 rg 52.513 0 Td ([12]
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+DAIetal.:AREA-EFFICIENTVLSIARCHITECTUREFORHIGH-THROUGHPUTCOMPUTATIONOFTHE2-DDWT1293
+bythe\003ippingformula,eachmultiplicationoperationis
+decomposedintotwostagesofaddition,reducingcomputa-
+tionalresources;second,bytransformingthe\003ippingformula,
+thestoragebitwidthrequiredforRAMresourcesisoptimized
+todecreasestorageresourcedemands.Underthesameinput
+datawidthconditions,thepipelinestructurebuiltbythepro-
+posedarchitecturehasacriticalpathdelay\(CPD\closetothe
+delayofasingleadder,
+,resultinginhighthroughput.The
+structureofthisarticleisasfollows:Section
+II
+thetransformed\003ippingformulaandthemethodofdecom-
+posingmultiplicationoperationsintotwostagesofaddition.
+presentsthestructuresofsingle-levelandmulti-
+level2-DDWTarchitecturesbasedontheproposedtheory.
+showcasesthecircuitperformanceoftheproposed
+architecture,alongwithacomparativeanalysisagainstexisting
+architectures.Finally,Section
+summarizesthecharacteristics
+andresearchvalueoftheproposedarchitecture.
+II.F
+ORMULATIONSFORTHE
+OMPUTATION
+Theoperationof2-DDWTencompasseshorizontalandver-
+tical\002lteringalongsidedownsampling.Foreachorientation,
+thedeploymentoflow-passandhigh-pass\002ltersfacilitatesthe
+extractionoflow-frequencyandhigh-frequencyconstituents,
+respectively.Subsequentdownsamplingoftheoutcomesfor
+eachrowdiminishesthesamplingrate,effectivelyreducingthe
+imagedimensionsbyhalf.The\003ippingstructure,proposedby
+Huangetal.
+,presentsaspectrumofhardwaresolutions
+aimedatoptimizingthecriticalpathandminimizingmemory
+demandsinthecontextofthelifting-basedDWTframe-
+work.Thecomputationformulaeforthe9/7discretewavelet,
+asimplementedinthe\003ippingcomputationarchitecture,are
+delineatedasfollows,wherecoef\002cients
+D\000
+D\000
+0.443506852,and
+\013\f
+\013\f
+\013\f\r
+\013\f\r
+\013\f
+\013\f
+\013\f\r\016
+\013\f\r\016
+\013\f\r
+\013\f\r
+KH
+\013\f\r
+\013\f\r
+\013\f\r\016
+\013\f\r\016
+Inthe\003ippingDWTcomputationformulae,atotalof
+eightadditionsandsixmultiplicationsarerequired.Specif-
+ically,eachof
+requirestwoadditionsandone
+multiplication,while
+eachrequireonemultipli-
+cationasanormalizationstepforthelow-frequency\(
+\and
+high-frequency\(
+\components.Thecolumn\002ltermodule
+componentsinaninterleavedsequence.
+Afteradjustingthetimingthroughtransposition,thesecompo-
+nentsundergothesameprocessingintherow\002ltermoduleas
+inthecolumn\002ltermodule.Afterone2-DDWTcomputation,
+fourdifferentimagecomponentsareobtained:
+HH
+HL
+LH
+,and
+LL
+.The
+LL
+componentservesastheinitialimage
+informationforthenextlevelof2-DDWTanalysisand
+A.FormulationfortheSchemeWithLess-StorageResources
+Inbothsingle-levelandmultilevelDWTcomputation,the
+utilizationofRAMresourcesiscloselytiedtothesidelength
+oftheoriginalimage.Whenoff-chipresourcesarenot
+employed,storageresourcesconstituteasigni\002cantportionof
+theoverallresources.Therefore,itbecomescrucialtoconserve
+andoptimizethisaspectoftheresources.Buildinguponthe
+\003ippingformulae,thisarticleadvancesthenormalizationstep
+ofthe
+componentstomodifytheintermediatevariable
+coef\002cientsrequiredintheDWTcomputation
+\013\f
+\013\f
+\r\016
+\013\f
+\013\f\r\016
+\013\016
+\r\016
+\r\016
+\r\016
+\r\016
+KH
+Formulae
+\(2a\
+and
+\(2b\
+containtwoadditionoperationsand
+onemultiplicationoperation.Formulae
+\(2f\
+and
+\(2g\
+contain
+twoadditionoperations,while
+areeach
+implementedwithasinglemultiplicationoperation.Eight
+additionoperationsandsixmultiplicationoperationsareused
+intotal,sothistransformationoftheformuladoesnotincrease
+thenumberofmultiplicationoradditionoperations.
+Fortimingconsiderations,thedata
+\r\016
+,and
+informulaearestoredusingRAM
+inthecolumn\002lteringcomputation.Tocomparetheupper
+limitsofbit-widthrequirementsforintermediatevariables
+acrossdifferentDWTarchitectures,itisassumedthatthe
+inputdataforallarchitecturesisa16-bitvalueof65535.
+Formultiplicationoperations,aschemewherethemultiplier
+retains13decimalplacesisuniformlyadopted:thedatais
+D)40(AI)-350(et)-350(al.:)-350(AREA-EFFICIENT)-350(VLSI)-350(ARCHITECTURE)-350(FOR)-350(HIGH-THR)40(OUGHPUT)-350(COMPUT)92.999(A)111.001(TION)-350(OF)-350(THE)-350(2-D)-350(D)29.999(WT)-20307(1293)]TJ /T1_0 9.963 Tf 0 -29.888 TD [(by)-652(the)-652(\003ipping)-650.995(formula,)-652.008(each)-651.998(multiplication)-650.995(operation)-651.998(is)]TJ 0 -11.956 TD [(decomposed)-439(into)-439(tw)10(o)-439.996(stages)-439.002(of)-439.002(addition,)-439.002(reducing)-439(computa-)]TJ 0 -11.955 TD [(tional)-275(resources;)-275(second,)-274.998(by)-274.998(transforming)-274.998(the)-275.009(\003ipping)-274.998(formula,)]TJ T* [(the)-282(storage)-282(bit)-282.005(width)-281.995(required)-282.005(for)-281.995(RAM)-281.001(resources)-282.005(is)-281.995(optimized)]TJ T* [(to)-384(decrease)-383(storage)-383.996(resource)-383.002(demands.)-384.006(Under)-382.992(the)-384.006(same)-382.992(input)]TJ T* [(data)-355(width)-355(conditions,)-354.998(the)-355.008(pipeline)-354.998(structure)-353.994(b)19.995(uilt)-354.998(by)-354.998(the)-355.008(pro-)]TJ T* [(posed)-304(architecture)-304(has)-304(a)-304(critical)-304(path)-304(delay)-303(\(CPD\))-304(close)-304(to)-304(the)]TJ 0 -11.956 TD [(delay)-347(of)-346(a)-347(single)-346(adder)40(,)]TJ /T1_1 9.963 Tf 99.814 0 Td (T
+a
+,)-347(resulting)-346(in)-347(high)-346(throughput.)-347(The)]TJ -109.263 -11.955 Td [(structure)-482(of)-482(this)-482.003(article)-482.996(is)-482.003(as)-482.003(follo)25.004(ws:)-482(Section)]TJ 0 0 1 rg [-482(II)]TJ 0 g 209.553 0 Td (introduces
+the)-421.005(transformed)-421.998(\003ipping)-420.994(formula)-421.005(and)-420.994(the)-422.008(method)-420.994(of)-421.005(decom-)]TJ 0 -11.955 TD [(posing)-415.002(multiplication)-415.002(operations)-414.992(into)-415.002(tw)9.997(o)-413.998(stages)-415.002(of)-415.002(addition.)]TJ T* (Section
+III
+presents)-432.999(the)-432.999(structures)-432.999(of)-434.003(single-le)25.004(v)14.996(el)-432.999(and)-432.999(multi-)]TJ -48.478 -11.955 Td [(le)25.004(v)14.996(el)-434.997(2-D)-435.007(D)30.002(WT)-434.997(architectures)-434.997(based)-435.007(on)-434.997(the)-434.997(proposed)-435.007(theory)65.003(.)]TJ 0 -11.956 TD (Section
+IV
+sho)25.004(wcases)-299.008(the)-299.992(circuit)-300.002(performance)-300.002(of)-298.998(the)-300.002(proposed)]TJ -46.376 -11.955 Td [(architecture,)-239.998(along)-240.008(with)-240.991(a)-240.008(comparati)25.004(v)14.996(e)-239.998(analysis)-239.998(ag)4.999(ainst)-239.998(e)14.996(xisting)]TJ 0 -11.955 TD [(architectures.)-230(Finally)65.003(,)-230(Section)]TJ 0 0 1 rg 120.239 0 Td (V
+summarizes)-230(the)-230(characteristics)]TJ -129.723 -11.955 Td [(and)-349.999(research)-349.999(v)24.993(alue)-349.999(of)-349.999(the)-349.999(proposed)-349.999(architecture.)]TJ 31.429 -24.908 Td [(I)-49.997(I)-50.007(.)-549.997(F)]TJ /T1_0 7.97 Tf 21.639 0 Td [(O)-62.007(R)-60.991(M)-62.998(U)-61.003(L)-62.007(A)49.999(T)-61.994(I)-62.007(O)-61.994(N)-61.003(S)-373.998(F)-61.994(O)-62.007(R)-373.998(T)-61.003(H)-61.994(E)]TJ /T1_0 9.963 Tf 103.938 0 Td (C
+O)-62.007(M)-61.994(P)-61.994(U)-61.003(T)31.003(A)48.996(T)-61.003(I)-61.994(O)-62.007(N)]TJ /T1_0 9.963 Tf -154.186 -15.094 Td [(The)-242.005(operation)-242.999(of)-241.995(2-D)-242.005(D)30.002(WT)-241.995(encompasses)-242.999(horizontal)-242.005(and)-241.995(v)14.996(er)19.995(-)]TJ -9.963 -11.955 Td [(tical)-429.004(\002ltering)-428.994(alongside)-429.998(do)24.993(wnsampling.)-428.994(F)14.996(or)-428.994(each)-429.004(orientation,)]TJ T* [(the)-281.001(deplo)9.997(yment)-281.001(of)-281.001(lo)25.004(w-pass)-281.001(and)-281.001(high-pass)-281.001(\002lters)-280.991(f)9.997(acilitates)-281.001(the)]TJ T* [(e)14.996(xtraction)-404.995(of)-405.005(lo)25.004(w-frequenc)14.996(y)-405.998(and)-404.995(high-frequenc)14.996(y)-404.995(constituents,)]TJ T* [(respecti)25.004(v)14.996(ely)65.003(.)-448.999(Subsequent)-448.999(do)24.993(wnsampling)-448.999(of)-448.999(the)-448.999(outcomes)-448.999(for)]TJ 0 -11.956 TD [(each)-242.005(ro)25.004(w)-241.995(diminishes)-241.001(the)-242.005(sampling)-241.995(rate,)-242.005(ef)25.004(fecti)25.004(v)14.996(ely)-241.001(reducing)-241.995(the)]TJ 0 -11.955 TD [(image)-289.001(dimensions)-289.001(by)-289.001(half.)-289.995(The)-289.001(\003ipping)-289.001(structure,)-289.001(proposed)-289.001(by)]TJ 0 -12.119 TD [(Huang)-375.996(et)-376.006(al.)]TJ 0 0 1 rg 54.665 0 Td ([13]
+,)-375.996(presents)-376.006(a)-375.996(spectrum)-375.996(of)-375.002(hardw)9.997(are)-375.996(solutions)]TJ -54.665 -11.955 Td [(aimed)-324.002(at)-324.002(optimizing)-322.998(the)-324.002(critical)-324.002(path)-323.992(and)-323.008(minimizing)-323.992(memory)]TJ 0 -11.956 TD [(demands)-587.005(in)-586.995(the)-586.002(conte)15.006(xt)-587.005(of)-586.995(the)-587.005(lifting-based)-586.995(D)29.992(WT)-585.992(frame-)]TJ 0 -11.955 TD [(w)9.997(ork.)-330.998(The)-330.998(computation)-330.998(formulae)-332.002(for)-330.998(the)-331.008(9/7)-330.998(discrete)-330.998(w)9.997(a)20.005(v)14.996(elet,)]TJ T* [(as)-405.998(implemented)-405.998(in)-406.008(the)-405.998(\003ipping)-405.998(computation)-405.998(architecture,)-405.998(are)]TJ T* [(delineated)-333.005(as)-333.999(follo)25.004(ws,)-332.995(where)-333.005(coef)25.004(\002cients)]TJ /T1_2 9.963 Tf 167.994 0 Td (\013
+D)-333.005(\000)]TJ /T1_0 9.963 Tf (1.586134342,
+\f
+D)-263.004(\000)]TJ /T1_0 9.963 Tf (0.052980118,
+\r
+D
+0.882911075,
+\016
+D
+0.443506852,)-263.004(and)]TJ /T1_1 9.963 Tf -178.647 -11.955 Td (K
+D
+1.230174105:
+1
+\013
+y
+.
+2
+n
+C
+1
+/
+D
+1
+\013
+x
+.
+2
+n
+C
+1
+/
+C
+x
+.
+2
+n
+/
+C
+x
+.
+2
+n
+C
+2
+/
+\(1a\)
+1
+\013)30(\f)]TJ /T1_1 9.963 Tf 13.539 7.074 Td (y
+.
+2
+n
+/
+D
+1
+\013)30(\f)]TJ /T1_1 9.963 Tf 13.171 7.074 Td (x
+.
+2
+n
+/
+C
+1
+\013
+y
+.
+2
+n
+\000
+1
+/
+C
+1
+\013
+y
+.
+2
+n
+C
+1
+/
+\(1b\)
+1
+\013)30(\f)-70(\r)]TJ /T1_1 9.963 Tf 20.254 7.074 Td (H
+.
+2
+n
+\000
+1
+/
+D
+1
+\013)30(\f)-70(\r)]TJ /T1_1 9.963 Tf 20.135 7.074 Td (y
+.
+2
+n
+\000
+1
+/
+C
+1
+\013)30(\f)]TJ /T1_1 9.963 Tf 13.54 7.074 Td (y
+.
+2
+n
+\000
+2
+/
+C
+1
+\013)30(\f)]TJ /T1_1 9.963 Tf 13.539 7.074 Td (y
+.
+2
+n
+/
+\(1c\)
+1
+\013)30(\f)-70(\r)-160(\016)]TJ /T1_1 9.963 Tf 24.737 7.074 Td (L
+.
+2
+n
+\000
+2
+/
+D
+1
+\013)30(\f)-70(\r)-160(\016)]TJ /T1_1 9.963 Tf 24.817 7.074 Td (y
+.
+2
+n
+\000
+2
+/
+C
+1
+\013)30(\f)-70(\r)]TJ /T1_1 9.963 Tf 20.254 7.074 Td (H
+.
+2
+n
+\000
+3
+/
+C
+1
+\013)30(\f)-70(\r)]TJ /T1_1 9.963 Tf 20.254 7.074 Td (H
+.
+2
+n
+\000
+1
+/
+\(1d\)
+K)-213(H)]TJ /T1_2 9.963 Tf 17.046 -0.065 Td (.
+2
+n
+\000
+1
+/
+D
+1
+\013)30(\f)-70(\r)]TJ /T1_1 9.963 Tf 20.254 7.074 Td (H
+.
+2
+n
+\000
+1
+/
+\002
+\013)30(\f)-70(\r)]TJ /T1_1 9.963 Tf 18.909 0 Td (K
+\(1e\)
+1
+K
+L
+.
+2
+n
+\000
+2
+/
+D
+1
+\013)30(\f)-70(\r)-160(\016)]TJ /T1_1 9.963 Tf 24.738 7.074 Td (L
+.
+2
+n
+\000
+2
+/
+\002
+\013)30(\f)-70(\r)-160(\016)]TJ ET q 1 0 0 1 218.713 115.409 cm 0 0 m 22.984 0 l S Q BT /T1_1 9.963 Tf 226.504 105.845 Td (K
+:
+\(1f\)
+In)-609(the)-609(\003ipping)-608.998(D)29.992(WT)-607.994(computation)-608.998(formulae,)-609.008(a)-608.998(total)-608.998(of)]TJ -9.963 -11.955 Td [(eight)-461(additions)-462(and)-461(six)-462(multiplications)-461(are)-462(required.)-461(Specif-)]TJ 0 -11.956 TD [(ically)65(,)-636(each)-635.999(of)]TJ 0 0 1 rg 69.529 0 Td (\(1a\)
+\226
+\(1d\)
+requires)-635.999(tw)9.997(o)-635.999(additions)-634.995(and)-636.009(one)]TJ -113.484 -11.955 Td [(multiplication,)-369(while)]TJ 0 0 1 rg 87.9 0 Td (\(1e\)
+and
+\(1f\)
+each)-370.004(require)-369(one)-369(multipli-)]TJ -144.288 -11.955 Td [(cation)-370.004(as)-370.997(a)-370.004(normalization)-370.997(step)-369.994(for)-371.008(the)-369.994(lo)24.993(w-frequenc)15.006(y)-370.997(\()]TJ /T1_1 9.963 Tf 223.348 0 Td (L
+\))-370.004(and)]TJ 33.349 683.338 Td [(high-frequenc)14.996(y)-500.994(\()]TJ /T1_1 9.963 Tf 69.778 0 Td (H
+\))-501.004(components.)-500.994(The)-501.004(column)-501.004(\002lter)-500.994(module)]TJ -78.057 -11.956 Td (generates
+L
+and
+H
+components)-437.998(in)-437.998(an)-438.008(interlea)20.005(v)14.996(ed)-439.002(sequence.)]TJ -85.375 -11.955 Td [(After)-279.003(adjusting)-278(the)-278.993(timing)-279.003(through)-279.003(transposition,)-278(these)-278.993(compo-)]TJ 0 -11.955 TD [(nents)-301.999(under)17.997(go)-303.003(the)-301.999(same)-302.993(processing)-301.999(in)-301.999(the)-303.003(ro)25.004(w)-301.999(\002lter)-303.003(module)-301.999(as)]TJ T* [(in)-273.001(the)-273.001(column)-271.997(\002lter)-273.001(module.)-273.001(After)-273.001(one)-273.001(2-D)-271.997(D)30.002(WT)-273.001(computation,)]TJ T* [(four)-568.998(dif)24.993(ferent)-569.992(image)-569.008(components)-568.998(are)-568.998(obtained:)]TJ /T1_1 9.963 Tf 207.18 0 Td [(H)-185.002(H)]TJ /T1_0 9.963 Tf 17.315 0 Td (,
+H)-164.997(L)]TJ /T1_0 9.963 Tf 15.153 0 Td (,
+L)-153.996(H)]TJ /T1_0 9.963 Tf 15.352 0 Td [(,)-357.999(and)]TJ /T1_1 9.963 Tf 24.575 0 Td [(L)-134.001(L)]TJ /T1_0 9.963 Tf 13.19 0 Td [(.)-357.999(The)]TJ /T1_1 9.963 Tf 25.68 0 Td [(L)-134.001(L)]TJ /T1_0 9.963 Tf 16.76 0 Td [(component)-357.999(serv)14.996(es)-359.003(as)-357.999(the)-357.999(initial)-358.993(image)]TJ -96.115 -11.955 Td [(information)-575(for)-576.004(the)-574.99(ne)14.996(xt)-575(le)25.004(v)14.996(el)-576.004(of)-574.99(2-D)-576.004(D)30.002(WT)-575(analysis)-575(and)]TJ T* (computation.
+A.)-399.996(F)104.993(ormulation)-349.999(for)-349.999(the)-349.999(Sc)14.996(heme)-349.999(W)55.006(ith)-349.999(Less-Stor)14.996(a)9.997(g)9.997(e)-349.999(Resour)37.008(ces)]TJ /T1_0 9.963 Tf 9.963 -15.38 Td [(In)-397.998(both)-397.005(single-le)25.004(v)14.996(el)-397.998(and)-397.998(multile)25.004(v)14.996(el)-397.998(D)30.002(WT)-397.005(computation,)-397.998(the)]TJ -9.963 -11.956 Td [(utilization)-314.998(of)-314.004(RAM)-314.998(resources)-314.004(is)-314.998(closely)-314.998(tied)-314.004(to)-314.998(the)-314.998(si)1.004(d)-1.004(e)-313.994(length)]TJ /T1_1 9.963 Tf 0 -11.955 TD (N
+of)-528.005(the)-528.998(origi)1.004(n)-1.004(a)1.004(l)-528.998(image.)-528.005(When)-527.995(of)24.993(f-chip)-528.998(resource)1.004(s)-528.998(are)-528.005(not)]TJ -12.504 -11.955 Td [(emplo)9.997(yed,)-303.997(storage)-305.001(resources)-303.997(constitute)-304.007(a)-305.001(signi)1.004(\002cant)-305.001(portion)-303.997(of)]TJ T* [(the)-239.998(o)14.996(v)14.996(erall)-239.998(resources.)-239.998(Therefore,)-239.998(it)-239.998(becomes)-240.008(crucial)-239.998(to)-239.998(conserv)14.996(e)]TJ T* [(and)-389.999(optimize)-389.999(this)-389.005(aspect)-389.999(of)-389.999(the)-389.999(resources.)-389.999(Buildi)0.994(n)-0.994(g)-389.005(upon)-389.999(the)]TJ T* [(\003ipping)-322.004(formulae,)-322.998(this)-321.994(article)-322.004(adv)25.004(ances)-323.008(the)-321.994(normalization)-322.004(step)]TJ 0 -11.956 TD [(of)-567.001(the)]TJ /T1_1 9.963 Tf 32.334 0 Td (L
+components)-567.001(to)-568.004(modify)-567.001(the)-566.991(intermediate)-567.001(v)24.993(ariable)]TJ -44.302 -11.955 Td [(coef)25.004(\002cients)-350.009(required)-349.999(in)-349.999(the)-349.999(D)30.002(WT)-349.999(computation)]TJ 19.04 -16.147 Td (1
+\013
+y
+.
+2
+n
+C
+1
+/
+D
+1
+\013
+x
+.
+2
+n
+C
+1
+/
+C
+x
+.
+2
+n
+/
+C
+x
+.
+2
+n
+C
+2
+/
+\(2a\)
+1
+\013)30(\f)]TJ /T1_1 9.963 Tf 13.54 7.073 Td (y
+.
+2
+n
+/
+D
+1
+\013)30(\f)]TJ /T1_1 9.963 Tf 13.171 7.073 Td (x
+.
+2
+n
+/
+C
+1
+\013
+y
+.
+2
+n
+\000
+1
+/
+C
+1
+\013
+y
+.
+2
+n
+C
+1
+/
+\(2b\)
+\r)-160(\016)]TJ ET q 1 0 0 1 342.45 405.538 cm 0 0 m 11.278 0 l S Q BT /T1_1 9.963 Tf 344.388 395.973 Td (K
+y
+.
+2
+n
+/
+D
+1
+\013)30(\f)]TJ /T1_1 9.963 Tf 13.539 7.074 Td (y
+.
+2
+n
+/
+\002
+\013)30(\f)-70(\r)-160(\016)]TJ ET q 1 0 0 1 442.604 405.538 cm 0 0 m 22.984 0 l S Q BT /T1_1 9.963 Tf 450.395 395.973 Td (K
+\(2c\)
+\016
+K
+y
+.
+2
+n
+\000
+1
+/
+D
+1
+\013
+y
+.
+2
+n
+\000
+1
+/
+\002
+\013)-40(\016)]TJ ET q 1 0 0 1 454.165 379.754 cm 0 0 m 10.77 0 l S Q BT /T1_1 9.963 Tf 455.848 370.19 Td (K
+\(2d\)
+1
+K
+y
+.
+2
+n
+\000
+2
+/
+D
+\r)-160(\016)]TJ ET q 1 0 0 1 392.846 355.854 cm 0 0 m 11.278 0 l S Q BT /T1_1 9.963 Tf 394.784 346.29 Td (K
+y
+.
+2
+n
+\000
+2
+/
+\002
+1
+\r)-160(\016)]TJ /T1_0 9.963 Tf 87.637 7.073 Td (\(2e\)
+\016
+K
+H
+.
+2
+n
+\000
+1
+/
+D
+\r)-160(\016)]TJ ET q 1 0 0 1 392.846 330.18 cm 0 0 m 11.278 0 l S Q BT /T1_1 9.963 Tf 394.784 320.616 Td (K
+y
+.
+2
+n
+\000
+2
+/
+C
+\r)-160(\016)]TJ ET q 1 0 0 1 459.315 330.18 cm 0 0 m 11.278 0 l S Q BT /T1_1 9.963 Tf 461.253 320.616 Td (K
+y
+.
+2
+n
+/
+C
+\016
+K
+y
+.
+2
+n
+\000
+1
+/
+\(2f\)
+1
+K
+L
+.
+2
+n
+\000
+2
+/
+D
+\016
+K
+H
+.
+2
+n
+\000
+3
+/
+C
+\016
+K
+H
+.
+2
+n
+\000
+1
+/
+C
+1
+K
+y
+.
+2
+n
+\000
+2
+/
+\(2g\)
+K)-213(H)]TJ /T1_2 9.963 Tf 17.046 -0.064 Td (.
+2
+n
+\000
+1
+/
+D
+\016
+K
+H
+.
+2
+n
+\000
+1
+/
+\002
+K
+2
+\016
+:
+\(2h\)
+F)15(ormulae)]TJ 0 0 1 rg [-292(\(2a\))]TJ 0 g [-293(and)]TJ 0 0 1 rg [-293(\(2b\))]TJ 0 g [-292(contain)-293(tw)9.997(o)-292.002(addition)-292.996(operations)-292(and)]TJ -9.963 -11.955 Td [(one)-392(multiplication)-393(operation.)-392(F)15(ormulae)]TJ 0 0 1 rg [-392(\(2f\))]TJ 0 g [-393(a)1(n)-1(d)]TJ 0 0 1 rg [-392(\(2g\))]TJ 0 g [-392(contain)]TJ 0 -11.955 TD [(tw)10(o)-489(addition)-488.999(operations,)-488.999(while)]TJ 0 0 1 rg 133.12 0 Td (\(2c\)
+\226
+\(2e\)
+and
+\(2h\)
+are)-488.999(each)]TJ -215.77 -11.955 Td [(implemented)-594.002(with)-592.998(a)-594.002(single)-592.998(multiplication)-594.002(operation.)-592.998(Eight)]TJ T* [(addition)-330.004(operations)-330.998(and)-329.994(six)-331.008(multiplication)-329.994(operations)-330.998(are)-330.004(used)]TJ T* [(in)-255.997(total,)-257.001(so)-255.997(this)-257.001(transformation)-256.007(of)-255.997(the)-257.001(formula)-255.997(does)-257.001(not)-255.997(increase)]TJ 0 -11.956 TD [(the)-349.999(number)-349.999(of)-349.999(multiplication)-349.999(or)-350.009(addition)-349.999(operations.)]TJ 9.963 -11.955 Td [(F)14.996(or)-325.999(timing)-325.999(considerations,)-324.995(the)-325.999(data)]TJ /T1_1 9.963 Tf 145.394 0 Td (y
+.
+2
+n
+\000
+1
+/=\013
+,
+\r)-159.998(\016)]TJ /T1_1 9.963 Tf 11.517 0 Td (y
+.
+2
+n
+\000
+2
+/=
+K
+,)-330.998(and)]TJ /T1_2 9.963 Tf 23.463 0 Td (\016
+H
+.
+2
+n
+\000
+3
+/=
+K
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+1294IEEETRANSACTIONSONVERYLARGESCALEINTEGRATION\(VLSI\SYSTEMS,VOL.33,NO.5,MAY2025
+TABLEI
+RAMS
+TORAGE
+ONTENT
+ORRESPONDINGTO
+IFFERENT
+CHEMES
+NDERTHE
+ONDITIONOF
+16-bitM
+AX
+NPUT
+ATA
+multipliedbythemultipliershiftedleftby13bits,andthe
+resultisthenshiftedrightby13bitsaftercalculation.This
+approachallowsforcomparisonunderthesameprecision
+conditions.AsshowninTable
+,theproposedarchitecture
+basedonthemodi\002edformularequiresatotalbit-widthof
+51Nbits,saving7.27%ofstorageresourcescomparedtothe
+traditionalliftingschemeand17.74%comparedtothe\003ipping
+schemeunderthesameprecisionconditions.Additionally,
+somecurrentarchitecturesuse\002xedbit-widthRAMstorage
+schemesforDWTintermediatevariables.Thearchitecture
+proposedinthisarticlealsooffersapotentialsolutionfor
+furtherreducingstoragebit-width.
+B.FormulationfortheSchemeWith
+Less-ComputationResources
+TheDWTcomputationarchitectureprimarilyemploysaddi-
+tionandmultiplicationoperations.For16-bitinputdata,
+thetransistorcountforthemultiplierexceedsthatofthe
+adderwiththesamebitwidthbymorethantentimes
+.Therefore,itiscrucialtominimizetheconsumptionof
+multiplierresourcestoreducecomputationalrequirements.
+Thisarticleaimstotransformmultiplicationoperationsinto
+amorehardware-friendlyimplementationschemeofaddition
+andshiftwhileminimizingthenumberofadditionoperations
+required.Boothencodingprovidesanexcellentapproachfor
+thispurpose.
+Themultiplier
+,utilizingatwo'scomplementrepresen-
+tationofbitwidth
+,canbeexpressedas
+.Forexample,
+inthecaseofthe9/7wavelet,themultipliervaluesandtheir
+respectivetwo'scomplementrepresentationutilizedinthe
+DWTcomputationarepresentedinTable
+,withaprecision
+of13decimalplaces.Whenemployingtheradix-2
+theBoothcoef\002cientscanbeexpressedas
+,andthen
+themultiplier
+canbeexpressedas
+.Themultiplieris
+decomposedintomultipleadders,reducingthenumberof
+variablesrequiredforadditionoperationsfrom
+e\000
+D\000
+TABLEII
+ALUEOF
+ULTIPLIERS
+EQUIREDFOR
+9/7W
+AVELET
+DWTC
+OMPUTATION
+Fig.1.SplittedresultoftheBoothalgorithmforthevalueof1
+D\000
+ri
+Inthemultilevel2-DDWTcomputation,onlythe
+LL
+ponentfromthefourcomponentspropagatestothenext-level
+DWTmodule.Whentheeffectivedatainputtimeintervalfor
+Level1is
+,theeffectivedatainputtimeintervalforLevel
+becomes2
+.TokeeptheCPDcloseto
+,wewillinsert
+registersaftertheadderstoconstructapipelinedstructure.
+Ifalargenumberofinsertedregistersandinherentaddersare
+notfoldedandreusedinhigher-order2-DDWT,itwilllead
+toresourcewastageandlowhardwareutilizationef\002ciency
+\(HUE\Therefore,whenutilizingafoldedarchitectureinthe
+high-levelDWT,itispreferabletoemploya2
+-leveladder
+architecturetomatchtherequirements.However,achieving
+thenecessarynumberofadderstagesfor
+operandscanbe
+challenging,asitrequires
+stages.Toaddressthis
+issue,thisarticlemodi\002estherequiredmultipliervaluesto
+thosethatcanbeconvertedintothreeadditionsusingBooth
+Forexample,in
+,themultiplier1
+5165,which
+isinitiallyrepresentedas
+.Whenchangedto
+5168,itisrepresentedas
+.Althoughtheremaybeaslightlossof
+precision,therequirednumberofadderstagesissimpli\002edto
+two,enablingtheimplementationoffoldedarchitecturesfor
+high-level2-DDWT.Fig.
+showshowtheoriginalthree-stage
+1294)-21986(IEEE)-350(TRANSA)40(CTIONS)-350(ON)-350(VER)65(Y)-350(LARGE)-350(SCALE)-350(INTEGRA)111(TION)-350(\(VLSI\))-350(SYSTEMS,)-350(V)40(OL.)-350(33,)-350(NO.)-350(5,)-350(MA)105(Y)-350(2025)]TJ /T1_0 7.97 Tf 110.339 -28.195 Td [(T)93(ABLE)-350(I)]TJ -110.139 -11.955 Td [(R)-49.999(A)-49.999(M)-570.997(S)]TJ /T1_0 6.376 Tf 28.331 0 Td [(T)-44(O)-62(R)-61(A)-21.999(G)-62(E)]TJ /T1_0 7.97 Tf 31.999 0 Td (C
+O)-62(N)-62(T)-61(E)-62(N)-61(T)]TJ /T1_0 7.97 Tf 32.007 0 Td (C
+O)-62(R)-61(R)-62(E)-62(S)-61(P)-62(O)-61(N)-62(D)-62(I)-61.997(N)-61.997(G)-713.007(T)-43.992(O)]TJ /T1_0 7.97 Tf 71.434 0 Td (D
+I)-62(FF)-60.001(E)-61.997(R)-61.997(E)-61.009(N)-61.997(T)]TJ /T1_0 7.97 Tf 36.654 0 Td (S
+C)-62(H)-62(E)-61(M)-62(E)-62(S)]TJ /T1_0 7.97 Tf -187.005 -8.966 Td (U
+N)-62(D)-61(E)-62(R)-374(T)-62(H)-61(E)]TJ /T1_0 7.97 Tf 36.486 0 Td (C
+O)-62(N)-61(D)-62(I)-62(T)-62(I)-61.997(O)-61.009(N)-374.994(O)-60.993(F)]TJ /T1_0 7.97 Tf 47.23 0 Td [(1)-49.999(6)-49.999(-)-25.006(bit)-274.991(M)]TJ /T1_0 6.376 Tf 29.712 0 Td [(A)-62(X)]TJ /T1_0 7.97 Tf 11.987 0 Td (I
+N)-62(P)-61(U)-62(T)]TJ /T1_0 7.97 Tf 20.212 0 Td (D
+A)49(T)31(A)]TJ ET q 1 0 0 1 49.989 550.347 cm /T1_0 6.376 Tf /Fm0 Do Q BT /T1_0 9.963 Tf 48.959 508.399 Td [(multiplied)-451(by)-450(the)-451(multiplier)-450.003(shifted)-450.997(left)-450.003(by)-450.997(13)-450.003(bits,)-450.997(and)-450.003(the)]TJ 0 -11.955 TD [(result)-429(is)-428(then)-429(shifted)-428.001(right)-428.994(by)-428.001(13)-429.004(bits)-428.001(after)-428.994(calculation.)-428.001(This)]TJ T* [(approach)-557(allo)25.001(ws)-557(for)-556(comparison)-557(under)-557(the)-556(same)-557.003(precision)]TJ T* [(conditions.)-490(As)-490(sho)25.004(wn)-490.003(in)-490.003(T)79.999(able)]TJ 0 0 1 rg 134.884 0 Td (I
+,)-490.003(the)-490.003(proposed)-489.993(architecture)]TJ -134.884 -11.956 Td [(based)-448.999(on)-448.006(the)-447.995(modi\002ed)-448.999(formula)-448.006(requires)-448.999(a)-447.995(total)-448.999(bit-width)-448.006(of)]TJ T* [(51N)-351.996(bits,)-352.006(sa)20.005(ving)-352.006(7.27%)-353(of)-351.996(storage)-351.996(resources)-352.006(compared)-351.996(to)-351.996(the)]TJ T* [(traditional)-258.005(lifting)-257.995(scheme)-258.005(and)-257.995(17.74%)-257.001(compared)-257.995(to)-258.005(the)-258.005(\003ipping)]TJ T* [(scheme)-554.002(under)-554.002(the)-553.992(same)-553.008(precision)-553.992(conditions.)-554.002(Additionally)64.993(,)]TJ T* [(some)-428.001(current)-428.001(architectures)-428.994(use)-428.001(\002x)14.996(ed)-428.001(bit-width)-428.001(RAM)-428.001(storage)]TJ T* [(schemes)-547.999(for)-549.003(D)30.002(WT)-547.999(intermediate)-547.999(v)25.004(ariables.)-549.003(The)-547.999(architecture)]TJ 0 -11.956 TD [(proposed)-506.996(in)-507.006(this)-506.002(article)-506.996(also)-506.996(of)24.993(fers)-506.996(a)-506.996(potential)-506.002(solution)-507.006(for)]TJ 0 -11.955 TD [(further)-349.999(reducing)-349.999(storage)-349.999(bit-width.)]TJ /T1_1 9.963 Tf 0 -29.621 TD [(B.)-399.996(F)104.993(ormulation)-349.999(for)-349.999(the)-349.999(Sc)14.996(heme)-349.999(W)55.006(ith)]TJ 0 -11.955 TD [(Less-Computation)-349.999(Resour)36.998(ces)]TJ /T1_0 9.963 Tf 9.963 -15.752 Td [(The)-254(D)30.002(WT)-253.006(computation)-254(architecture)-254(primarily)-252.996(emplo)9.997(ys)-254(addi-)]TJ -9.963 -11.955 Td [(tion)-634.001(and)-634.001(multiplication)-634.001(operations.)-634.001(F)15.006(or)-632.997(16-bit)-634.001(input)-634.001(data,)]TJ T* [(the)-554.996(transistor)-555.006(count)-554.996(for)-555.999(the)-555.006(multiplier)-554.996(e)14.996(xceeds)-554.996(that)-555.006(of)-554.996(the)]TJ 0 -12.12 TD [(adder)-410.003(with)-409.993(the)-410.003(same)-409(bit)-410.003(width)-409.993(by)-410.003(more)-410.003(than)-409.993(ten)-409(times)]TJ 0 0 1 rg 231.969 0 Td ([14]
+.
+Therefore,)-661.002(it)-661.002(is)-659.998(crucial)-661.002(to)-660.992(minimize)-661.002(the)-659.998(consumption)-661.002(of)]TJ 0 -11.955 TD [(multiplier)-568.998(resources)-568.004(to)-568.998(reduce)-568.998(computational)-568.004(requirements.)]TJ T* [(This)-434.003(art)1.004(icle)-434.003(aims)-432.999(to)-434.003(transform)-432.999(multiplication)-433.993(operations)-432.999(into)]TJ T* [(a)-351.003(more)-349.999(hardw)9.997(are-friendly)-350.993(implementation)-351.003(scheme)-349.999(of)-351.003(addition)]TJ 0 -11.956 TD [(and)-324.002(shift)-324.002(while)-322.998(minimizing)-324.002(the)-324.002(number)-323.992(of)-323.008(addition)-323.992(operations)]TJ 0 -11.955 TD [(required.)-386.997(Booth)-387.007(encoding)-386.997(pro)15.006(vides)-387.007(an)-385.994(e)14.996(xcellent)-386.997(approach)-386.997(for)]TJ T* [(this)-349.999(purpose.)]TJ 9.963 -11.955 Td [(The)-409(multiplier)]TJ /T1_1 9.963 Tf 63.61 0 Td (M
+,)-409(utilizing)-410.003(a)-409(tw)9.997(o')55.006(s)-410.003(complement)-409(represen-)]TJ -82.729 -11.955 Td [(tation)-383.002(of)-383.996(bit)-383.002(width)]TJ /T1_1 9.963 Tf 79.49 0 Td (m
+,)-383.002(can)-383.996(be)-383.002(e)14.996(xpressed)-383.996(as)]TJ 0 0 1 rg 92.254 0 Td (\(4\)
+.)-383.996(F)14.996(or)-383.002(e)15.006(xample,)]TJ -179.525 -11.955 Td [(in)-351.003(the)-349.999(case)-351.003(of)-350.993(the)-349.999(9/7)-351.003(w)9.997(a)20.005(v)14.996(elet,)-351.003(the)-349.999(multiplier)-351.003(v)25.004(alues)-351.003(and)-349.999(their)]TJ 0 -11.956 TD [(respecti)25.004(v)14.996(e)-570.002(tw)9.997(o')55.006(s)-570.002(complement)-570.002(representation)-570.002(utilized)-569.992(in)-570.002(the)]TJ 0 -11.955 TD [(D)30.002(WT)-346.998(computation)-347.008(are)-345.994(presented)-347.008(in)-346.998(T)79.999(able)]TJ 0 0 1 rg 172.911 0 Td (II
+,)-346.998(with)-346.004(a)-346.998(precision)]TJ -172.911 -11.955 Td [(of)-271.004(13)-270.993(decimal)-271.004(places.)-271.004(When)-271.997(emplo)9.997(ying)-270.993(the)-271.004(radix-2)]TJ /T1_1 6.974 Tf 203.208 3.616 Td (r
+algorithm,
+the)-586.002(Booth)-586.002(coef)25.004(\002cients)-586.002(can)-586.002(be)-586.002(e)15.006(xpressed)-584.998(as)]TJ 0 0 1 rg 193.733 0 Td (\(5\)
+,)-586.002(and)-586.002(then)]TJ -193.733 -11.955 Td [(the)-437.004(multiplier)]TJ /T1_1 9.963 Tf 60.846 0 Td (M
+can)-437.004(be)-436.994(e)14.002(xpres)0.994(sed)-437.998(as)]TJ 0 0 1 rg 88.089 0 Td (\(6\)
+.)-437.004(The)-436.994(multiplier)-437.998(is)]TJ -162.446 -11.956 Td [(decomposed)-549.003(into)-548.993(multiple)-549.003(adders,)-549.003(reduci)1.004(ng)-549.003(the)-548.993(number)-549.003(of)]TJ T* [(v)25.004(ariables)-263.004(required)-263.004(for)-262.994(addition)-263.004(operations)-263.004(from)]TJ /T1_1 9.963 Tf 189.782 0 Td (m
+to
+d
+m
+=
+r
+e)-60.998(\000)]TJ /T1_0 9.963 Tf 13.415 0 Td (1
+M
+D)-278(\000)]TJ /T1_1 9.963 Tf 18.966 0 Td (M
+m
+\000
+1
+\002
+2
+m
+\000
+1
+C
+m
+\000
+2
+X
+i
+D
+0
+M
+i
+\002
+2
+i
+!
+C
+M
+\000
+1
+.
+0
+/
+\(3\)
+T)92.998(ABLE)-349.996(II)]TJ -51.9 -11.955 Td (V
+A)-61.997(L)-61.009(U)-61.997(E)-373.99(O)-62.013(F)]TJ /T1_0 7.97 Tf 31.489 0 Td (M
+U)-61.997(L)30.003(T)-61.009(I)-61.997(P)-61.997(L)-61.009(I)-61.997(E)-61.997(R)-61.997(S)]TJ /T1_0 7.97 Tf 41.117 0 Td (R
+E)-60.993(Q)-52.007(U)-61.997(I)-61.997(R)-62.013(E)-60.993(D)-374.006(F)-61.997(O)-61.997(R)]TJ /T1_0 7.97 Tf -82.53 -8.966 Td [(9)-49.999(/)-49.999(7)-299.997(W)]TJ /T1_0 6.376 Tf 20.435 0 Td [(A)73.007(V)-62.013(E)-60.993(L)-61.009(E)-61.997(T)]TJ /T1_0 7.97 Tf 28.278 0 Td [(D)-20(W)-49.999(T)-299.997(C)]TJ /T1_0 6.376 Tf 26.811 0 Td [(O)-61.997(M)-61.997(P)-61.009(U)-61.997(T)31.006(A)48.995(T)-61.009(I)-61.997(O)-61.997(N)]TJ ET q 1 0 0 1 313.589 586.651 cm /T1_0 6.376 Tf /Fm1 Do Q q 1 0 0 1 313.003 430.552 cm /T1_0 6.376 Tf /Fm2 Do Q BT /T1_0 7.97 Tf 311.973 412.619 Td [(Fig.)-350(1.)-1050(Splitted)-350(result)-350(of)-350(the)-349.996(Booth)-350.008(algorithm)-349.996(for)-350(the)-349.996(v)24.993(alue)-349.996(of)-350.008(1)]TJ /T1_3 7.97 Tf (=\013
+.
+Coef
+i
+D)-278(\000)]TJ /T1_1 9.963 Tf 18.967 0 Td (M
+i
+C
+r
+\000
+1
+\002
+2
+r
+\000
+1
+C
+r
+\000
+2
+X
+b
+D
+1
+M
+i
+C
+b
+\002
+2
+b
+!
+C
+M
+i
+\000
+1
+\(4\)
+M
+D
+d
+m
+r
+e\000
+1
+X
+i
+D
+0
+Coef
+i
+\002
+2
+r)-94(i)]TJ /T1_3 9.963 Tf 6.481 -4.115 Td (:
+\(5\)
+In)-294(the)-293(multile)25.004(v)14.996(el)-294(2-D)-293.006(D)30.002(WT)-294(computation,)-292.996(only)-294(the)]TJ /T1_1 9.963 Tf 204.507 0 Td [(L)-134(L)]TJ /T1_0 9.963 Tf 16.116 0 Td (com-
+ponent)-318(from)-318(the)-316.996(four)-317.999(components)-317.999(propag)4.999(ates)-317.999(to)-317.006(the)-317.999(ne)15(xt-le)25.001(v)15(el)]TJ T* [(D)30(WT)-329(module.)-330(When)-329(the)-329(ef)25.004(fecti)24.993(v)15.006(e)-330.004(data)-329(input)-329(time)-329.994(interv)24.993(al)-329(for)]TJ 0 -11.956 TD [(Le)25.001(v)15(el)-281.001(1)-282(is)]TJ /T1_1 9.963 Tf 42.553 0 Td (T
+,)-281(the)-282(ef)25.001(fecti)25.004(v)14.996(e)-281.001(data)-282(input)-281(time)-282(interv)25.001(al)-281.001(for)-281(Le)25.001(v)14.996(el)]TJ /T1_1 9.963 Tf 193.661 0 Td (N
+becomes)-328(2)]TJ /T1_1 6.974 Tf 43.58 3.617 Td (N
+\000
+1
+T
+.)-328(T)80(o)-327(k)9.997(eep)-327.997(the)-328.007(CPD)-327.997(close)-327.003(to)]TJ /T1_1 9.963 Tf 114.331 0 Td (T
+a
+,)-328(we)-328(wi)1.004(ll)-328.007(insert)]TJ -189.518 -11.955 Td [(re)15(gisters)-476(afte)1(r)-476(the)-476(adders)-474.996(to)-476(construct)-475.006(a)-476(pipelined)-474.996(structure.)]TJ 0 -11.955 TD [(If)-313(a)-313(lar)17.997(ge)-313.001(number)-313.001(of)-313.001(inserted)-313.001(re)15.006(gisters)-313.001(and)-313.001(inherent)-313.001(adders)-313(are)]TJ T* [(not)-380(folded)-380(and)-380(reused)-380.001(in)-380.995(higher)19.995(-order)-380.001(2-D)-380.001(D)30.002(WT)73.997(,)-379.991(it)-380.001(will)-380.001(lead)]TJ T* [(to)-462(resource)-463(w)9.997(astage)-461.998(and)-462(lo)25.001(w)-463.002(hardw)9.997(are)-461.998(utilization)-461.998(ef)25.004(\002cienc)14.996(y)]TJ 0 -11.956 TD [(\(HUE\).)-352(Therefore,)-353(when)-351.996(utilizing)-352.006(a)-351.996(folded)-353(architecture)-352(in)-351.996(the)]TJ 0 -11.955 TD [(high-le)25.001(v)15(el)-408.006(D)30.002(WT)74.007(,)-408.006(it)-407.002(is)-407.996(preferable)-408(to)-408(emplo)10(y)-408(a)-408(2)]TJ /T1_1 6.974 Tf 196.624 3.617 Td (N
+-le)25.001(v)15(el)-408.006(adder)]TJ -202.583 -11.955 Td [(architecture)-482(to)-482(match)-482.003(the)-482.003(requirements.)-481.993(Ho)24.993(we)25.004(v)15(er)40(,)-482.003(achie)25.004(ving)]TJ T* [(the)-378(necessary)-379(number)-378(of)-379(adder)-378(stages)-378(for)]TJ /T1_1 9.963 Tf 175.261 0 Td (p
+operands)-378(can)-379(be)]TJ -184.321 -11.955 Td [(challenging,)-516(as)-516(it)-515(requires)]TJ /T1_2 9.963 Tf 115.459 0 Td (d
+log
+2
+p
+e
+stages.)-516(T)80(o)-516(address)-515.006(this)]TJ -154.258 -11.955 Td [(issue,)-469(this)-470(article)-469(modi\002es)-469(the)-469(required)-470(multiplier)-469(v)25.001(alues)-469.004(to)]TJ 0 -11.956 TD [(those)-393(that)-393(can)-392(be)-393(con)40(v)15(erted)-393(into)-393(three)-393(additions)-392.006(using)-393(Booth)]TJ 0 -11.955 TD (encoding.
+F)15(or)-408(e)15(xample,)-409(in)]TJ 0 0 1 rg 69.738 0 Td (\(2a\)
+,)-409(the)-407.996(multiplier)-409(1)]TJ /T1_3 9.963 Tf (=\013
+is
+\000
+5165,)-407.996(which)]TJ -192.454 -11.955 Td [(is)-357.999(initially)-357.999(represented)-357.005(as)]TJ /T1_3 9.963 Tf 106.123 0 Td (.
+\000
+2
+12
+\000
+2
+10
+\000
+2
+6
+C
+2
+4
+C
+2
+2
+\000
+1
+/
+\002
+2
+\000
+13
+.)-391.996(When)-391.002(changed)-392.006(to)]TJ /T1_2 9.963 Tf 82.836 0 Td (\000
+5168,)-391.996(it)-391.002(is)-391.996(represented)-392.006(as)]TJ /T1_3 9.963 Tf 116.097 0 Td (.
+\000
+2
+12
+\000
+2
+10
+\000
+2
+5
+\000
+2
+4
+/
+\002
+2
+\000
+13
+.)-321.001(Although)-321.001(there)-322.004(may)-320.99(be)-321.001(a)-321.001(slight)-322.004(loss)-321.001(of)]TJ -88.481 -11.955 Td [(precision,)-303.003(the)-303.997(required)-303.003(number)-303.997(of)-303.003(adder)-303.997(stages)-303.003(is)-303.997(simpli\002ed)-303.003(to)]TJ T* [(tw)9.997(o,)-407.996(enabling)-407.002(the)-407.996(implementation)-407.002(of)-408.006(folded)-407.996(architectures)-407.002(for)]TJ T* [(high-le)25.004(v)14.996(el)-247.997(2-D)-247.997(D)29.992(WT)74.007(.)-248.008(Fig.)]TJ 0 0 1 rg 105.295 0 Td (1
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+DAIetal.:AREA-EFFICIENTVLSIARCHITECTUREFORHIGH-THROUGHPUTCOMPUTATIONOFTHE2-DDWT1295
+Fig.2.Architectureoftheeight-parallelthree-level2-DDWT.
+TABLEIII
+ONVERSION
+ESULTSOF
+ULTIPLICATION
+PERATIONS
+SED
+IN
+DWTC
+OMPUTATIONFORTHE
+9/7W
+AVELET
+additionstructurehasbeenreducedtoatwo-stageaddition
+structure.Thedashedportionrepresentsthecircuitresource
+savedbythischange,andtheshadedportionindicatesthe
+speci\002cstageoftheadditionoperationthathasbeensaved.
+AccordingtoTable
+III
+,theproposedschemedeviation
+valueisontheorderofmagnitudeof10
+.However,this
+schemedeviationcorrespondstothemultiplierwithamul-
+tipliervalueof
+,employedinthecomputationof
+forthenormalizationprocessofthe
+component.Therefore,
+thisrelativelylargerschemedeviationissolelypresentin
+thenormalizationresultofthe
+HN
+.Onlythe
+normalizedresult
+LLN
+ofthe
+LL
+componentistransmitted
+betweenthelevels,soitdoesnotsigni\002cantlyaffectthe
+resultsofthemultilevel2-DDWT.Consequently,theprimary
+portionofthecalculationschemedeviationassociatedwiththe
+proposedapproximatemultiplierschemeinthisarticleison
+thesameorderofmagnitudeasthehardwareschemedeviation
+reportedinTable
+,whichis10
+III.H
+ARDWARE
+ESIGNOFTHE
+ARALLEL
+RCHITECTUREFORTHE
+ULTILEVEL
+2-DDWT
+A.Multilevel2-DDWTArchitectureandtheScanScheme
+illustratesthearchitectureoftheentirethree-level2-D
+DWTdesignandthedata\003ow.Thepurpleregionsrepresent
+thearchitectureofeach2-DDWTlevel.Thealternating
+shadedmodulesineach\002lter,labeledA,B,C,D,E,and
+F,correspondtotherespectivesubmodules.Themodules
+labeledTrepresenttransposemodules,whicharecomposed
+ofmultipleregistersandareusedtoadjustthetimingbetween
+theoutputsignalsofthecolumn\002lterandtheinputsignalsof
+therow\002lter.RAM-1,RAM-2,andRAM-3provideinternal
+storageresourcesforeachlevelofthe2-DDWT,while
+RAM-0servesastheinterlevelstorageresource.Inaddition
+tothedatastoredinRAM-0,theoutputsignallinesofthe
+previouslevel's2-DDWTaredirectlyconnectedtotheinput
+signallinesofthenextlevel,where
+representsthepixel
+signaloftheimageineach2-DDWTlevel,
+LN
+LLN
+representthenormalizedlow-frequencysignalobtainedafter
+1-DDWTand2-DDWT,respectively.Toensurethatthe
+designedhardwarearchitectureachievesahighHUEclose
+to100%,weemployeddifferentcircuitdesignsforthethree
+levelsofthe2-DDWT:afullyexpandedarchitectureforthe
+\002rstlevel,anintrasubmodulefoldedarchitectureforthesecond
+level,andanintersubmodulefoldedarchitecturebasedonthe
+intersubmodulefoldedforthethirdlevel.Thesedesignchoices
+willbefurtherelaboratedinSection
+Thisarticleadoptsthehorizontalzigzagscanningmethod.
+Inthe2-DDWTprocess,thecolumn\002lterisperformedbefore
+therow\002lter.Tooptimizethedatascanningprocedure,athree-
+inputarchitectureisemployed,enablingthe\002ltermoduleto
+process2
+1datainadjacentrowsof
+channelsinparallel.
+D)40(AI)-350(et)-350(al.:)-350(AREA-EFFICIENT)-350(VLSI)-350(ARCHITECTURE)-350(FOR)-350(HIGH-THR)40(OUGHPUT)-350(COMPUT)92.999(A)111.001(TION)-350(OF)-350(THE)-350(2-D)-350(D)29.999(WT)-20307(1295)]TJ ET q 1 0 0 1 53.998 476.434 cm /T1_0 6.974 Tf /Fm0 Do Q BT /T1_0 7.97 Tf 48.959 458.502 Td [(Fig.)-350(2.)-1050(Architecture)-350(of)-350(the)-350(eight-parallel)-349.996(three-le)24.993(v)15.006(el)-350.008(2-D)-349.996(D)30(WT)74(.)]TJ 107.685 -32.311 Td [(T)93(ABLE)-350(III)]TJ -91.332 -11.955 Td (C
+O)-62(N)-62(V)-61(E)-62(R)-61(S)-62(I)-62(O)-61.997(N)]TJ /T1_0 7.97 Tf 42.369 0 Td (R
+E)-62(S)-61(U)-62(L)30(T)-61(S)-374(O)-62(F)]TJ /T1_0 7.97 Tf 38.073 0 Td (M
+U)-62(L)30(T)-61(I)-62(P)-62(L)-60.993(I)-62.013(C)-61.997(A)49.011(T)-61.009(I)-61.997(O)-62(N)]TJ /T1_0 7.97 Tf 53.98 0 Td (O
+P)-62(E)-61(R)-62(A)49.999(T)-61.997(I)-61.997(O)-61.009(N)-61.997(S)]TJ /T1_0 7.97 Tf 39.89 0 Td (U
+S)-61(E)-62(D)]TJ -176.631 -8.967 Td [(I)-62(N)]TJ /T1_0 7.97 Tf 9.508 0 Td [(D)-20(W)-49.999(T)-299.997(C)]TJ /T1_0 6.376 Tf 26.811 0 Td [(O)-62(M)-62(P)-62(U)-60.993(T)30.991(A)48.995(T)-60.993(I)-61.997(O)-61.997(N)-374.006(F)-61.997(O)-61.009(R)-374.994(T)-60.993(H)-61.997(E)]TJ /T1_0 7.97 Tf 77.915 0 Td [(9)-49.999(/)-49.999(7)-299.997(W)]TJ /T1_0 6.376 Tf 20.435 0 Td [(A)73.001(V)-62(E)-61(L)-61(E)-61.997(T)]TJ ET q 1 0 0 1 49.626 285.17 cm /T1_0 6.376 Tf /Fm1 Do Q BT /T1_0 9.963 Tf 48.959 245.878 Td [(addition)-457(structure)-458(has)-457(been)-458(reduced)-457(to)-457(a)-458(tw)10(o-stage)-457(addition)]TJ 0 -11.955 TD [(structure.)-430(The)-431(dashed)-430(portion)-430(represents)-431(the)-430(circuit)-430(resource)]TJ T* [(sa)20(v)15(ed)-480(by)-481(this)-480(change,)-480(and)-479.995(the)-480.005(shaded)-480.999(portion)-480(indicates)-480(the)]TJ 0 -11.956 TD [(speci\002c)-350(stage)-350(of)-350(the)-350(addition)-350(operation)-350(that)-350(has)-350(been)-350(sa)20(v)15(ed.)]TJ 9.963 -11.955 Td [(According)-596(to)-596(T)80(able)]TJ 0 0 1 rg [-596(III)]TJ 0 g [(,)-596(the)-595(proposed)-596(scheme)-596(de)25.001(viation)]TJ -9.963 -11.955 Td [(v)25.001(alue)-472(is)-472(on)-472(the)-472(order)-473(of)-472(magnitude)-471.995(of)-472.005(10)]TJ /T1_1 6.974 Tf 177.383 3.617 Td (\000
+3
+.)-472(Ho)25.001(we)25.001(v)14.996(er)40(,)-471.995(this)]TJ -186.808 -11.955 Td [(scheme)-452(de)25.001(viation)-452(corresponds)-452(to)-452(the)-452(multiplier)-452(with)-452(a)-452(mul-)]TJ 0 -11.955 TD [(tiplier)-439(v)25.001(alue)-439.002(of)]TJ /T1_2 9.963 Tf 67.152 0 Td (K
+2
+=\016
+,)-439(emplo)10(yed)-439.002(in)-437.998(the)-439.002(computation)-439.002(of)]TJ 0 0 1 rg 145.952 0 Td (\(2h\)
+for)-300.996(the)-302.009(normalization)-300.996(process)-300.996(of)-301.006(the)]TJ /T1_2 9.963 Tf 148.25 0 Td (H
+component.)-300.996(Therefore,)]TJ -159.53 -11.956 Td [(this)-536.005(relati)25.004(v)14.996(ely)-535.995(lar)17.997(ger)-535.001(scheme)-535.995(de)24.993(viation)-535.995(is)-536.005(solely)-535.001(present)-535.995(in)]TJ T* [(the)-396.001(normalization)-396.001(result)-396.001(of)-396.995(t)0.994(he)]TJ /T1_2 9.963 Tf 130.616 0 Td (H
+component
+H)-177.002(N)]TJ /T1_0 9.963 Tf 16.757 0 Td [(.)-396.001(Only)-396.001(the)]TJ -208.576 -11.955 Td [(normalized)-399.996(result)]TJ /T1_2 9.963 Tf 75.492 0 Td [(L)-134.001(L)-145.996(N)]TJ /T1_0 9.963 Tf 25.657 0 Td [(of)-399.996(the)]TJ /T1_2 9.963 Tf 29.006 0 Td [(L)-134.001(L)]TJ /T1_0 9.963 Tf 17.179 0 Td [(component)-399.996(is)-401(t)0.994(ransmitted)]TJ -147.334 -11.955 Td [(between)-570.002(the)-570.002(le)25.004(v)14.996(els,)-569.992(so)-570.002(it)-570.002(does)-568.998(not)-570.002(signi\002cantly)-570.002(af)25.004(fect)-570.002(the)]TJ T* [(results)-308.002(of)-308.996(the)-308.002(multile)25.004(v)14.996(el)-309.006(2-D)-307.992(D)29.992(WT)74.007(.)-308.002(Consequently)65.003(,)-309.006(the)-308.002(primary)]TJ T* [(portion)-258.005(of)-257.995(the)-257.001(calculation)-257.995(scheme)-258.005(de)25.004(viation)-258.005(associated)-257.001(with)-257.995(the)]TJ 0 -11.956 TD [(proposed)-399.996(approximate)-401(multiplier)-400.006(scheme)-399.996(in)-400.006(this)-401(article)-399.996(is)-400.006(on)]TJ 0 -11.955 TD [(the)-255.004(same)-255.997(order)-255.004(of)-254.994(magnitude)-255.004(as)-254.994(the)-256.007(hardw)10.007(are)-255.004(scheme)-255.004(de)25.004(viation)]TJ T* [(reported)-349.999(in)-349.999(T)79.999(able)]TJ 0 0 1 rg 73.295 0 Td (II
+,)-349.999(which)-349.999(is)-349.999(10)]TJ /T1_1 6.974 Tf 60.543 3.616 Td (\000
+4
+.
+I)-49.997(I)-50.007(I)-49.997(.)-549.997(H)]TJ /T1_0 7.97 Tf 27.108 0 Td [(A)-62.007(R)-61.994(D)-31.003(W)59.008(A)-62.007(R)-61.994(E)]TJ /T1_0 9.963 Tf 45.021 0 Td (D
+E)-61.003(S)-61.994(I)-62.007(G)-61.994(N)-373.998(O)-62.007(F)-373.998(T)-61.003(H)-61.994(E)]TJ /T1_0 9.963 Tf 61.528 0 Td (P
+A)-62.007(R)-60.991(A)-62.007(L)-61.994(L)-61.003(E)-61.994(L)]TJ /T1_0 9.963 Tf -159.261 -11.955 Td (A
+R)-62.007(C)-60.991(H)-62.007(I)-61.994(T)-62.007(E)-60.991(C)-62.007(T)-61.003(U)-61.994(R)-62.007(E)-373.998(F)-60.991(O)-62.007(R)-373.998(T)-61.994(H)-62.007(E)]TJ /T1_0 9.963 Tf 101.727 0 Td (M
+U)-62.007(L)30.012(T)-61.003(I)-62.007(L)-61.994(E)-61.003(V)-61.994(E)-62.007(L)]TJ /T1_0 9.963 Tf 49.563 0 Td [(2)-49.997(-)-50.007(D)-299.992(D)-20.005(W)-49.997(T)]TJ /T1_2 9.963 Tf -188.268 -18.407 Td [(A.)-399.996(Multile)14.996(vel)-349.999(2-D)-349.999(D)40(WT)-349.999(Ar)36.998(c)14.996(hitectur)36.998(e)-349.999(and)-349.999(the)-349.999(Scan)-349.999(Sc)14.996(heme)]TJ /T1_0 9.963 Tf 9.963 -16.75 Td (Fig.
+2
+illustrates)-241.001(the)-239.998(architecture)-239.998(of)-240.008(the)-240.991(entire)-240.008(three-le)25.004(v)14.996(el)-239.998(2-D)]TJ -35.507 -11.955 Td [(D)30.002(WT)-373.999(design)-374.009(and)-374.992(the)-373.999(data)-374.009(\003o)25.004(w)65.003(.)-373.999(The)-375.002(purple)-373.999(re)14.996(gions)-373.999(represent)]TJ 0 -11.956 TD [(the)-600.998(architecture)-600.004(of)-600.998(each)-600.998(2-D)-600.004(D)30.002(WT)-600.998(le)24.993(v)15.006(el.)-600.004(The)-600.998(alternating)]TJ 0 -11.955 TD [(shaded)-487.001(modules)-485.998(in)-487.001(each)-487.001(\002lter)40(,)-487.001(labeled)-485.998(A,)-487.001(B,)-487.001(C,)-487.001(D,)-485.998(E,)-487.001(and)]TJ T* [(F)79.999(,)-578.002(correspond)-578.002(to)-577.992(the)-578.002(respecti)24.993(v)15.006(e)-576.998(submodules.)-578.002(The)-578.002(modules)]TJ T* [(labeled)-413.998(T)-415.002(represent)-413.998(transpose)-413.998(modules,)-414.008(which)-414.992(are)-413.998(composed)]TJ T* [(of)-282.998(multiple)-282.998(re)14.996(gisters)-282.998(and)-282.998(are)-282.998(used)-283.008(t)1.004(o)-282.998(adjust)-282.998(the)-282.998(timing)-283.008(between)]TJ 0 -11.956 TD [(the)-306.004(output)-305.994(signals)-306.004(of)-305.994(the)-306.998(column)-306.004(\002lter)-306.004(and)-305.994(the)-306.004(input)-305.994(signals)-306.004(of)]TJ 0 -11.955 TD [(the)-373.999(ro)24.993(w)-373.999(\002lter)55.006(.)-373.999(RAM-1,)-373.999(RAM-2,)-374.009(and)-373.999(RAM-3)-373.999(pro)15.006(vide)-374.009(internal)]TJ T* [(storage)-597.996(resources)-597.003(for)-597.996(each)-598.007(le)25.004(v)14.996(el)-597.003(of)-597.996(the)-597.996(2-D)-597.003(D)30.002(WT)73.997(,)-597.996(while)]TJ T* [(RAM-0)-397.005(serv)15.006(es)-397.005(as)-396.995(the)-397.998(interle)24.993(v)15.006(el)-397.005(storage)-396.995(resource.)-397.005(In)-396.995(addition)]TJ T* [(to)-439.996(the)-440.006(data)-439.996(stored)-440.006(in)-439.996(RAM-0,)-440.006(the)-439.996(output)-439.996(signal)-440.006(lines)-439.996(of)-440.006(the)]TJ T* [(pre)25.004(vious)-336.007(le)25.004(v)14.996(el')55.006(s)-336.007(2-D)-334.993(D)29.992(WT)-335.997(are)-335.997(directly)-336.007(connected)-335.997(to)-335.003(the)-335.997(input)]TJ 0 -11.956 TD [(signal)-474.003(lines)-474.003(of)-474.996(the)-474.003(ne)15.006(xt)-474.003(le)25.004(v)14.996(el,)-474.003(where)]TJ /T1_2 9.963 Tf 159.237 0 Td (x
+represents)-474.003(the)-474.003(pix)15.006(el)]TJ -169.272 -11.955 Td [(signal)-412.001(of)-412.001(the)-412.001(i)1.004(mage)-412.001(in)-412.001(each)-412.001(2-D)-412.001(D)30.002(WT)-412.001(le)25.004(v)14.996(el,)]TJ /T1_2 9.963 Tf 191.446 0 Td [(L)-145.996(N)]TJ /T1_0 9.963 Tf 18.897 0 Td (and
+L)-134.001(L)-145.996(N)]TJ /T1_0 9.963 Tf -229.39 -11.955 Td [(represent)-393(the)-393(normalized)-393(lo)25.004(w-frequenc)14.996(y)-393(signal)-393(obtained)-393(after)]TJ 0 -11.955 TD [(1-D)-514.996(D)29.992(WT)-514.996(and)-514.996(2-D)-515.006(D)30.002(WT)73.997(,)-516(respecti)25.004(v)14.996(ely)65.003(.)-514.996(T)79.999(o)-515.006(ensure)-514.996(that)-515.006(the)]TJ T* [(designed)-496.999(hardw)9.997(are)-496.999(architecture)-498.002(achie)25.004(v)14.996(es)-496.999(a)-496.999(high)-496.999(HUE)-496.999(close)]TJ T* [(to)-375.002(100%,)-375.996(we)-375.002(emplo)9.997(yed)-375.996(dif)25.004(ferent)-375.002(circuit)-376.006(designs)-374.992(for)-376.006(the)-374.992(three)]TJ 0 -11.956 TD [(le)25.004(v)14.996(els)-356.001(of)-356.995(the)-356.001(2-D)-357.005(D)30.002(WT)49.997(:)-355.991(a)-357.005(ful)1.004(ly)-357.005(e)15.006(xpanded)-356.001(architecture)-357.005(for)-356.001(the)]TJ 0 -11.955 TD [(\002rst)-236.003(le)25.004(v)14.996(el,)-234.999(an)-236.003(intrasubmodule)-234.999(folded)-235.993(architecture)-235.009(for)-235.993(the)-234.999(second)]TJ T* [(le)25.004(v)14.996(el,)-332.995(and)-333.005(an)-332.002(intersubmodule)-332.995(folded)-333.005(architecture)-332.995(based)-332.002(on)-332.995(the)]TJ T* [(intersubmodule)-249.001(folded)-249.995(for)-249.001(the)-249.001(third)-249.001(le)25.004(v)14.996(el.)-250.005(These)-248.991(design)-249.001(choices)]TJ T* [(will)-349.999(be)-349.999(further)-349.999(elaborated)-349.999(in)-350.009(Section)]TJ 0 0 1 rg 152.069 0 Td (III-D
+.
+This)-373.999(article)-375.002(adopts)-373.999(the)-373.999(horizontal)-373.999(zigzag)-375.002(scanning)-373.999(method.)]TJ -9.963 -11.956 Td [(In)-260.002(the)-258.999(2-D)-260.002(D)30.002(WT)-260.002(process,)-259.992(the)-259.009(column)-259.992(\002lter)-260.002(is)-258.999(performed)-260.002(before)]TJ T* [(the)-236.996(ro)24.993(w)-236.003(\002lter)55.006(.)-236.996(T)79.999(o)-236.003(optimize)-236.996(the)-237.006(data)-236.003(scanning)-236.996(procedure,)-236.996(a)-236.003(three-)]TJ T* [(input)-404.995(architecture)-405.005(is)-405.005(emplo)10.007(yed,)-405.005(enabling)-404.995(the)-405.005(\002lter)-404.995(module)-405.005(to)]TJ T* [(process)-294(2)]TJ /T1_2 9.963 Tf 38.295 0 Td (S
+C
+1)-294(data)-294(in)-294(adjacent)-293.006(ro)25.004(ws)-294(of)]TJ /T1_2 9.963 Tf 108.016 0 Td (S
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+1296IEEETRANSACTIONSONVERYLARGESCALEINTEGRATION\(VLSI\SYSTEMS,VOL.33,NO.5,MAY2025
+Fig.3.Hardwaredesignofthe\002ltercomputationmodule.
+ThisdesignchoiceminimizestheutilizationofRAMsinthe
+DWTcomputationcircuit.Thescanschemeisillustratedinthe
+upperleftcornerofFig.
+2
+,wherethediagonalareaindicates
+theoverlappingdatafromtwoadjacentscansbeforeandafter.
+B.HardwareDesignoftheFilterComputationModule
+The2-DDWTcomputationmoduleconsistsoftwo\002lter
+computationmodules,speci\002callydesignedforcolumnand
+row\002lters,alongwithatransposemoduleforcomponent
+timingadjustment.Thecircuitdesignofthe\002ltercomputation
+moduleisshownasFig.
+Theinputdata
+,and
+ofthe\002lter
+computationmodulerepresenttwo-pixeldatafromadjacent
+evenrowsandone-pixeldatafromoddrowsoftheinput
+image.Thecomputedresultsof
+,and
+inthe
+\002ltercomputationmodulefromthepreviousscanaredenoted
+\r\016
+,and
+.Inthe
+column\002ltercomputationmodule,asthescanningtimeinter-
+valbetweentwoadjacentdatatobeprocessedis
+cycles
+,thesethreevalues
+\r\016
+needtobestoredinthree
+-depthRAMs.
+Intherow\002ltercomputationmodule,sincethescanningtime
+intervalbetweentwoadjacentdatatobeprocessedisone
+clockcycle
+,onlythreeone-depthbuffersarerequiredin
+termsofmemoryresources.Thede\002nitionofacomputation
+submodulereferstotheportionofthecircuitwithinthe
+computationmodulethatcorrespondstoeachmultiplication
+operationduringitsrespectivecomputationcycle.InFigs.
+,thetwoadjacentcomputationsubmodulesareindicated
+bydifferentcolors.ThemultiplicationoperationsinFig.
+convertedaccordingtoTable
+,andtheresultsareshownin
+.Eachmultiplicationoperationincorporatesthreeadders,
+andthreeD\003ip-\003ops\(redsquaresinFig.
+\toretainthe
+intermediatecomputationresults,supplementaryinverse,and
+shiftoperations.
+Formulae
+illustratethattheDWTcom-
+putationreliesonthepreviousscan'sresultsforaccurate
+Fig.4.Structureofthetwo-stageadditionoperationsaftermorphing
+themultiplicationoperationswithmultipliersvalueof\(a\1
+,\(b\1
+=\013\f
+\013\016=
+,\(d\
+\013\f\r\016=
+,\(e\1
+=\r\016
+,and\(f\
+timing.Thus,whenapplyingtheDWTtransformationtoan
+image,aboundaryextensionmethodisoftenemployedto
+compensatefordataaccuracyintheboundaryregionwhere
+thereisnocorrespondingdatafromthepreviousscan.Among
+theavailablemethods,symmetricextensioniswidelyadopted
+asityieldscoef\002cientsthatenableperfectreconstructionand
+isparticularlysuitableforlow-bit-ratecoders
+[15]
+.Therefore,
+thisarticlealsoutilizesthesymmetricextensionmethod.
+Taking
+\(2b\
+asanexample,when
+0,thevalue
+usedinsteadof
+duetotheunavailabilityofthelatter.
+Asaresult,
+/=\013\f
+iscalculatedas
+/=\013\f
+C.MultichannelArchitectureforParallelComputation
+Whenthecircuitareaissuf\002cient,achievingashorter
+rawimage-processingtimebecomesanimportantobjective.
+Numerousresearchershaveexploredthisareaandproposed
+schemesbasedontheDWTcomputationarchitectureto
+increasetheparallelismfactor
+\(thenumberofchannelsin
+thethree-inputsingle-channel2-DDWTcomputationmodule\
+amongmultiplemodulesorexpandtheprocessingblocksize
+\(thenumberofvaliddatapointsinasinglescanofthe2-D
+DWT\toaccommodatemoreinputsintheconvolutionalDWT
+computationarchitecture.Theseschemeseffectivelyreduce
+thecomputationtimefortheoriginalimageandimproveover-
+allcomputationef\002ciency.However,thefocusofthisarticle
+isonarchitecturesformultilevel2-DDWT.Convolution-
+basedDWTarchitecturestendtoexhibitlowerhardware
+utilizationduetoinvaliddatainputsinhigh-levelarchitectures.
+Conversely,thelifting-basedarchitecturedemonstratesgreater
+regularity,enablingincreasedHUEbycollapsingandreusing
+thesubmodules.Therefore,thisarticleadoptsthecorrespond-
+ingschemebasedontheliftingarchitecture.
+Whenemployingamultichannelparallelscheme,theRAM
+illustratedinFig.
+canberelocatedoutsidethemodule.Each
+levelofthe2-DDWTutilizedinthisarticleisscannedin
+rowsaschannels.ByadoptingamultichannelDWTarchi-
+tecture,itbecomespossibletoobtainthecalculationdata
+correspondingtotwoadjacentsetsofimagedatapoints
+withinthesameclockcycle.Consequently,thereisnoneed
+towaitforthedatafromthepreviousscan,asrequired
+intheoriginalsingle-channelDWTarchitecture.Toprovide
+anexample,Fig.
+depictsthe
+-channelarchitecturefor
+1296)-21986(IEEE)-350(TRANSA)40(CTIONS)-350(ON)-350(VER)65(Y)-350(LARGE)-350(SCALE)-350(INTEGRA)111(TION)-350(\(VLSI\))-350(SYSTEMS,)-350(V)40(OL.)-350(33,)-350(NO.)-350(5,)-350(MA)105(Y)-350(2025)]TJ ET q 1 0 0 1 49.989 534.393 cm /T1_0 6.974 Tf /Fm0 Do Q BT /T1_0 7.97 Tf 48.959 516.461 Td [(Fig.)-350(3.)-1050(Hardw)10(are)-350(design)-350(of)-350(the)-349.996(\002lter)-350.008(computation)-349.996(module.)]TJ /T1_0 9.963 Tf 0 -34.543 TD [(This)-362(design)-362(choice)-361(minimizes)-362(the)-362(utilization)-362(of)-362.004(RAMs)-361(in)-361.994(the)]TJ 0 -11.955 TD [(D)30(WT)-239(computation)-239(circuit.)-239.004(The)-238.994(scan)-239.004(scheme)-238(is)-239.004(illustrated)-238.994(in)-239.004(the)]TJ T* [(upper)-354(left)-354(corner)-354(of)-354(Fig.)]TJ 0 0 1 rg [-354(2)]TJ 0 g [(,)-354(where)-354(the)-354(diagonal)-354.004(area)-353.994(indicates)]TJ T* [(the)-290(o)15(v)14.996(erlapping)-289.995(data)-289.001(from)-290.005(tw)10.007(o)-290.005(adjacent)-290.005(scans)-289.995(before)-289(and)-290(after)54.996(.)]TJ /T1_1 9.963 Tf 0 -29.16 TD [(B.)-400(Har)37(dwar)37(e)-349.999(Design)-349.999(of)-349.999(the)-350.009(F)45.008(ilter)-349.999(Computation)-350.009(Module)]TJ /T1_0 9.963 Tf 9.963 -15.598 Td [(The)-433(2-D)-433(D)30.002(WT)-432.999(computation)-432.999(module)-432.999(consists)-432.999(of)-432.999(tw)9.997(o)-432.999(\002lter)]TJ -9.963 -11.955 Td [(computation)-474(modules,)-473(speci\002cally)-474(designed)-472.999(for)-474.003(column)-472.999(and)]TJ 0 -11.955 TD [(ro)25.001(w)-539(\002lters,)-538.996(along)-539.006(with)-538.996(a)-539.006(t)1.004(ranspose)-538.996(module)-539.006(for)-538.996(component)]TJ T* [(timing)-286(adjustment.)-285(The)-286(circuit)-285.006(design)-286(of)-284.996(the)-286(\002lter)-285(computation)]TJ 0 -11.956 TD [(module)-350(is)-350(sho)25.001(wn)-349.999(as)-349.999(Fig.)]TJ 0 0 1 rg 103.81 0 Td (3
+.
+The)-311.997(input)-313.001(data)]TJ /T1_1 9.963 Tf 62.179 0 Td (x
+.
+2
+n
+/
+,
+x
+.
+2
+n
+C
+2
+/
+,)-312.007(and)]TJ /T1_1 9.963 Tf 32.068 0 Td (x
+.
+2
+n
+C
+1
+/
+of)-311.997(the)-313.001(\002lter)]TJ -205.542 -11.955 Td [(computation)-464.005(module)-463.995(represent)-464.999(tw)9.997(o-pix)15.006(el)-464.005(data)-463.995(from)-464.005(adjacent)]TJ 0 -11.955 TD [(e)25.004(v)14.996(en)-509.004(ro)25.004(ws)-508(and)-509.004(one-pix)15.006(el)-509.004(data)-509.004(from)-508(odd)-508.994(ro)24.993(ws)-508.994(of)-508(the)-509.004(input)]TJ T* [(image.)-490.003(The)-489.993(computed)-490.003(results)-490.003(of)]TJ 0 0 1 rg 140.343 0 Td (\(2a\)
+,
+\(2c\)
+,)-490.003(and)]TJ 0 0 1 rg 42.68 0 Td (\(2f\)
+in)-490.003(the)]TJ -226.251 -11.955 Td [(\002lter)-319.997(computation)-321.001(module)-320.007(from)-319.997(the)-319.997(pre)24.993(vious)-321.001(scan)-319.997(are)-319.997(denoted)]TJ 0 -11.956 TD (as
+y
+.
+2
+n
+\000
+1
+/=\013
+,
+\r)-159.998(\016)]TJ /T1_1 9.963 Tf 11.915 0 Td (y
+.
+2
+n
+\000
+2
+/=
+K
+,)-359.003(and)]TJ /T1_2 9.963 Tf 24.026 0 Td (\016
+H
+.
+2
+n
+\000
+3
+/=
+K
+.)-359.003(In)-359.003(the)]TJ -220.946 -11.955 Td [(column)-316.002(\002lter)-316.002(computation)-315.992(module,)-316.002(as)-315.008(the)-315.992(scanning)-316.002(time)-316.002(inter)20.005(-)]TJ 0 -11.955 TD [(v)25.004(al)-483.006(between)-484(tw)10.007(o)-483.006(adjacent)-484(data)-482.996(to)-484(be)-483.006(processed)-482.996(is)]TJ /T1_1 9.963 Tf 216.863 0 Td (N
+clock
+c)14.996(ycles)]TJ /T1_1 9.963 Tf 28.617 0 Td (T
+clk
+,)-365.005(these)-365.999(three)-364.995(v)24.993(alues)]TJ /T1_1 9.963 Tf 83.283 0 Td (y
+.
+2
+n
+\000
+1
+/=\013
+,
+\r)-159.998(\016)]TJ /T1_1 9.963 Tf 11.916 0 Td (y
+.
+2
+n
+\000
+2
+/=
+K
+,
+and
+\016
+H
+.
+2
+n
+\000
+3
+/=
+K
+need)-289.001(to)-289.001(be)-289.001(stored)-289.001(in)-289.001(three)]TJ /T1_1 9.963 Tf 105.93 0 Td (N
+-depth)-289.001(RAMs.)]TJ -193.665 -11.955 Td [(In)-319.003(the)-317.999(ro)25.004(w)-317.999(\002lter)-319.003(computation)-317.999(module,)-319.003(since)-317.999(the)-318.993(scanning)-317.999(time)]TJ 0 -11.956 TD [(interv)25.004(al)-508(between)-508(tw)9.997(o)-509.004(adjacent)-508(data)-508(to)-508(be)-508.994(processed)-508(is)-508(one)]TJ 0 -11.955 TD [(clock)-372.001(c)14.996(ycle)]TJ /T1_1 9.963 Tf 50.096 0 Td (T
+clk
+,)-372.001(only)-372.001(three)-372.995(one-depth)-372.001(b)19.995(uf)25.004(fers)-372.001(are)-372.001(required)-372.001(in)]TJ -64.267 -11.955 Td [(terms)-389.999(of)-389.999(memory)-389.999(resources.)-390.009(The)-389.999(de\002nition)-389.999(of)-389.999(a)-389.999(computation)]TJ T* [(submodule)-584.004(refers)-583.994(to)-584.998(the)-584.004(portion)-584.004(of)-583.994(the)-584.998(circuit)-584.004(within)-584.004(the)]TJ T* [(computation)-440.999(module)-440.999(that)-440.999(corresponds)-440.999(to)-440.999(each)-440.999(multiplication)]TJ T* [(operation)-399.996(during)-401(its)-400.006(respecti)25.004(v)14.996(e)-399.996(computation)-400.006(c)15.006(ycle.)-401(In)-400.006(Figs.)]TJ 0 0 1 rg 246.076 0 Td (2
+and
+3
+,)-287.003(the)-287.997(t)1.004(w)9.997(o)-287.997(adjacent)-287.003(computation)-287.003(submodules)-286.993(are)-287.003(indicated)]TJ -17.245 -11.955 Td [(by)-297.001(dif)25.004(ferent)-297.001(colors.)-297.001(The)-297.001(multiplication)-297.001(operati)1.004(on)-1.004(s)-295.997(in)-297.001(Fig.)]TJ 0 0 1 rg 230.953 0 Td (3
+are
+con)40(v)14.996(erted)-327.997(according)-329(to)-327.997(T)79.999(able)]TJ 0 0 1 rg 120.737 0 Td (III
+,)-329(and)-327.997(the)-328.007(results)-329(are)-327.997(sho)25.004(wn)-328.007(in)]TJ -120.737 -11.955 Td (Fig.
+4
+.)-239.998(Each)-239.004(multiplication)-239.998(operation)-239.004(incorporates)-239.998(three)-239.004(adders,)]TJ -18.162 -11.955 Td [(and)-485.998(three)-485.004(D)-485.998(\003ip-\003ops)-485.998(\(red)-485.004(squares)-485.998(in)-485.998(Fig.)]TJ 0 0 1 rg 185.633 0 Td (4
+\))-485.998(to)-486.008(ret)1.004(ain)-485.998(the)]TJ -185.633 -11.956 Td [(intermediate)-385(computation)-385(results,)-385(supplementary)-385(in)40(v)14.996(erse,)-385(and)]TJ T* [(shift)-349.999(operations.)]TJ 9.963 -11.955 Td [(F)14.996(ormulae)]TJ 0 0 1 rg 41.674 0 Td (\(2b\)
+and
+\(2d\)
+\226
+\(2h\)
+illustrate)-364.995(that)-364.001(the)-365.005(D)30.002(WT)-364.001(com-)]TJ -131.686 -11.955 Td [(putation)-570.002(relies)-570.995(on)-570.002(the)-571.006(pre)25.004(vious)-570.002(scan')55.006(s)-570.002(results)-571.006(for)-569.992(accurate)]TJ ET q 1 0 0 1 313.003 612.134 cm /T1_0 9.963 Tf /Fm1 Do Q BT /T1_0 7.97 Tf 311.973 597.19 Td [(Fig.)-581.999(4.)-1746(Structure)-582.001(of)-581.999(the)-581.999(tw)10(o-stage)-582.001(addition)-581.999(operations)-582.001(after)-581.999(morphing)]TJ 0 -8.966 TD [(the)-491.001(multiplication)-491.001(operations)-492.002(with)-490.998(multipliers)-490.998(v)24.993(alue)-490.998(of)-490.998(\(a\))-492.002(1)]TJ /T1_2 7.97 Tf (=\013
+,)-491.001(\(b\))-492.001(1)]TJ /T1_2 7.97 Tf 23.101 0 Td [(=\013)30(\f)]TJ /T1_0 7.97 Tf 13.111 0 Td (,
+\(c\)
+\013)-40(\016)-40(=)]TJ /T1_1 7.97 Tf 12.848 0 Td (K
+,)-350(\(d\))]TJ /T1_2 7.97 Tf 16.865 0 Td [(\013)30(\f)-70(\r)-159.998(\016)-40(=)]TJ /T1_1 7.97 Tf 22.619 0 Td (K
+,)-350(\(e\))-350(1)]TJ /T1_2 7.97 Tf [(=\r)-159.998(\016)]TJ /T1_0 7.97 Tf 33.172 0 Td [(,)-350(and)-350(\(f\))]TJ /T1_1 7.97 Tf 30.318 0 Td (K
+2
+=\016
+.
+timing.)-418(Thus,)-418(when)-418.003(applying)-417.993(the)-418.003(D)30(WT)-417(transformation)-418(to)-418(an)]TJ 0 -11.955 TD [(image,)-504(a)-504(boundary)-504(e)15(xtension)-505(method)-504.005(is)-503.995(often)-504.005(emplo)10.007(yed)-504.005(to)]TJ T* [(compensate)-419(for)-418(data)-419(accurac)15(y)-419(in)-418(the)-418.997(boundary)-418.003(re)14.996(gion)-418.997(where)]TJ T* [(there)-282(is)-281(no)-282(corresponding)-282.005(data)-281.001(from)-281.995(the)-282.005(pre)25.004(vious)-281.001(scan.)-281.995(Among)]TJ T* [(the)-311(a)20(v)25.001(ailable)-312(methods,)-311(symmetric)-311(e)15(xtension)-312(is)-311(widely)-311(adopted)]TJ T* [(as)-348.001(it)-349(yields)-348.001(coef)25.004(\002cients)-348.001(that)-348.001(enable)-348.995(perfect)-348.001(reconstruction)-348.001(and)]TJ 0 -12.12 TD [(is)-319(particularly)-319(suitable)-319(for)-319(l)1(o)25.001(w-bit-rate)-319(coders)]TJ 0 0 1 rg [-319([15])]TJ 0 g [(.)-319(Therefore,)]TJ 0 -11.955 TD [(this)-606(article)-607(also)-605.996(utilizes)-606.006(the)-607(symmetri)1.004(c)-607(e)15(xtension)-606(method.)]TJ T* [(T)80(aking)]TJ 0 0 1 rg [-352(\(2b\))]TJ 0 g [-352(as)-351.996(an)-352.006(e)15.006(xample,)-352.006(when)]TJ /T1_1 9.963 Tf 140.438 0 Td (n
+D
+0,)-352(the)-352(v)25.004(alue)]TJ /T1_1 9.963 Tf 52.132 0 Td (y
+.
+1
+/=\013
+is
+used)-283(instead)-283(of)]TJ /T1_1 9.963 Tf 63.881 0 Td (y
+.
+\000
+1
+/=\013
+due)-283(to)-283(the)-282.998(una)19.995(v)25.004(ailability)-282.998(of)-282.998(the)-282.998(latter)54.996(.)]TJ -102.596 -11.956 Td [(As)-350(a)-350(result,)]TJ /T1_1 9.963 Tf 51.218 0 Td (y
+.
+0
+/=\013)29.992(\f)]TJ /T1_0 9.963 Tf 32.289 0 Td [(is)-350(calculated)-350(as)]TJ /T1_1 9.963 Tf 66.061 0 Td (x
+.
+0
+/=\013)29.992(\f)]TJ /T1_3 9.963 Tf 32.289 0 Td (C
+2
+y
+.
+1
+/=\013
+.
+C.)-400(Multic)15(hannel)-350(Ar)37(c)14.996(hitectur)36.998(e)-349.999(for)-349.999(P)79.999(ar)15.006(allel)-349.999(Computation)]TJ /T1_0 9.963 Tf 9.963 -16.178 Td [(When)-584(the)-584(circuit)-584(area)-584(is)-584(suf)25.004(\002cient,)-584.004(achie)25.004(ving)-584.004(a)-583.994(shorter)]TJ -9.963 -11.955 Td [(ra)15(w)-446(image-processing)-446(time)-446(becomes)-446(an)-446(important)-446(objecti)25.001(v)14.996(e.)]TJ 0 -11.956 TD [(Numerous)-426(researchers)-425(ha)20.005(v)14.996(e)-426(e)15(xplored)-426(this)-426(area)-425(and)-426.003(proposed)]TJ 0 -11.955 TD [(schemes)-653(based)-652(on)-653.002(the)-653.002(D)30.002(WT)-651.998(computation)-653.002(archite)1.004(cture)-653(to)]TJ T* [(increase)-402(the)-402(parallelism)-402.997(f)9.997(actor)]TJ /T1_1 9.963 Tf 128.756 0 Td (S
+\(the)-402(number)-402(of)-402.997(channels)-402.003(in)]TJ -138.193 -11.955 Td [(the)-271(three-input)-270(single-channel)-271.004(2-D)-270(D)30.002(WT)-271(computation)-270(module\))]TJ T* [(among)-347(multiple)-346(modules)-347(or)-347(e)14.996(xpand)-345.994(the)-347.008(processing)-345.994(block)-346.998(size)]TJ /T1_1 9.963 Tf 0.877 -11.955 Td (P
+\(the)-299(number)-300(of)-299(v)25.001(alid)-300(data)-299(points)-299(in)-300(a)-299(single)-298.998(scan)-300.002(of)-298.998(the)-300.002(2-D)]TJ -10.764 -11.956 Td [(D)30(WT\))-263(to)-262(accommodate)-263.004(more)-262.994(inputs)-262(in)-263.004(the)-262(con)40(v)20(olutional)-263(D)30(WT)]TJ T* [(computation)-516(architecture.)-515(These)-516(schemes)-516(ef)25.004(fec)0.994(ti)25.004(v)14.996(ely)-516(reduce)]TJ T* [(the)-272(computation)-272(time)-273.001(for)-271.997(the)-271.997(original)-272.007(image)-273.001(and)-271.997(impro)14.996(v)15.006(e)-271.997(o)14.996(v)14.996(er)20.005(-)]TJ T* [(all)-392(computation)-392(ef)25.001(\002cienc)15(y)65(.)-392.006(Ho)25.004(we)25.004(v)14.996(er)40(,)-393(the)-391.996(focus)-392.006(of)-391.996(this)-391.996(article)]TJ T* [(is)-570(on)-570(architectures)-570(for)-570.002(multile)25.004(v)14.996(el)-570.002(2-D)-570.002(D)30.002(WT)74.007(.)-570.002(Con)40(v)19.995(olution-)]TJ 0 -11.956 TD [(based)-620(D)30(WT)-620(architectures)-621.003(tend)-619.999(to)-619.999(e)14.996(xhibit)-620.992(lo)24.993(wer)-619.999(hardw)9.997(are)]TJ 0 -11.955 TD [(utilization)-243(due)-244(to)-242.999(in)40(v)24.993(alid)-242.999(data)-242.999(inputs)-244.003(in)-242.999(high-le)25.004(v)14.996(el)-242.999(architectures.)]TJ T* [(Con)40(v)15(ersely)65(,)-293(the)-293(lifting-based)-293(architecture)-293(demonstrates)-293.006(greater)]TJ T* [(re)15(gularity)65(,)-338(enabling)-339(increased)-338(HUE)-338(by)-339(collapsi)1(ng)-339(and)-338(reusing)]TJ T* [(the)-315(submodules.)-315(Therefore,)-315(this)-315(article)-315(adopts)-315(the)-315(correspond-)]TJ T* [(ing)-350(scheme)-350(based)-350(on)-350(the)-350(lifting)-350(architecture.)]TJ 9.963 -11.956 Td [(When)-304(emplo)10(ying)-305(a)-303.997(multichannel)-304.007(parallel)-303.997(scheme,)-305(the)-304(RAM)]TJ -9.963 -11.955 Td [(illustrated)-298.001(in)-298.001(Fig.)]TJ 0 0 1 rg 72.289 0 Td (3
+can)-298.998(be)-298.005(relocated)-297.994(outside)-298.005(the)-297.994(module.)-298.005(Each)]TJ -80.239 -11.955 Td [(le)25.004(v)14.996(el)-458.997(of)-459.007(the)-460(2-D)-458.997(D)30.002(WT)-459.007(utilized)-458.997(in)-458.997(this)-460(article)-459.007(is)-458.997(scanned)-458.997(in)]TJ T* [(ro)25.004(ws)-473.009(as)-473.993(channels.)-472.999(By)-474.003(adopting)-472.999(a)-472.999(multichannel)-474.003(D)30.002(WT)-472.999(archi-)]TJ T* [(tecture,)-543.001(it)-543.001(becomes)-541.997(possible)-543.001(to)-543.001(obtain)-543.001(the)-541.997(calculation)-543.001(data)]TJ T* [(corresponding)-624.004(to)-623.994(tw)9.997(o)-624.004(adjacent)-623.994(sets)-623(of)-624.004(image)-623.994(data)-624.004(points)]TJ 0 -11.956 TD [(within)-402.003(the)-401.993(same)-402.003(clock)-402.003(c)15.006(ycle.)-402.003(Consequent)1.004(ly)63.999(,)-401(there)-402.003(is)-402.003(no)-401.993(need)]TJ 0 -11.955 TD [(to)-587.999(w)9.997(ait)-587.999(for)-587.999(the)-587.999(data)-587.999(from)-587.005(the)-587.999(pre)25.004(vious)-587.999(scan,)-587.999(as)-587.999(required)]TJ T* [(in)-423.996(the)-424.006(original)-424.999(singl)1.004(e-channel)-424.999(D)29.992(WT)-423.996(architecture.)-423.996(T)79.999(o)-424.006(pro)15.006(vide)]TJ T* [(an)-571.006(e)15.006(xample,)-571.006(Fig.)]TJ 0 0 1 rg 78.346 0 Td (5
+depicts)-570.995(the)]TJ /T1_1 9.963 Tf 52.282 0 Td (S
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+DAIetal.:AREA-EFFICIENTVLSIARCHITECTUREFORHIGH-THROUGHPUTCOMPUTATIONOFTHE2-DDWT1297
+Fig.5.MultichannelarchitectureforparallelcomputationoftheDWT
+column\002lter.
+parallelcomputationoftheDWTcolumn\002lter.Amongthe
+channels,onlytheinputdata
+\r\016
+ofthetopchannelandtheoutputdata
+\r\016
+,and
+ofthebottom
+channelneedtobecachedandreadwiththelastornextscan
+viaRAM-1,RAM-2,andRAM-3,respectively,andtherest
+ofthechannelshavetheabove-requiredinputandoutputdata
+directlyconnectedtotheneighboringchannel.Thisreduces
+therequirednumberofRAMsfrom3
+to3.Theboldred
+arrowsinFig.
+illustratetheinputandoutputpathsofthis
+cross-moduledata.
+D.FoldedStructureforHigh-LevelDWT
+HUEisacriticalmetricfordesignef\002ciencyandresource
+allocation,whichreferstotheproportionofeffectivedata
+computationtimerelativetothetotaltime
+.Themultilevel
+computationof2-DDWTintroducesadoubledtimeinterval
+betweenarrivalsofvaliddatacomparedtothepreviouslevel,
+soafullyunfoldedarchitectureofahighlevelwouldresultin
+lowHUE.Byleveragingsymmetryandrepetitivestructures,
+foldedarchitectureenhancescircuitef\002ciency.Inthemulti-
+levelDWTarchitectureproposed,eachlevelaboveLevel1
+demonstratesvaryingdegreesoffoldingattributedtodistinct
+lengthsofvaliddataclockcycleintervals.Level2oftheDWT
+incorporatesfoldinginthestagewisecomputationsubmodule,
+particularlyintheaddersandregistersofLevel2.However,
+achievingaHUEcloseto100%usingintrafoldingaloneis
+challengingduetothepresenceofthreeaddersinatrans-
+formedmultiplicationoperation,twointhe\002rststageandone
+inthesecondstage,becauseusinganintrasubmodulefolded
+schemeonlycollapsesthepairedcircuitresources.
+Anovelsolutionisproposedtothispredicamentbyresource
+reusebetweenchannels.Toachievethis,agroupofdelayunits
+isintroducedbeforetheinputofoneoftheadjacentDWT
+modules,enablingtheinterleavingoftwoidenticalcircuit
+structureswithinasingleclockcycle
+.Thisarrangement
+allowsforthefoldingmultiplexingoftheremainingadders
+andD\003ip-\003ops.Forinstance,thestructureforadegreeof
+4atLevel2oftheDWTisdepictedinFig.
+Theinputsectionconsistsofeight
+LLN
+generatedbyasinglescanoftheLevel1DWTmodule
+withaparallelismofeight.Theoutputsectioncomprisesfour
+LN
+2componentsgeneratedatLevel2.RAM-1,RAM-2,and
+Fig.6.SchematicofdelayblockintegrationinLevel2oftheDWTcolumn
+\002lter.
+Fig.7.IntrafoldedstructureofthecomputationSubmoduleBwherethe
+multiplicationoperationwithmultiplier1
+=\013\f
+islocatedinLevel2ofDWT.
+RAM-3possessadepthof
+2andareutilizedforstoring
+datasuchas
+\r\016
+,and
+respectively.RAM0isdesignedwithadepthof
+tostore
+transitiondatabetweenLevel1andLevel2,whereasthe
+depthofRAM-4is
+2tostoretransitiondatabetween
+Level2andLevel3.Duetothecross-moduledata\003ow,
+adelayblockisintroducedbetweenmodulesofChannel-2
+andChannel-3tofacilitatenecessaryadjustments.Further-
+more,theinputaddressesofRAM-1,RAM-2,andRAM-3
+requireappropriateadjustmenttoalignwiththedatatiming.
+Consequently,modulesofChannel-1andChannel-3employ
+interleavedtimingtomultiplextheaddersandregisters,while
+modulesofChannel-2andChannel-4reusetheaddersand
+registers.
+Asanillustration,Fig.
+speci\002callyillustratesthefolding
+schemeusedincomputationSubmoduleB,wherethemul-
+tipliervalueis1
+=\013\f
+,theprimarycircuitelementsinclude
+addersnamedAdder-1to-3andD\003ip-\003opsnamedDFF-
+1to-4.ModulesofChannel-1andChannel-3utilizetiming
+interleavedmultiplexingwithanadder.Table
+illustratesthe
+D)40(AI)-350(et)-350(al.:)-350(AREA-EFFICIENT)-350(VLSI)-350(ARCHITECTURE)-350(FOR)-350(HIGH-THR)40(OUGHPUT)-350(COMPUT)92.999(A)111.001(TION)-350(OF)-350(THE)-350(2-D)-350(D)29.999(WT)-20307(1297)]TJ ET q 1 0 0 1 49.989 610.718 cm /T1_0 6.974 Tf /Fm0 Do Q BT /T1_0 7.97 Tf 48.959 595.774 Td [(Fig.)-513(5.)-1540(Multichannel)-513(architecture)-514(for)-513(parallel)-513.005(computation)-513.997(of)-512.993(the)-513.005(D)30(WT)]TJ 0 -8.966 TD [(column)-350(\002lter)55.001(.)]TJ /T1_0 9.963 Tf 0 -32.917 TD [(parallel)-449(computation)-449(of)-449(the)-450.003(D)30.002(WT)-448.999(column)-448.999(\002lter)55(.)-449(Among)-449(the)]TJ /T1_1 9.963 Tf 0.509 -11.956 Td (S
+channels,)-314(only)-314(the)-314.998(input)-314.004(data)]TJ /T1_1 9.963 Tf 120.606 0 Td (y
+.
+2
+n
+\000
+1
+/=\013
+,
+\r)-160(\016)]TJ /T1_1 9.963 Tf 11.916 0 Td (y
+.
+2
+n
+\000
+2
+/=
+K
+,
+and
+\016
+H
+.
+2
+n
+\000
+3
+/=
+K
+of)-450.003(the)-449.993(top)-450.003(channel)-450.003(and)-450.003(the)-449.993(output)-450.003(data)]TJ /T1_1 9.963 Tf -86.231 -11.955 Td (y
+.
+2
+n
+C
+1
+/=\013
+,
+\r)-159.998(\016)]TJ /T1_1 9.963 Tf 11.915 0 Td (y
+.
+2
+n
+/=
+K
+,)-357.005(and)]TJ /T1_2 9.963 Tf 23.996 0 Td (\016
+H
+.
+2
+n
+\000
+1
+/=
+K
+of)-357.005(the)-357.999(bottom)]TJ -195.233 -11.955 Td [(channel)-319.003(need)-319.997(to)-319.003(be)-319.997(cached)-319.003(and)-319.997(read)-319.003(with)-318.993(the)-320.007(last)-319.003(or)-319.997(ne)15.006(xt)-319.003(scan)]TJ 0 -11.955 TD [(via)-421.005(RAM-1,)-419.991(RAM-2,)-421.005(and)-420.001(RAM-3,)-421.005(respecti)25.004(v)14.996(ely)65.003(,)-420.001(and)-420.994(the)-420.001(rest)]TJ T* [(of)-314.004(the)-313.994(channels)-314.004(ha)20.005(v)14.996(e)-313.994(the)-314.004(abo)14.996(v)15.006(e-required)-314.004(input)-313.994(and)-314.004(output)-313.994(data)]TJ 0 -11.956 TD [(directly)-437.998(connected)-437.998(to)-438.008(the)-437.998(neighboring)-437.998(channel.)-437.998(This)-437.998(reduces)]TJ 0 -11.955 TD [(the)-447.002(required)-445.998(number)-447.002(of)-447.002(RAMs)-445.998(from)-447.002(3)]TJ /T1_1 9.963 Tf 162.23 0 Td (S
+to)-447.002(3.)-445.998(The)-447.002(bold)-447.002(red)]TJ -172.109 -11.955 Td [(arro)25.004(ws)-407.002(in)-407.002(Fig.)]TJ 0 0 1 rg 62.555 0 Td (5
+illustrate)-407.002(the)-406.992(input)-407.002(and)-407.002(output)-407.002(pat)1.004(hs)-407.002(of)-407.002(this)]TJ -71.581 -11.955 Td [(cross-module)-349.999(data.)]TJ /T1_1 9.963 Tf 0 -29.218 TD [(D.)-399.996(F)104.993(olded)-349.999(Structur)36.998(e)-349.999(for)-349.999(High-Le)15.006(vel)-350.009(D)40(WT)]TJ /T1_0 9.963 Tf 9.963 -15.617 Td [(HUE)-354.998(is)-354.004(a)-354.998(critical)-354.004(metric)-354.998(for)-354.004(design)-354.998(ef)25.004(\002cienc)14.996(y)-354.998(and)-354.004(resource)]TJ -9.963 -11.955 Td [(allocation,)-517.004(which)-516(refers)-516.994(to)-516(the)-517.004(proportion)-516(of)-517.004(ef)25.004(fecti)25.004(v)14.996(e)-516(data)]TJ 0 -12.119 TD [(computation)-268.996(time)-269.006(relati)25.004(v)14.996(e)-268.996(to)-269.006(the)-268.996(total)-268.002(time)]TJ 0 0 1 rg 171.108 0 Td ([16]
+.)-268.996(The)-269.006(multile)25.004(v)14.996(el)]TJ -171.108 -11.956 Td [(computation)-365.999(of)-365.005(2-D)-365.999(D)30.002(WT)-365.999(introduces)-365.005(a)-365.999(doubled)-365.999(time)-364.995(interv)24.993(al)]TJ 0 -11.955 TD [(between)-325.999(a)0.994(rri)25.004(v)25.004(als)-325.999(of)-325.005(v)25.004(alid)-325.999(data)-325.005(compared)-325.999(to)-324.995(the)-325.999(pre)24.993(vious)-324.995(le)25.004(v)14.996(el,)]TJ T* [(so)-295.997(a)-296.007(fully)-295.997(unfolded)-295.003(architecture)-295.997(of)-295.997(a)-296.007(high)-295.997(le)25.004(v)14.996(el)-295.997(w)9.997(ould)-294.993(result)-296.007(in)]TJ T* [(lo)25.004(w)-393(HUE.)-394.004(By)-393(le)25.004(v)14.996(eraging)-393(symmetry)-394.004(and)-393(repetiti)25.004(v)14.996(e)-393(structures,)]TJ T* [(folded)-445.004(architecture)-445.998(enhances)-444.994(circuit)-445.004(ef)25.004(\002cienc)14.996(y)65.003(.)-445.998(In)-445.004(the)-445.004(multi-)]TJ T* [(le)25.004(v)14.996(el)-447.995(D)29.992(WT)-447.995(ar)0.994(chitecture)-447.995(proposed,)-447.995(each)-448.006(le)25.004(v)14.996(el)-447.995(abo)14.996(v)15.006(e)-447.002(Le)24.993(v)15.006(el)-448.006(1)]TJ 0 -11.956 TD [(demonstrates)-370.997(v)24.993(arying)-370.997(de)14.996(grees)-370.997(of)-370.997(folding)-370.004(attrib)20.005(uted)-370.997(to)-371.008(distinct)]TJ 0 -11.955 TD [(lengths)-260.996(of)-261.006(v)25.004(ali)0.994(d)-260.996(data)-260.996(clock)-261.006(c)15.006(ycle)-260.002(interv)25.004(als.)-261.006(Le)25.004(v)14.996(el)-260.996(2)-261.006(of)-259.992(the)-261.006(D)30.002(WT)]TJ T* [(incorporates)-311.003(folding)-310.993(in)-311.003(the)-311.003(stage)25.004(wise)-311.003(computation)-311.003(submodule,)]TJ T* [(particularly)-393(in)-391.996(the)-393(adders)-392.006(and)-393(re)14.996(gisters)-391.996(of)-393(Le)25.004(v)14.996(el)-393(2.)-391.996(Ho)24.993(we)25.004(v)14.996(er)40(,)]TJ T* [(achie)25.004(ving)-439.002(a)-439.002(HUE)-439.002(close)-439.002(to)-438.992(100%)-438.008(using)-438.992(intrafolding)-439.002(alone)-439.002(is)]TJ 0 -11.956 TD [(challenging)-464.999(due)-464.999(to)-464.999(the)-464.999(presence)-466.003(of)-464.999(three)-464.999(adders)-464.999(in)-465.009(a)-464.999(trans-)]TJ 0 -11.955 TD [(formed)-298.005(multiplication)-297.994(operation,)-298.998(tw)9.997(o)-298.005(in)-297.994(the)-298.005(\002rst)-298.998(stage)-297.994(and)-298.005(one)]TJ T* [(in)-383.002(the)-383.002(second)-382.992(stage,)-384.006(because)-382.992(using)-383.002(an)-383.002(intrasubmodule)-383.002(folded)]TJ T* [(scheme)-349.999(only)-349.999(collapses)-349.999(the)-349.999(paired)-350.009(circuit)-349.999(resources.)]TJ 9.963 -11.955 Td [(A)-242.005(no)15.006(v)14.996(el)-241.995(solution)-242.005(is)-241.995(proposed)-241.001(to)-242.005(this)-241.995(predicament)-242.005(by)-241.995(resource)]TJ -9.963 -11.955 Td [(reuse)-255.004(between)-254.994(channels.)-254(T)79.999(o)-255.004(achie)25.004(v)14.996(e)-254.994(this,)-255.004(a)-255.004(group)-254.994(of)-254(delay)-255.004(units)]TJ 0 -11.956 TD [(is)-450.997(introduced)-452(before)-451.007(the)-450.997(input)-452(of)-450.997(one)-451.007(of)-452(the)-450.997(adjacent)-450.997(D)30.002(WT)]TJ 0 -11.955 TD [(modules,)-544.998(enabling)-544.998(the)-546.002(interlea)19.995(vi)1.004(ng)-546.002(of)-544.998(tw)9.997(o)-544.998(identical)-544.998(circuit)]TJ T* [(structures)-399.002(within)-399.002(a)-398.992(single)-398.009(clock)-398.992(c)14.996(ycle)]TJ /T1_1 9.963 Tf 158.944 0 Td (T
+clk
+.)-399.002(This)-399.002(arrangement)]TJ -173.115 -11.955 Td [(allo)25.004(ws)-440.006(for)-439.996(the)-440.006(folding)-439.996(multiple)14.996(xing)-439.996(of)-440.006(the)-439.996(remaining)-439.996(adders)]TJ T* [(and)-445.998(D)-445.004(\003ip-\003ops.)-445.998(F)14.996(or)-445.998(instance,)-445.998(the)-445.004(structure)-445.998(for)-445.998(a)-445.004(de)15.006(gree)-445.998(of)]TJ T* (parallelism
+S
+D
+4)-282.998(at)-282.998(Le)24.993(v)15.006(el)-282.998(2)-283.008(of)-282.998(the)-282.998(D)30.002(WT)-282.998(is)-282.998(depicted)-283.008(in)-282.998(Fig.)]TJ 0 0 1 rg 177.255 0 Td (6
+.
+The)-484(input)-484(sect)1.004(ion)-484(consists)-484(of)-484(eight)]TJ /T1_1 9.963 Tf 153.448 0 Td [(L)-134.001(L)-145.996(N)]TJ /T1_0 9.963 Tf 21.669 0 Td (1
+.
+x
+2
+/
+components
+generated)-565.997(by)-567.001(a)-566.007(single)-567.001(scan)-565.997(of)-567.001(the)-565.997(Le)24.993(v)15.006(el)-565.997(1)-567.001(D)29.992(WT)-565.997(module)]TJ T* [(with)-309.999(a)-309.006(parallelism)-309.999(of)-308.996(eight.)-309.999(The)-309.006(output)-309.999(section)-309.999(comprises)-308.996(four)]TJ /T1_1 9.963 Tf 0.558 -11.955 Td [(L)-145.996(N)]TJ /T1_0 9.963 Tf 14.795 0 Td [(2)-321.001(com)1.004(ponents)-321.001(generated)-321.001(at)-320.007(Le)25.004(v)14.996(el)-320.99(2.)-320.007(RAM-1,)-321.001(RAM-2,)-319.997(and)]TJ ET q 1 0 0 1 313.003 589.748 cm /T1_0 9.963 Tf /Fm1 Do Q BT /T1_0 7.97 Tf 311.973 574.804 Td [(Fig.)-310(6.)-928(Schematic)-309.996(of)-309.996(delay)-309.005(block)-309.996(inte)14.994(gration)-309.005(in)-309.996(Le)25.006(v)14.994(el)-309.996(2)-309(of)-310(the)-309(D)29(WT)-309.005(column)]TJ 0 -8.966 TD [(\002lter)55.001(.)]TJ ET q 1 0 0 1 313.003 328.309 cm /T1_0 7.97 Tf /Fm2 Do Q BT 311.973 313.365 Td [(Fig.)-440(7.)-1320(Intrafolded)-441(struct)1(ure)-441(of)-440.007(the)-439.995(computation)-439.995(Submodule)-440.007(B)-439.995(where)-440.007(the)]TJ T* [(multiplication)-350(operation)-350(with)-350(multiplier)-349.996(1)]TJ /T1_2 7.97 Tf [(=\013)30(\f)]TJ /T1_0 7.97 Tf 151.487 0 Td [(is)-350(located)-350(in)-350(Le)24.993(v)15.006(el)-350(2)-349.996(of)-350.008(D)30(WT)74.002(.)]TJ /T1_0 9.963 Tf -151.487 -34.611 Td [(RAM-3)-417(possess)-418(a)-417(depth)-417(of)]TJ /T1_1 9.963 Tf 117.206 0 Td (N
+=
+2)-417(and)-418.003(are)-417(utilized)-417(for)-417.993(storing)]TJ -124.877 -11.955 Td [(data)-271(such)-271(as)]TJ /T1_1 9.963 Tf 51.894 0 Td (y
+.
+2
+n
+\000
+1
+/=\013
+,
+\r)-159.998(\016)]TJ /T1_1 9.963 Tf 11.915 0 Td (y
+.
+2
+n
+\000
+2
+/=
+K
+,)-271.004(and)]TJ /T1_2 9.963 Tf 22.276 0 Td (\016
+H
+.
+2
+n
+\000
+3
+/=
+K
+,
+respecti)25.004(v)14.996(ely)65.003(.)-450.003(RAM0)-448.999(is)-450.003(designed)-450.003(with)-449.993(a)-448.999(depth)-450.003(of)]TJ /T1_1 9.963 Tf 207.738 0 Td (N
+to)-450.003(store)]TJ -219.46 -11.955 Td [(transition)-528.998(data)-528.005(between)-528.998(Le)25.004(v)14.996(el)-528.998(1)-528.005(and)-528.998(Le)25.004(v)14.996(el)-528.998(2,)-527.995(whereas)-529.008(the)]TJ 0 -11.955 TD [(depth)-562.002(of)-562.996(RAM-4)-562.002(is)]TJ /T1_1 9.963 Tf 91.162 0 Td (N
+=
+2)-562.002(to)-562.996(store)-562.002(transition)-562.002(data)-562.996(between)]TJ -98.833 -11.956 Td [(Le)25.004(v)14.996(el)-536.998(2)-538.002(and)-536.998(Le)25.004(v)14.996(el)-538.002(3.)-536.998(Due)-538.002(to)-536.998(the)-536.998(cross-module)-538.002(data)-536.998(\003o)25.004(w)64.993(,)]TJ T* [(a)-463.002(delay)-463.002(block)-463.002(is)-462.992(introduced)-463.002(between)-463.002(modules)-463.002(of)-463.002(Channel-2)]TJ T* [(and)-525.003(Channel-3)-524.993(to)-526.007(f)10.007(acilitate)-525.003(necessary)-525.003(adjustments.)-524.993(Further)19.995(-)]TJ T* [(more,)-458.997(the)-460(input)-459.007(addresses)-460(of)-458.997(RAM-1,)-458.997(RAM-2,)-460(and)-459.007(RAM-3)]TJ T* [(require)-389.999(appropriate)-389.999(adjustment)-389.999(to)-390.009(align)-388.995(with)-389.999(the)-389.999(data)-390.009(timing.)]TJ T* [(Consequently)65.003(,)-421.005(modules)-420.994(of)-422.008(Channel-1)-420.994(and)-421.005(Channel-3)-420.994(emplo)9.997(y)]TJ 0 -11.956 TD [(interlea)19.995(v)15.006(ed)-308.002(timing)-308.002(to)-306.998(multiple)14.996(x)-307.992(the)-308.002(adders)-308.002(and)-306.998(re)14.996(gisters,)-308.002(while)]TJ 0 -11.955 TD [(modules)-477.004(of)-476.994(Channel-2)-477.004(and)-476.994(Channel-4)-477.004(reuse)-477.004(the)-476.994(adders)-477.004(and)]TJ T* [(re)14.996(gisters.)]TJ 9.963 -11.955 Td [(As)-365.005(an)-365.999(illustrat)1.004(ion,)-365.999(Fig.)]TJ 0 0 1 rg 96.478 0 Td (7
+speci\002cally)-365.999(illustrates)-365.005(the)-364.995(folding)]TJ -115.058 -11.955 Td [(scheme)-445.004(used)-445.998(in)-444.994(computation)-446.008(Submodule)-444.994(B,)-445.004(where)-445.998(the)-445.004(mul-)]TJ T* [(tiplier)-520.999(v)24.993(alue)-520.999(is)-519.995(1)]TJ /T1_2 9.963 Tf [(=\013)30.002(\f)]TJ /T1_0 9.963 Tf 88.71 0 Td [(,)-520.999(the)-520.999(primary)-520.005(circuit)-520.999(elements)-520.999(include)]TJ -88.71 -11.956 Td [(adders)-439.002(named)-439.002(Adder)20.005(-1)-439.002(to)-439.002(-3)-439.002(and)-438.992(D)-439.002(\003ip-\003ops)-439.002(named)-439.002(D)-439.002(FF-)]TJ T* [(1)-402.003(to)-401.993(-4.)-402.003(Modules)-402.003(of)-401.993(Channel-1)-402.003(and)-402.003(Channel-3)-401.993(utilize)-402.003(timing)]TJ T* [(interlea)19.995(v)15.006(ed)-274.005(multiple)15.006(xing)-274.998(with)-274.005(an)-273.995(adder)54.996(.)-274.005(T)80.009(able)]TJ 0 0 1 rg 184.169 0 Td (IV
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+1298IEEETRANSACTIONSONVERYLARGESCALEINTEGRATION\(VLSI\SYSTEMS,VOL.33,NO.5,MAY2025
+TABLEIV
+NPUT
+ATAOFTHE
+IRCUIT
+LEMENTSINTHE
+INGLE
+-C
+HANNEL
+UBMODULE
+OF
+EVEL
+22-DDWT
+AT
+IFFERENT
+OMENTS
+variationofinputdataforthemaincircuitelementsofSub-
+moduleBinasinglechannel,whichemploysanintrafolded
+structureinLevel22-DDWT,acrossdifferentconsecutive
+clockcycles,thedatarepresentedwithunderscoresissourced
+fromanotherchannel.Fromthetable,itisevidentthat
+everytwoadjacentclockcycles,
+\cancompleteafullcomputation,whichinvolves
+calculatingoutputdata
+/=\013\f
+frominput
+,and
+.Furthermore,the
+inputsforallcircuitelementsareupdatedwithvalidvalues
+ineachclockcycle
+,demonstratingthattheHUEofthe
+proposedfoldedarchitectureapproachesnearly100%.
+Duetotheincorporationoftheproposeddelayblockin
+themultilevel2-DDWTcomputationmoduleatLevel2,half
+oftheinputdataretainsaone-clockcycledelay
+transitioningtoLevel3oftheDWTcalculation.Asaresult,
+anadditionaldelayblockisnotrequiredinLevel3toachieve
+timinginterleavingandthenmultiplextheremainingadders.
+However,itisimportanttonotethatthetimeintervalbetween
+thearrivalofvaliddatainLevel3isfourclockcycles4
+Consequently,theinterleavingmethodvariesbasedonthe
+structureutilizedinLevel2,necessitatinginterleavingbetween
+thefrontandrearcomputationsubmodules.Forinstance,
+consideringthetwomultiplicationoperationsinvolvingorig-
+inalmultipliersof1
+and1
+=\013\f
+,thesimilarityofthetwo
+submodulesallowsforfurtherfoldingofthestructuredepicted
+inFig.
+7
+forreuse,withthetwo-choicemultiplexerinthe
+structurebeingreplacedbyafour-choicemultiplexer.Allother
+aspectsmaintainthesamestructureasinLevel2andwillnot
+beredundantlydescribedinthisarticle.
+Giventherelativelyminorresourceconsumptionofmul-
+tiplexers,inverters,andotheroperationscomparedtoadders
+andregistersofequivalentbitwidths,thisarticlewilltem-
+porarilyoverlooktheseoperationsforthesakeofillustration
+simplicity.Instead,theunitstructureformedbyconnecting
+anaddertoaD\003ip-\003opwillbereferredtoasanadder-
+D\003ip-\003opunit\(ADU\TheADUrepresentstheresources
+encompassingadditioncomputationandstoragecircuitsfol-
+lowingasingledecomposition,wheretheD\003ip-\003opisthe
+pipelineregisterofthearchitectureproposedinthisarticle.
+TheadderandD\003ip-\003opsdepictedinthe\002gureserveas
+theprimaryconstituentsoftheADU,whiletheresource
+Fig.8.Simpli\002edstructureoftheADU.
+consumptionassociatedwithotheroperationsispresently
+omitted.ThestructureoftheADUsappliedinLevel
+showninFig.
+.Theyellowareasthereincorrespondto
+computationalresourcesthatarenotnecessaryfortheinput
+andoutputsectionsofeachadder;eachADUhas2
+andoneoutput,containsthree2
+-selectedMUXs,theMUX
+selectionsignalinglogiciscontrolledbyaclock-cyclecounter
+ofmodulo2
+,andDisaD\003ip-\003opthatisusedtoform
+thepipelinestructureofthecircuit.
+illustratesthedistributionandfoldedreuseofarith-
+meticdataunits\(ADUs\insingle-levelandmultilevel2-D
+DWTarchitectures.Thegrayshadingrepresentsdifferent
+computationalsubmodules.Therearetwotypesoffolded
+reuseofADUs,asshowninFig.
+.The\002rsttypeis
+intramodulefoldedreuse,whichoccursbetweentwoADUs
+withinthesameDWTcomputationmoduleunderthesame
+scanchannel.Thisreuseisachievedbycalculatingdifferent
+dataduringidleclockcycles.AsshowninFig.
+,each
+computationalsubmodulecontains3or5ADUs.Whenonly
+intramodulefoldedreuseisapplied,oneADUremainsidle.
+Thisleadstothesecondtypeoffoldedreuse,intermodule
+foldedreuse.ThisoccursbetweenADUsindifferentscan
+channels\(e.g.,Channel-1andChannel-3inFig.
+\byinter-
+leavingthecomputationschedules.
+InFig.
+,differentcolorsareusedtodistinguishvarious
+levelsandmethodsofADUreuse.ADUsthatarefully
+expandedwithoutanyreusearewhite.ADUsreusedonce
+1298)-21986(IEEE)-350(TRANSA)40(CTIONS)-350(ON)-350(VER)65(Y)-350(LARGE)-350(SCALE)-350(INTEGRA)111(TION)-350(\(VLSI\))-350(SYSTEMS,)-350(V)40(OL.)-350(33,)-350(NO.)-350(5,)-350(MA)105(Y)-350(2025)]TJ /T1_0 7.97 Tf 238.968 -28.195 Td [(T)93(ABLE)-350(IV)]TJ -214.695 -11.955 Td (I
+N)-62(P)-61(U)-62(T)]TJ /T1_0 7.97 Tf 20.212 0 Td (D
+A)49(T)32.001(A)-374.994(O)-61.009(F)-374.006(T)-61.997(H)-61.997(E)]TJ /T1_0 7.97 Tf 41.468 0 Td (C
+I)-62(R)-62(C)-62(U)-60.993(I)-62.013(T)]TJ /T1_0 7.97 Tf 25.608 0 Td (E
+L)-62(E)-61(M)-62(E)-62(N)-61(T)-62(S)-374(I)-62(N)-374(T)-62(H)-60.993(E)]TJ /T1_0 7.97 Tf 59.217 0 Td (S
+I)-62(N)-62(G)-61(L)-62(E)]TJ /T1_0 7.97 Tf 21.088 0 Td [(-)-49.999(C)]TJ /T1_0 6.376 Tf 8.767 0 Td [(H)-62(A)-62(N)-61(N)-62(E)-61(L)]TJ /T1_0 7.97 Tf 30.557 0 Td (S
+U)-62(B)-61(M)-62.999(O)-61(D)-61.997(U)-61.997(L)-61.009(E)]TJ /T1_0 7.97 Tf 41.269 0 Td (B
+O)-62(F)]TJ /T1_0 7.97 Tf 10.927 0 Td (L
+E)-61(V)-62(E)-62(L)]TJ /T1_0 7.97 Tf 19.853 0 Td [(2)-300(2)-49.999(-)-49.999(D)-299.997(D)-20(W)-49.999(T)]TJ /T1_0 6.376 Tf 43.055 0 Td [(A)49.999(T)]TJ /T1_0 7.97 Tf 10.568 0 Td (D
+I)-62(FF)-60.001(E)-61.997(R)-61.997(E)-61.009(N)-61.997(T)]TJ /T1_1 7.97 Tf 34.478 0 Td (T
+clk
+M
+O)-62(M)-62(E)-61(N)-62(T)-62(S)]TJ ET q 1 0 0 1 51.928 567.483 cm /T1_0 6.376 Tf /Fm0 Do Q BT /T1_0 9.963 Tf 48.959 535.204 Td [(v)25.001(ariation)-390(of)-389.005(input)-389.999(data)-388.995(for)-389.999(the)-389.005(main)-389.999(circuit)-389.005(elements)-389.999(of)-388.995(Sub-)]TJ 0 -11.955 TD [(module)-379(B)-378(in)-379(a)-378.004(single)-378.997(channel,)-378.004(which)-378.997(emplo)9.997(ys)-378.997(an)-377.994(intrafolded)]TJ T* [(structure)-451(in)-452(Le)25.001(v)15(el)-451(2)-450.997(2-D)-451.007(D)30.002(WT)74(,)-452(across)-450.997(dif)24.993(ferent)-450.997(consecuti)25.004(v)14.996(e)]TJ T* [(clock)-309(c)15(ycles,)-309(the)-309.006(data)-308.996(represented)-309(with)-309(underscores)-309(is)-309.006(sourced)]TJ 0 -11.956 TD [(from)-630(another)-631(channel.)-630(From)-630(the)-630(table,)-629.996(it)-631(is)-630.006(e)25.004(vident)-630.006(that)]TJ 0 -11.955 TD [(e)25.001(v)15(ery)-370.004(tw)10.007(o)-370.004(adjacent)-370(clock)-370.004(c)15.006(ycles,)]TJ /T1_1 9.963 Tf 137.247 0 Td (T
+clk
+\(speci\002cally
+T
+clk
+.
+t
+/
+and
+T
+clk
+.
+t
+C
+1
+/
+\),)-349.005(can)-348.995(complete)-349.005(a)-348.995(full)-349.005(computation,)-348.001(which)-348.995(in)40(v)19.995(olv)15.006(es)]TJ -33.941 -11.955 Td [(calculating)-306.998(output)-308.002(data)]TJ /T1_1 9.963 Tf 95.233 0 Td (x
+.
+2
+n
+/=\013)30.002(\f)]TJ /T1_0 9.963 Tf 23.167 0 Td (and
+y
+.
+2
+n
+C
+1
+/=\013
+from)-307(input)]TJ -208.146 -11.955 Td (data
+x
+.
+2
+n
+/
+,
+x
+.
+2
+n
+C
+2
+/
+,)-482.003(and)]TJ /T1_1 9.963 Tf 35.454 0 Td (x
+.
+2
+n
+C
+1
+/=\013
+.)-482(Furthermore,)-483(the)]TJ -174.49 -11.955 Td [(inputs)-423(for)-424(all)-423(circuit)-423(elements)-423(are)-423(updated)-424(with)-423.002(v)25.004(alid)-423.002(v)25.001(alues)]TJ 0 -11.956 TD [(in)-408(each)-408(clock)-408(c)15(ycle)]TJ /T1_1 9.963 Tf 84.941 0 Td (T
+clk
+,)-408(demonstrating)-408(that)-408(the)-408(HUE)-408(of)-408.006(the)]TJ -99.111 -11.955 Td [(proposed)-350(folded)-350(architecture)-350(approaches)-350(nearly)-350(100%.)]TJ 9.963 -11.955 Td [(Due)-473(to)-473(the)-474(incorporation)-473(of)-473(the)-473(proposed)-474(delay)-472.999(block)-472.999(in)]TJ -9.963 -11.955 Td [(the)-322(multile)25.001(v)15(el)-322(2-D)-321(D)30.002(WT)-322.004(computation)-321.994(module)-322.004(at)-322(Le)25.001(v)15(el)-321(2,)-322.004(half)]TJ 0 -11.955 TD [(of)-450(the)-450(input)-449(data)-450(retains)-450(a)-450(one-clock)-449(c)15(ycle)-450(delay)]TJ /T1_1 9.963 Tf 210.828 0 Td (T
+clk
+when
+transitioning)-366(to)-366(Le)25.001(v)14.996(el)-366.993(3)-366.009(of)-365.999(the)-365.999(D)30.002(WT)-367(calculat)1.004(ion.)-367.003(As)-365.999(a)-365.999(result,)]TJ 0 -11.956 TD [(an)-299(additional)-298.001(delay)-298.998(block)-298.005(is)-298.998(not)-297.994(required)-299.008(in)-297.994(Le)24.993(v)15.006(el)-298.998(3)-298.998(to)-298.005(achie)25.001(v)15(e)]TJ 0 -11.955 TD [(timing)-387(interlea)20(ving)-386.997(and)-387.007(then)-386.997(multiple)15.006(x)-387.007(the)-386.997(remaining)-386.997(adders.)]TJ T* [(Ho)25.001(we)25.001(v)14.996(er)40(,)-292.002(it)-290.998(is)-291.992(important)-291.008(to)-291.992(note)-292.002(that)-290.998(the)-292.002(time)-292.002(interv)25.004(al)-291.008(between)]TJ T* [(the)-354(arri)25.001(v)25.004(al)-354.004(of)-355(v)25.001(alid)-354.004(data)-353.994(in)-354.004(Le)25.004(v)14.996(el)-354.998(3)-354.004(is)-353.994(four)-354.004(clock)-354.998(c)14.996(ycles)-353.994(4)]TJ /T1_1 9.963 Tf 234.397 0 Td (T
+clk
+.
+Consequently)65(,)-525(the)-525(interlea)20.005(ving)-525.003(method)-525.003(v)25.004(arie)1.004(s)-525.003(based)-525.003(on)-524.993(the)]TJ 0 -11.956 TD [(structure)-240(utilized)-240(in)-241.001(Le)25.001(v)15(el)-240(2,)-239.998(necessitating)-240.008(interlea)20.005(ving)-240(between)]TJ 0 -11.955 TD [(the)-587(front)-587(a)1.004(n)-1.004(d)-586.002(rear)-586.995(computation)-587.005(submodules.)-586.002(F)15.006(or)-587.005(instance,)]TJ T* [(considering)-388(the)-387(tw)10(o)-388(multiplication)-388(operations)-387(in)40(v)20.005(olving)-388.001(orig-)]TJ T* [(inal)-451(multipliers)-451(of)-452(1)]TJ /T1_2 9.963 Tf (=\013
+and)-451(1)]TJ /T1_2 9.963 Tf [(=\013)30.002(\f)]TJ /T1_0 9.963 Tf 40.251 0 Td [(,)-451(the)-451(similarity)-452(of)-451(the)-451(tw)9.997(o)]TJ -140.404 -11.955 Td [(submodules)-265(allo)25.001(ws)-265(for)-264(further)-265(folding)-265(of)-265(the)-264(structure)-265.001(depicted)]TJ T* [(in)-480(Fig.)]TJ 0 0 1 rg [-480(7)]TJ 0 g [-479(for)-479.995(reuse,)-480.005(with)-479.995(the)-480.005(tw)9.997(o-choice)-479.995(multipl)0.994(e)14.002(x)15.006(er)-479.001(in)-480.005(the)]TJ 0 -11.956 TD [(structure)-244(being)-244(replaced)-242.999(by)-244.003(a)-244(four)20(-choice)-244(multiple)15(x)15(er)55(.)-243(All)-244(other)]TJ 0 -11.955 TD [(aspects)-310(maintain)-310(the)-309.999(same)-310(structure)-309.999(as)-310(in)-310(Le)25.004(v)14.996(el)-309.999(2)-310(and)-309.999(will)-310(not)]TJ T* [(be)-350(redundantly)-350(described)-350(in)-350(this)-350(article.)]TJ 9.963 -11.955 Td [(Gi)25.001(v)15(en)-453.004(the)-452.994(relati)24.993(v)15.006(ely)-453.004(minor)-453.998(resource)-453(consumption)-453(of)-453.004(mul-)]TJ -9.963 -11.955 Td [(tiple)15(x)15(ers,)-407(in)40(v)15(erters,)-406(and)-407.002(other)-405.998(operations)-407.002(compared)-406.992(to)-406.008(adders)]TJ T* [(and)-459(re)15(gisters)-458(of)-458.997(equi)24.993(v)25.004(alent)-458.997(bit)-458.003(widths,)-459.007(this)-458.997(article)-458.003(will)-458.997(tem-)]TJ 0 -11.956 TD [(porarily)-371(o)15(v)14.996(erlook)-370.997(these)-370.004(operations)-370.997(for)-370.997(the)-371(sak)9.997(e)-369.994(of)-371.008(illustration)]TJ 0 -11.955 TD [(simplicity)65(.)-475(Instead,)-474(the)-475(unit)-474.996(structure)-475.006(formed)-473.993(by)-475.006(connecting)]TJ T* [(an)-510(adder)-509(to)-510(a)-509(D)-510(\003ip-\003op)-510(will)-509.004(be)-509.997(referred)-509.004(to)-509.997(as)-509.997(an)-509(adder)20(-)]TJ T* [(D)-480(\003ip-\003op)-481(unit)-481(\(ADU\).)-480(The)-481(ADU)-480(represents)-481(the)-480(resources)]TJ T* [(encompassing)-423(addition)-422(computation)-423(and)-423(storage)-422(circuits)-423(fol-)]TJ T* [(lo)25.001(wing)-442(a)-442(single)-441(decomposition,)-442(where)-442(the)-442(D)-442(\003ip-\003op)-441(is)-442(the)]TJ 0 -11.956 TD [(pipeline)-448(re)15(gister)-447(of)-448(the)-447.995(architecture)-447.002(proposed)-448.006(in)-447.995(this)-447.002(article.)]TJ 0 -11.955 TD [(The)-500(adder)-499(and)-500(D)-500(\003ip-\003ops)-500(depicte)1(d)-500(in)-500(the)-500(\002gure)-499(serv)15(e)-500(as)]TJ T* [(the)-592(primary)-591(constituents)-592(of)-591(the)-592.004(ADU,)-591(while)-591.994(the)-591(resource)]TJ ET q 1 0 0 1 313.003 416.32 cm /T1_0 9.963 Tf /Fm1 Do Q BT /T1_0 7.97 Tf 311.973 398.387 Td [(Fig.)-350(8.)-1050(Simpli\002ed)-350(structure)-350(of)-350(the)-349.996(ADU.)]TJ /T1_0 9.963 Tf 0 -44.913 TD [(consumption)-599(associat)1(ed)-599(with)-599(other)-597.996(operations)-599(is)-598.007(presently)]TJ 0 -11.955 TD [(omitted.)-511(The)-512(structure)-511(of)-511(the)-512(ADUs)-511(applied)-511(in)-512(Le)25.001(v)15(el)]TJ /T1_1 9.963 Tf 234.43 0 Td (J
+is
+sho)25.001(wn)-578(in)-576.998(Fig.)]TJ 0 0 1 rg 66.56 0 Td (8
+.)-576.998(The)-578.002(yello)25.004(w)-576.998(areas)-578.002(therein)-578.002(correspond)-576.998(to)]TJ -66.56 -11.955 Td [(computational)-421.998(re)0.994(sources)-421.998(that)-421.998(are)-420.994(not)-422.008(necessary)-420.994(for)-421.998(the)-421.005(input)]TJ T* [(and)-402.997(output)-403.007(sections)-401.993(of)-403.007(each)-402.997(adder;)-402.997(each)-402.003(ADU)-402.997(has)-402.997(2)]TJ /T1_1 6.974 Tf 218.256 3.616 Td (J
+inputs
+and)-273.001(one)-273.995(output,)-273.001(contains)-273.001(three)-274.005(2)]TJ /T1_1 6.974 Tf 129.099 3.616 Td (J
+\000
+1
+-selected)-273.001(MUXs,)-273.995(the)-273.001(MUX)]TJ -142.457 -11.956 Td [(selection)-276.996(signaling)-278(logic)-277.006(is)-278(controlled)-276.996(by)-277.006(a)-278(clock-c)15.006(ycle)-277.006(counter)]TJ T* [(of)-401(modulo)-401(2)]TJ /T1_1 6.974 Tf 52.368 3.617 Td (J
+\000
+1
+,)-401(and)-401(D)-400.006(is)-401(a)-401(D)-401(\003ip-\003op)-401(that)-399.996(is)-401(used)-401(to)-401(form)]TJ -65.726 -11.955 Td [(the)-349.999(pipeline)-349.999(structure)-349.999(of)-349.999(the)-350.009(circuit.)]TJ 9.963 -11.955 Td (Fig.
+9
+illustrates)-367.996(the)-367.003(distrib)19.995(ution)-366.993(and)-367.003(folded)-367.996(reuse)-367.003(of)-367.003(arith-)]TJ -38.038 -11.955 Td [(metic)-466.003(data)-465.993(units)-466.003(\(ADUs\))-466.003(in)-464.999(single-le)25.004(v)14.996(el)-466.003(and)-465.993(multile)24.993(v)15.006(el)-466.003(2-D)]TJ T* [(D)30.002(WT)-613.003(architectures.)-613.003(The)-612.993(gray)-614.006(shading)-613.003(represents)-612.993(dif)24.993(ferent)]TJ 0 -11.956 TD [(computational)-557.997(submodules.)-559.001(There)-558.007(are)-557.997(tw)9.997(o)-559.001(t)1.004(yp)-1.004(e)1.004(s)-559.001(of)-557.997(folded)]TJ 0 -11.955 TD [(reuse)-568.998(of)-568.004(ADUs,)-568.998(as)-568.998(sho)24.993(wn)-567.994(in)-568.998(Fig.)]TJ 0 0 1 rg 154.52 0 Td (9\(b\)
+.)-567.994(The)-569.008(\002rst)-567.994(type)-569.008(is)]TJ -154.52 -11.955 Td [(intramodule)-431.996(folded)-431.002(reuse,)-432.006(which)-431.002(occurs)-431.996(between)-431.996(tw)9.997(o)-431.002(ADUs)]TJ T* [(within)-445.998(the)-445.998(same)-445.004(D)30.002(WT)-445.998(computation)-446.008(module)-445.998(under)-444.994(the)-446.008(same)]TJ T* [(scan)-399.002(channel.)-397.998(This)-399.002(reuse)-397.998(is)-399.002(achie)25.004(v)14.996(ed)-397.998(by)-399.002(calculating)-397.998(dif)25.004(ferent)]TJ 0 -11.956 TD [(data)-477.004(during)-476.994(idle)-477.998(clock)-477.004(c)14.996(ycles.)-476.994(As)-477.004(sho)25.004(wn)-477.004(in)-477.998(Fig.)]TJ 0 0 1 rg 209.523 0 Td (9\(a\)
+,)-477.004(each)]TJ -209.523 -11.955 Td [(computational)-369(submodule)-369(contains)-369(3)-369(or)-369(5)-369(ADUs.)-369(When)-369(only)]TJ 0 -11.955 TD [(intramodule)-413.998(folded)-415.002(reuse)-413.998(is)-415.002(applied,)-413.998(one)-413.998(ADU)-415.002(remains)-413.998(idle.)]TJ T* [(This)-476(leads)-477.004(to)-476(the)-476(second)-476.994(type)-476(of)-476(folded)-477.004(reuse,)-476(intermodule)]TJ T* [(folded)-504.999(reuse.)-504.005(This)-504.999(occurs)-504.999(between)-503.995(ADUs)-505.009(in)-504.999(dif)26.007(ferent)-505.009(scan)]TJ T* [(channels)-394.997(\(e.g.,)-395.007(Channel-1)-395.991(and)-395.007(Channel-3)-394.997(in)-394.997(Fig.)]TJ 0 0 1 rg 203.546 0 Td (6
+\))-394.997(by)-395.007(inter)20.005(-)]TJ -203.546 -11.956 Td [(lea)19.995(ving)-349.999(the)-349.999(computation)-349.999(schedules.)]TJ 9.963 -11.955 Td [(In)-448.006(Fig.)]TJ 0 0 1 rg 33.006 0 Td (9
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+DAIetal.:AREA-EFFICIENTVLSIARCHITECTUREFORHIGH-THROUGHPUTCOMPUTATIONOFTHE2-DDWT1299
+Fig.9.Schematicimplementationofthefoldedarchitectureofthecolumn\002lterinthemultilevelDWTcomputationarchitecture.\(a\StructureofLevel1.
+\(a\Methodsoffoldingreuse.\(c\StructureofLevel2.\(d\StructureofLevel3.
+withinamodulearegreen,twicewithinamoduleareorange,
+andthosereusedbetweenmodulesareinthebluerectangle
+region.Sincethecircuitsfornegationandshiftcannotbe
+reused,andtheirresourceconsumptionisminimal,onlythe
+reuseofaddersandregistersisconsideredincalculatingthe
+InLevel1,eachclockcycle\(
+\inputsasetofvaliddata.
+Therefore,all26whiteADUsinthemodulearefullyexpanded
+withnofoldedreuse,achieving26
+26validdatacom-
+putations,resultinginaHUEof100%.InLevel2,everytwo
+clockcycles\(2
+\inputasetofvaliddata.20greenADUs
+intwocomputationmodulesundergointrasubmodulereuse,
+whiletheremainingsixwhiteADUsundergointermodule
+reuse.Thetotalnumberofvaliddatacomputationsacrossthe
+twochannelsis20
+52\(26
+2\achievingnearly
+100%HUE.InLevel3,everyfourclockcycles\(4
+\inputa
+setofvaliddata.EightorangeADUsundergointrasubmodule
+andintersubmodulereuseintwomodules,whiletheremaining
+twogreenADUsundergointrasubmoduleandintermodule
+reuse.Thetotalnumberofvaliddatacomputationsis8
+52\(26
+2\Thus,fromtheresultsinFig.
+,itis
+evidentthattheproposedarchitecturecanachievenearly100%
+HUEinbothsingle-levelandmulti-levelDWTcomputations.
+IV.P
+ERFORMANCE
+ESULTSAND
+OMPARISONS
+A.PerformanceoftheProposedArchitecture
+Detaileddescriptionsofboththefullunfoldedarchitecture
+andthespeci\002cstructureofthefoldedarchitecture,alongwith
+modulereuseinthemultilevelDWTcomputationarchitecture,
+havebeenprovidedinSection
+,asdepictedinFigs.
+Theresourceconsumptionofthespeci\002csingleandmultilevel
+multichannelarchitecturesisreportedinTable
+,where
+TABLEV
+XPRESSIONSFOR
+ETRICSOFTHE
+ROPOSED
+RCHITECTURE
+TABLEVI
+ONVERSION
+ESULTSOF
+ULTIPLICATION
+PERATIONS
+SEDIN
+IDWT
+OMPUTATIONFORTHE
+9/7W
+AVELET
+representstheedgelengthoftheprocessedoriginalimage
+denotestheparallelismofthe2-DDWTmodules.Itis
+importanttoemphasizethatthedatacorrespondingtothe
+levelsinthetablere\003ecttheresultofmultilevelaccumulation.
+Thefoundationoftheproposedarchitectureinthisarticle
+istoensuregoodimagequalityinthereconstructionof
+DWTandIDWT.Thepeaksignal-to-noiseratio\(PSNR\isa
+criticalmeasureofimagequalityusedtoassessthesimilarity
+betweenanoriginalimageandareconstructedversionthathas
+D)40(AI)-350(et)-350(al.:)-350(AREA-EFFICIENT)-350(VLSI)-350(ARCHITECTURE)-350(FOR)-350(HIGH-THR)40(OUGHPUT)-350(COMPUT)92.999(A)111.001(TION)-350(OF)-350(THE)-350(2-D)-350(D)29.999(WT)-20307(1299)]TJ ET q 1 0 0 1 53.991 478.91 cm /T1_0 6.974 Tf /Fm0 Do Q BT /T1_0 7.97 Tf 48.959 463.966 Td [(Fig.)-359(9.)-1078(Schematic)-359(implementation)-359.005(of)-358.992(the)-359.005(folded)-359(architecture)-359(of)-359(the)-359.996(column)-359.005(\002lter)-359(in)-359.005(the)-358.992(multile)24.993(v)15.006(el)-359.005(D)30(WT)-359.005(computation)-358.992(architecture.)-360.008(\(a\))-358.992(Structure)-359.005(of)-358.992(Le)24.993(v)15.006(el)-359.005(1.)]TJ 0 -8.966 TD [(\(a\))-350(Methods)-350(of)-350(folding)-349.996(reuse.)-350.008(\(c\))-349.996(Structure)-350(of)-349.996(Le)24.993(v)15.006(el)-350.008(2.)-349.996(\(d\))-350(Structure)-350(of)-349.996(Le)24.993(v)15.006(el)-350.008(3.)]TJ /T1_0 9.963 Tf 0 -34.004 TD [(within)-315(a)-315(module)-315(are)-315(green,)-315(twice)-315(within)-315(a)-314.998(module)-314.998(are)-315.008(orange,)]TJ 0 -11.956 TD [(and)-412(those)-412(reused)-411(between)-412(modules)-412(are)-412(in)-412.001(the)-411(blue)-412(rectangle)]TJ 0 -11.955 TD [(re)15(gion.)-511(Since)-511(the)-511(circuits)-512(for)-511(ne)15(g)5(ation)-511(and)-511(shift)-511.001(cannot)-511.001(be)]TJ T* [(reused,)-407(and)-408(their)-407(resource)-407(consumption)-407(is)-408(minimal,)-407(only)-407.002(the)]TJ T* [(reuse)-383(of)-382(adders)-383(and)-382(re)15(gisters)-383(is)-382(considered)-383(in)-383(calculating)-381.999(the)]TJ T* (HUE.
+In)-288(Le)25.001(v)15(el)-287(1,)-288(each)-288(clock)-287(c)15(ycle)-288(\()]TJ /T1_1 9.963 Tf 119.5 0 Td (T
+clk
+\))-288(inputs)-287(a)-288(set)-287.997(of)-287.003(v)25.004(alid)-288.007(data.)]TJ -143.634 -11.956 Td [(Therefore,)-230(all)-231(26)-230(white)-231(ADUs)-230(in)-231(t)1(h)-1.004(e)-230(module)-230(are)-230.994(fully)-230(e)14.996(xpanded)]TJ T* [(with)-324(no)-323(folded)-324(reuse,)-324.002(achie)25.004(ving)-322.998(26)]TJ /T1_2 9.963 Tf 144.439 0 Td (\002
+1
+D
+26)-324(v)25.001(alid)-322.998(data)-324.002(com-)]TJ -174.676 -11.955 Td [(putations,)-327(resulting)-327(in)-328(a)-327(HUE)-327(of)-327(100%.)-327.003(In)-327.997(Le)25.004(v)14.996(el)-327(2,)-327.003(e)25.004(v)14.996(ery)-326.993(tw)9.997(o)]TJ T* [(clock)-348.001(c)15(ycles)-348.001(\(2)]TJ /T1_1 9.963 Tf 61.788 0 Td (T
+clk
+\))-348.001(input)-348.001(a)-348.001(set)-348.001(of)-348.001(v)25.004(alid)-348.001(data.)-348.001(20)-347.991(green)-348.001(ADUs)]TJ -75.959 -11.955 Td [(in)-450(tw)10(o)-451(computation)-450.003(modules)-450.003(under)18.007(go)-451.007(intrasubmodule)-449.993(reuse,)]TJ T* [(while)-524(the)-523(remaining)-524(six)-523.006(white)-524(ADUs)-524(under)18.007(go)-523.006(intermodule)]TJ 0 -11.956 TD [(reuse.)-319(The)-318(total)-319(number)-319(of)-318(v)25.004(alid)-319.003(data)-319(computations)-318(across)-319.003(the)]TJ 0 -11.955 TD [(tw)10(o)-238(channels)-237(is)-238(20)]TJ /T1_2 9.963 Tf 75.779 0 Td (\002
+2
+C
+6
+\002
+2
+D
+52)-238(\(26)]TJ /T1_2 9.963 Tf 27.976 0 Td (\002
+2\),)-238(achie)25.001(ving)-237(nearly)]TJ -172.154 -11.955 Td [(100%)-285(HUE.)-285(In)-285(Le)25.001(v)14.996(el)-284.996(3,)-284.002(e)25.004(v)14.996(ery)-284.996(four)-285.006(clock)-284.996(c)14.996(ycles)-284.996(\(4)]TJ /T1_1 9.963 Tf 202.988 0 Td (T
+clk
+\))-285(input)-285(a)]TJ -217.159 -11.955 Td [(set)-305(of)-305(v)25.004(alid)-305.001(data.)-306.004(Eight)-305.001(orange)-305.001(ADUs)-305.001(under)18.007(go)-305.001(intrasubmodule)]TJ T* [(and)-252(intersubmodule)-253(reuse)-252.002(in)-251.992(tw)9.997(o)-252.002(modules,)-252.996(while)-252.002(the)-252.002(remaining)]TJ 0 -11.956 TD [(tw)10(o)-529(green)-530(ADUs)-529(under)17.997(go)-528.998(intrasubmodule)-530.002(and)-528.998(intermodule)]TJ 0 -11.955 TD [(reuse.)-280(The)-280(total)-280(number)-279.003(of)-279.997(v)25.004(alid)-280.007(data)-279.997(computations)-279.997(is)-279.997(8)]TJ /T1_2 9.963 Tf 224.92 0 Td (\002
+4
+C
+5
+\002
+4
+D
+52)-380(\(26)]TJ /T1_2 9.963 Tf 30.808 0 Td (\002
+2\).)-380(Thus,)-379(from)-380.001(the)-380.001(results)-378.997(in)-380(Fig.)]TJ 0 0 1 rg 140.762 0 Td (9
+,)-380.001(it)-380.001(is)]TJ -223.835 -11.955 Td [(e)25.004(vident)-242.005(that)-242.999(the)-242.005(proposed)-242.999(architecture)-241.995(can)-242.005(achie)25.004(v)14.996(e)-242.999(nearly)-241.995(100%)]TJ T* [(HUE)-325.999(in)-327.003(both)-325.999(single-le)25.004(v)14.996(el)-325.999(and)-327.003(multi-le)25.004(v)14.996(el)-325.999(D)30.002(WT)-325.999(computations.)]TJ 20.221 -25.38 Td [(I)-49.997(V)78.995(.)-549.997(P)]TJ /T1_0 7.97 Tf 24.229 0 Td [(E)-61.003(R)-61.994(F)-62.007(O)-60.991(R)-62.007(M)-61.994(A)-62.007(N)-61.994(C)-62.007(E)]TJ /T1_0 9.963 Tf 61.877 0 Td (R
+E)-62.007(S)-60.991(U)-62.007(L)30(T)-60.991(S)-374.011(A)-61.994(N)-62.007(D)]TJ /T1_0 9.963 Tf 55.163 0 Td (C
+O)-62.007(M)-61.994(P)30(A)-61.994(R)-62.007(I)-61.994(S)-61.003(O)-62.007(N)-61.994(S)]TJ /T1_1 9.963 Tf -175.776 -15.093 Td [(A.)-399.996(P)79.999(erformance)-349.999(of)-350.009(the)-349.999(Pr)44.998(oposed)-349.999(Ar)37.008(c)14.996(hitectur)36.998(e)]TJ /T1_0 9.963 Tf 9.963 -15.093 Td [(Detailed)-354.998(descriptions)-354.004(of)-354.998(both)-354.004(the)-354.998(full)-354.998(unfolded)-354.004(architecture)]TJ -9.963 -11.955 Td [(and)-266.999(the)-266.005(speci\002c)-266.999(structure)-266.999(of)-265.995(the)-267.009(folded)-266.999(architecture,)-265.995(along)-266.999(with)]TJ 0 -11.956 TD [(module)-265.001(reuse)-265.995(in)-265.001(the)-265.001(multile)24.993(v)15.006(el)-266.005(D)30.002(WT)-265.001(computation)-265.001(architecture,)]TJ 0 -11.955 TD [(ha)19.995(v)15.006(e)-417(been)-417(pro)14.996(vided)-417(in)-417(Section)]TJ 0 0 1 rg 130.948 0 Td (III
+,)-417(as)-417(depicted)-417(in)-417(Figs.)]TJ 0 0 1 rg 102.675 0 Td (3
+\226
+9
+.
+The)-266.999(resource)-266.005(consumption)-266.999(of)-265.995(the)-267.009(speci\002c)-265.995(single)-266.999(and)-266.005(multile)25.004(v)14.996(el)]TJ T* [(multichannel)-453.998(architectures)-453.004(is)-453.998(reported)-453.998(in)-453.004(T)79.999(able)]TJ 0 0 1 rg 199.521 0 Td (V
+,)-453.998(whe)0.994(re)]TJ /T1_1 9.963 Tf 43.737 0 Td (N
+T)92.998(ABLE)-349.996(V)]TJ -92.105 -11.955 Td (E
+X)-61.997(P)-61.009(R)-61.997(E)-61.997(S)-60.993(S)-61.009(I)-61.997(O)-61.997(N)-61.997(S)-374.006(F)-60.993(O)-62.013(R)]TJ /T1_0 7.97 Tf 59.759 0 Td (M
+E)-61.997(T)-61.009(R)-61.997(I)-61.997(C)-60.993(S)-374.006(O)-61.997(F)-374.006(T)-61.997(H)-60.993(E)]TJ /T1_0 7.97 Tf 52.809 0 Td (P
+R)-22.004(O)-61.997(P)-60.993(O)-62.013(S)-60.993(E)-61.997(D)]TJ /T1_0 7.97 Tf 33.538 0 Td (A
+R)-61.997(C)-61.009(H)-61.997(I)-61.997(T)-61.997(E)-61.009(C)-61.997(T)-60.993(U)-61.997(R)-62.013(E)]TJ ET q 1 0 0 1 317.403 347.86 cm /T1_0 6.376 Tf /Fm1 Do Q BT /T1_0 7.97 Tf 419.434 322.577 Td [(T)93(ABLE)-350(VI)]TJ -107.262 -11.955 Td (C
+O)-62(N)-61(V)-62(E)-62(R)-61(S)-62(I)-62(O)-61.997(N)]TJ /T1_0 7.97 Tf 42.175 0 Td (R
+E)-61(S)-62(U)-62(L)30(T)-61(S)-344(O)-62(F)]TJ /T1_0 7.97 Tf 37.686 0 Td (M
+U)-62(L)30(T)-61(I)-62(P)-62(L)-60.993(I)-62.013(C)-61.997(A)49.011(T)-61.009(I)-61.997(O)-62(N)]TJ /T1_0 7.97 Tf 53.788 0 Td (O
+P)-61(E)-62(R)-62(A)49.999(T)-61.997(I)-61.997(O)-61.009(N)-61.997(S)]TJ /T1_0 7.97 Tf 39.696 0 Td (U
+S)-62(E)-61(D)-344(I)-62(N)]TJ /T1_0 7.97 Tf 24.337 0 Td [(I)-49.999(D)-20(W)-49.999(T)]TJ -168.547 -8.966 Td (C
+O)-62(M)-62(P)-61(U)-62(T)31(A)49(T)-61(I)-62(O)-62(N)-374(F)-62(O)-61(R)-375(T)-60.993(H)-62.013(E)]TJ /T1_0 7.97 Tf 77.914 0 Td [(9)-49.999(/)-49.999(7)-299.997(W)]TJ /T1_0 6.376 Tf 20.435 0 Td [(A)73.001(V)-62(E)-61(L)-62(E)-61(T)]TJ ET q 1 0 0 1 313.003 182.593 cm /T1_0 6.376 Tf /Fm2 Do Q BT /T1_0 9.963 Tf 311.973 138.281 Td [(represents)-498(the)-498(edge)-498.002(length)-497.992(of)-497.009(the)-497.992(processed)-498.002(original)-498(image)]TJ T* (and
+S
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+1300IEEETRANSACTIONSONVERYLARGESCALEINTEGRATION\(VLSI\SYSTEMS,VOL.33,NO.5,MAY2025
+TABLEVII
+ECONSTRUCTED
+MAGE
+UALITYOF
+IFFERENT
+512
+512S
+IZE
+MAGES
+FTERTHE
+ULTILEVEL
+2-DDWT
+AND
+IDWT
+undergonecompressionorprocessing.Itiscalculatedbased
+onthemeansquarederror\(mse\oftheimage,whichquan-
+ti\002esthedifferencebetweentheoriginalandreconstructed
+;w
+;w
+10lg
+TABLEVIII
+ECONSTRUCTED
+MAGE
+UALITYOF
+IFFERENT
+EVELSOF
+2-DDWT-
+IDWT
+FOR
+ARGO
+OLD
+CENES
+;w/
+;w/
+representthepixelvaluesof
+theoriginalandreconstructed
+sizeimage,respec-
+tively.MAX
+denotesthemaximumpixelvalueoftheimage,
+typically255for8-bitimages.HigherPSNRvaluesindicate
+asmallerdifferencebetweenthereconstructedandoriginal
+signals,implyingbetterquality.InthecontextofDWT,itis
+consideredtoreconstructahigh-qualityimageforan8-bit
+originalimageifthePSNRofthereconstructedimageafter
+IDWTexceeds40dBforasinglelevel
+.Consideringtheprimaryobjectiveofminimizingresource
+utilizationwhileensuringthequalityoftheDWT,theinverse
+transformresultoftheDWTplaysacrucialrole.Thisarticle
+presentsaVerilog-basedimplementationofathree-level2-D
+DWTcomputationalarchitectureforVLSIhardware.Given
+thattheproposedarchitectureisintendedforhardwareimple-
+mentation,theIDWTsectionalsoappliesthemethodused
+intheDWTtodesignthecorrespondingpipelinedcircuit
+structure.Thespeci\002cadditionoperationscorrespondingtothe
+multipliervaluesaredetailedinTable
+.Thereconstructed
+imagesarethencomparedwiththeoriginalimagesforquality
+evaluation.FromthedataprovidedinTable
+,itisevident
+thatthethree-level2-DDWTcomputation,followedbyIDWT
+reconstruction,achievesreconstructedimageswiththePSNR
+valuesexceeding40dBwhencomparedtotheoriginalimages
+fortheselectedimageset\(couple,peppers,bridge,barbara,
+baboon,crowd,and\003ower\ofsize512
+512.Theaverage
+PSNRvaluesforthethree-level2-DDWTare50.2191,
+45.3858,and42.3182dB,respectively.ThePSNRvalueof
+theimagereconstructedusingsingle-levelDWTandIDWT
+exceeds50dBcomparedtotheoriginalimage,anditis
+goodenoughinimagequalityinthe\002eldofresearch
+.Thus,eachleveloftheDWTcompressionexhibitsexcellent
+performanceandproduceshigh-qualityresults.
+Toexplorethepracticalapplicationvalueofthepro-
+posedarchitectureinhandlingimagesfromrealscenarios,
+1300)-21986(IEEE)-350(TRANSA)40(CTIONS)-350(ON)-350(VER)65(Y)-350(LARGE)-350(SCALE)-350(INTEGRA)111(TION)-350(\(VLSI\))-350(SYSTEMS,)-350(V)40(OL.)-350(33,)-350(NO.)-350(5,)-350(MA)105(Y)-350(2025)]TJ /T1_0 7.97 Tf 106.135 -28.195 Td [(T)93(ABLE)-350(VII)]TJ -105.935 -11.955 Td (R
+E)-62(C)-61(O)-62(N)-62(S)-61(T)-62(R)-21(U)-61.997(C)-61.997(T)-61.009(E)-61.997(D)]TJ /T1_0 7.97 Tf 59.695 0 Td (I
+M)-62(A)-21.999(G)-62(E)]TJ /T1_0 7.97 Tf 25.026 0 Td (Q
+U)-21.999(A)-61(L)-61.997(I)-61.997(T)-61.009(Y)-835.997(O)-62(F)]TJ /T1_0 7.97 Tf 44.631 0 Td (D
+I)-62(FF)-61(E)-61(R)-62(E)-61(N)-62(T)]TJ /T1_0 7.97 Tf 37.435 0 Td [(5)-49.999(1)-49.999(2)]TJ /T1_1 7.97 Tf 17.884 0 Td (\002
+5)-49.999(1)-49.999(2)-669.001(S)]TJ /T1_0 6.376 Tf 22.913 0 Td [(I)-62(Z)-61(E)]TJ /T1_0 7.97 Tf -210.884 -8.966 Td (I
+M)-62(A)-21.999(G)-62(E)-61(S)]TJ /T1_0 7.97 Tf 26.022 0 Td (A
+F)-62(T)-61(E)-62(R)-374(T)-61(H)-62(E)]TJ /T1_0 7.97 Tf 34.718 0 Td (M
+U)-62(L)30(T)-62(I)-61.997(L)-61.009(E)-60.993(V)-62(E)-61.997(L)]TJ /T1_0 7.97 Tf 39.651 0 Td [(2)-49.999(-)-49.999(D)-299.997(D)-20(W)-49.999(T)]TJ /T1_0 6.376 Tf 36.678 0 Td [(A)-62(N)-62(D)]TJ /T1_0 7.97 Tf 16.984 0 Td [(I)-49.999(D)-20(W)-49.999(T)]TJ ET q 0.97 0 0 0.97 50.525 177.671 cm /T1_0 7.97 Tf /Fm0 Do Q BT /T1_0 9.963 Tf 48.959 155.287 Td [(under)18(gone)-425(compression)-425(or)-423.996(processing.)-424.999(It)-425.01(is)-423.996(calculated)-424.999(based)]TJ 0 -11.955 TD [(on)-401(the)-401(mean)-402.003(squared)-401(error)-401(\(mse\))-401(of)-402.003(the)-401(image,)-401(which)-401(quan-)]TJ 0 -11.956 TD [(ti\002es)-501(the)-502(dif)25.001(ference)-501(between)-501.004(the)-501.997(original)-501.004(and)-500.994(reconstructed)]TJ 0 -11.955 TD (signals.
+mse
+D
+1
+L
+\002
+W
+L
+\000
+1
+X
+l
+D
+0
+W
+\000
+1
+X
+w
+D
+0
+\002
+I
+.
+l
+;)-167(w)]TJ 12.579 -0.065 Td (/
+\000
+K
+.
+l
+;)-167(w)]TJ 12.58 -0.065 Td (/
+\003
+2
+\(6a\)
+PSNR
+D
+10)-167(lg)]TJ /T1_3 9.963 Tf 19.374 16.977 Td ( 
+MAX
+I
+2
+mse
+!
+:
+\(6b\)
+T)93(ABLE)-350(VIII)]TJ -104.608 -11.955 Td (R
+E)-61(C)-62(O)-62(N)-62(S)-61(T)-62(R)-21(U)-61.997(C)-61.997(T)-61.009(E)-61.997(D)]TJ /T1_0 7.97 Tf 56.877 0 Td (I
+M)-62(A)-21.999(G)-62(E)]TJ /T1_0 7.97 Tf 22.208 0 Td (Q
+U)-21.999(A)-61(L)-61.997(I)-61.997(T)-61.009(Y)-394.003(O)-61.997(F)]TJ /T1_0 7.97 Tf 38.996 0 Td (D
+I)-62(FF)-60.001(E)-61.997(R)-61.997(E)-61.009(N)-61.997(T)]TJ /T1_0 7.97 Tf 34.617 0 Td (L
+E)-61(V)-62(E)-62(L)-61(S)-393.001(O)-62(F)]TJ /T1_0 7.97 Tf 34.963 0 Td [(2)-49.999(-)-49.999(D)-315.003(D)-20(W)-49.999(T)41.994(-)]TJ -146.642 -8.966 Td [(I)-49.999(D)-20(W)-49.999(T)]TJ /T1_0 6.376 Tf 24.149 0 Td [(F)-62(O)-61(R)]TJ /T1_0 7.97 Tf 15.574 0 Td (C
+A)-62(R)-61(G)-62(O)]TJ /T1_0 7.97 Tf 21.631 0 Td (H
+O)-62(L)-61(D)]TJ /T1_0 7.97 Tf 16.274 0 Td (S
+C)-62(E)-61(N)-62(E)-61(S)]TJ ET q 1 0 0 1 312.581 492.042 cm 1 w  /T1_0 6.376 Tf /Fm1 Do Q BT /T1_0 9.963 Tf 321.936 449.444 Td (Here,
+I
+.
+l
+;)-167(w)-30(/)]TJ /T1_0 9.963 Tf 21.56 0 Td (and
+K
+.
+l
+;)-167(w)-30(/)]TJ /T1_0 9.963 Tf 21.559 0 Td [(represent)-528(the)-529(pix)15(el)-528(v)25.001(alues)-528.005(of)]TJ -128.037 -11.955 Td [(the)-493(original)-494(and)-493.004(reconstructed)]TJ /T1_2 9.963 Tf 131.44 0 Td (L
+\002
+W
+size)-493(image,)-494(respec-)]TJ -170.136 -11.955 Td [(ti)25.001(v)15(ely)65.003(.)-312.007(MAX)]TJ /T1_2 6.974 Tf 50.99 -1.494 Td (I
+denotes)-312(the)-313(maximum)-311.997(pix)14.996(el)-313(v)25.001(alue)-311.997(of)-312.007(the)-313.001(image,)]TJ -57.836 -11.955 Td [(typically)-386(255)-386(for)-386.004(8-bit)-385.994(images.)-386.004(Higher)-386(PSNR)-386(v)25.004(alues)-386.004(indicate)]TJ T* [(a)-470(smaller)-469(dif)25.001(ference)-469.998(between)-470.008(the)-469.998(reconstructed)-468.994(and)-470.008(original)]TJ T* [(signals,)-386(implying)-385(better)-386.004(quality)65.003(.)-386(In)-386(the)-385(conte)14.996(xt)-385.994(of)-386.004(D)30(WT)74(,)-385(it)-386(is)]TJ 0 -11.956 TD [(considered)-484(to)-484(reconstruct)-484(a)-484(high-quality)-482.996(image)-484(for)-484(an)-484(8-bit)]TJ 0 -11.955 TD [(original)-399(image)-399(if)-400(the)-399(PSNR)-399.002(of)-399.002(the)-399.996(reconstructed)-399.002(image)-398.992(after)]TJ 0 -12.119 TD [(ID)30(WT)-350(e)15(xceeds)-350(40)-350(dB)-350(for)-350(a)-350(single)-350(le)25.001(v)14.996(el)]TJ 0 0 1 rg 165.379 0 Td ([17]
+.
+Considering)-410.997(the)-411.007(primary)-410.997(objecti)25.004(v)14.996(e)-410.003(of)-410.997(minimizing)-410.997(resource)]TJ -9.963 -11.956 Td [(utilization)-327.003(while)-326.993(ensuring)-328.007(the)-326.993(quality)-327.003(of)-327.003(the)-327.997(D)30.002(WT)73.997(,)-327.003(the)-327.003(in)40.01(v)14.996(erse)]TJ 0 -11.955 TD [(transform)-343.003(result)-342.993(of)-343.003(the)-343.003(D)30.002(WT)-343.003(plays)-343.003(a)-342.993(crucial)-343.003(role.)-343.003(This)-342.993(article)]TJ T* [(presents)-367.996(a)-369(V)110.995(erilog-based)-367.996(implementation)-369(of)-368.006(a)-369(three-le)25.004(v)14.996(el)-367.996(2-D)]TJ T* [(D)30.002(WT)-460(computational)-460(architecture)-460(for)-458.997(VLSI)-460(hardw)9.997(are.)-460(Gi)24.993(v)15.006(en)]TJ T* [(that)-311.997(the)-312.007(proposed)-310.993(architecture)-312.007(is)-311.997(intended)-311.997(for)-311.003(hardw)9.997(are)-311.997(imple-)]TJ T* [(mentation,)-477.004(the)-476.994(ID)30.002(WT)-477.004(section)-477.004(also)-476.994(applies)-477.004(the)-477.004(method)-476.994(used)]TJ 0 -11.956 TD [(in)-543.001(the)-543.001(D)30.002(WT)-543.001(to)-543.001(design)-543.001(the)-543.001(corresponding)-543.001(pipelined)-543.001(circuit)]TJ 0 -11.955 TD [(structure.)-239.004(The)-239.998(speci\002c)-239.004(addition)-239.998(operations)-238.994(corresponding)-240.008(to)-238.994(the)]TJ T* [(multiplier)-389.005(v)25.004(alues)-389.999(are)-389.999(detailed)-389.005(in)-389.999(T)79.999(able)]TJ 0 0 1 rg 161.135 0 Td (VI
+.)-389.999(The)-389.005(reconstructed)]TJ -161.135 -11.955 Td [(images)-287.997(are)-288.007(then)-287.997(compared)-289.001(with)-287.997(the)-287.997(original)-288.007(images)-287.997(for)-287.997(quality)]TJ T* [(e)25.004(v)24.993(aluation.)-348.001(From)-348.995(the)-348.001(data)-348.995(pro)14.996(vided)-348.001(in)-348.001(T)79.999(able)]TJ 0 0 1 rg 183.063 0 Td (VII
+,)-348.001(it)-348.995(is)-348.001(e)24.993(vident)]TJ -183.063 -11.956 Td [(that)-260.002(the)-260.002(three-le)25.004(v)14.996(el)-259.992(2-D)-260.002(D)30.002(WT)-260.002(computation,)-260.002(follo)25.004(wed)-260.002(by)-260.002(ID)30.002(WT)]TJ T* [(reconstruction,)-351.003(achie)25.004(v)14.996(es)-350.993(reconstructed)-351.003(images)-349.999(with)-351.003(the)-351.003(PSNR)]TJ T* [(v)25.004(alues)-268.002(e)14.996(xceeding)-268.002(40)-267.992(dB)-268.002(when)-268.002(compared)-266.999(to)-268.002(the)-268.002(original)-267.992(images)]TJ T* [(for)-421.998(the)-421.998(selected)-421.005(image)-421.998(set)-421.998(\(couple,)-421.998(peppers,)-421.005(bridge,)-421.998(barbara,)]TJ T* [(baboon,)-391.996(cro)24.993(wd,)-393(and)-391.996(\003o)24.993(wer\))-393(of)-391.996(size)-391.996(512)]TJ /T1_1 9.963 Tf 167.968 0 Td (\002
+512.)-391.996(The)-393(a)19.995(v)14.996(erage)]TJ -179.688 -11.955 Td [(PSNR)-627.999(v)24.993(alues)-626.995(for)-627.999(the)-627.999(three-le)24.993(v)15.006(el)-627.999(2-D)-628.009(D)30.002(WT)-626.995(are)-627.999(50.2191,)]TJ 0 -11.956 TD [(45.3858,)-448.006(and)-447.995(42.3182)-447.002(dB,)-447.995(respecti)24.993(v)15.006(ely)65.003(.)-448.006(The)-447.995(PSNR)-447.002(v)24.993(alue)-447.995(of)]TJ 0 -11.955 TD [(the)-439.996(image)-441.009(reconstructed)-439.996(using)-440.999(single-le)25.004(v)14.996(el)-439.996(D)29.992(WT)-440.999(and)-439.996(ID)30.002(WT)]TJ T* [(e)14.996(xceeds)-546.996(50)-547.006(dB)-545.992(compared)-547.006(to)-546.996(the)-547.006(original)-546.996(image,)-546.002(and)-546.996(it)-547.006(is)]TJ 0 -12.119 TD [(good)-439.996(enough)-440.006(in)-439.002(image)-439.996(quality)-440.006(in)-439.996(the)-439.996(\002eld)-440.006(of)-439.002(research)]TJ 0 0 1 rg 231.969 0 Td ([18]
+.
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+DAIetal.:AREA-EFFICIENTVLSIARCHITECTUREFORHIGH-THROUGHPUTCOMPUTATIONOFTHE2-DDWT1301
+TABLEIX
+ESOURCE
+ONSUMPTIONAND
+IRCUIT
+ERFORMANCEOFTHE
+ATEST
+INGLE
+-L
+EVEL
+2-DDWTA
+RCHITECTURESON
+FPGAD
+EVICES
+ITH
+IFFERENT
+OMPUTATIONAL
+CCURACIES
+weperformedathree-level2-DDWTonimagescaptured
+fromthreescenesbydifferentresolutioncamerasprovided
+bytheTianjinKeyLaboratoryofAviationFireProtection
+System.Speci\002cally,theimagesforCargoHoldNo.1and
+No.2havearesolutionof640
+480,whiletheimagefor
+No.3hasaresolutionof1920
+1080.Thequalityofthe
+reconstructedimagesfromthedifferentlevelsofcomponents
+obtainedthroughIDWTisshowninTable
+.Itcanbe
+observedthatthethree-levelreconstructedimagequalityfor
+eachsceneisguaranteedtobeabove40dB,providinga
+solidfoundationforsubsequentfrequency-domainprocessing
+ofimagesatdifferentlevels,therebyindicatingthepracticality
+oftheproposedarchitecture.
+B.ComparisonsofVariousArchitectures
+Giventhescopeofthisarticle,itinvestigatesnotonly
+single-levelDWTarchitecturesbutalsomultilevelDWTarchi-
+tectures,andthearchitecturalproposalsmadeinthisstudy
+considerthecontentsofpapersfrombothdomainswhen
+selectingthesubjectsforcomparison.Table
+showsthe
+resourceconsumptionandcircuitperformanceofthelatest
+single-level2-DDWTarchitecturesonthe\002eld-programmable
+gatearray\(FPGA\deviceswithdifferentcomputationalaccu-
+racy.The\223-\224symbolinthetableindicatesthattheresearchers'
+paperdoesnotproviderelevantdata.Fromthetable,itcanbe
+observedthatunderthesameFPGAdevice,thehigh-precision
+architectureproposedbyBasiriandBharadwaja
+achieves
+aPSNRvalue91.43dBhigherthanthatofChakraborty
+andBanerjee
+,butataresourcecost2.07timesgreater.
+Comparedtoourproposedarchitecture,
+achievesaPSNR
+84.18dBhigherbutconsumes2.14timestheresources.
+Furthermore,themaximumclockfrequencyofourarchitecture
+isthehighestamongexistingdesigns,surpassingtheother
+twobyatleast18.06%.Thearchitectureproposedisalso
+comparedwithotherworksimplementedondifferentFPGA
+devices.ComparedtoJanaetal.
+,ourdesignachievesa
+frequencyimprovementof3.24timeswhilemaintainingnearly
+identicalimagequality,makingitmoresuitableforhigh-speed
+processing.ComparedtoTausifetal.
+,ourdesignimproves
+thePSNRby21.45%atthecostofanincreaseof17.24%
+inresources.Similarly,comparedtoBasiri
+,ourdesign
+achievesa43.94%improvementinthePSNRwitha48.57%
+increaseinresourceusage.However,thearchitecturesin
+,[4],and
+producethePSNRvaluesoftheDWT-IDWT
+reconstructedimageatasinglelevelbelow50dB,withthe
+PSNRvaluein
+evenfallingbelow40dB.ThesePSNR
+valuesmakeitunlikelytoensureeffectiveperformancein
+subsequentimageencodingorothersignal-processingtasks
+whenthesearchitecturesareappliedtomultilevelDWT.Thus,
+thearchitectureproposedinthisarticleistheoptimalsolution
+amongthelatestreduced-complexityFPGAhardwaredesigns
+formultilevel2-DDWTimplementations.Itensureshigh
+imagequalitywhilemaintaininghardwareef\002ciency.
+Theoreticalaspectsoftheproposedarchitecturehavebeen
+rigorouslyevaluatedbycomparingvariousmetrics,including
+computationalandstorageresourcerequirements,numberof
+transistorsutilized,computationtime,criticalpathlength,and
+throughputwithresultsreportedinpapersofotherresearchers.
+Itisassumedthattheinputdataandbit-widthofcircuit
+componentsforallresearchers'architecturesare16bits.These
+comparative\002ndingsaretabulatedinTable
+,andtheportion
+ofthedelayduetotheMUXisincludedinthecriticalpathof
+current2-DDWTdesignsthatapplythefoldedarchitecture,
+butsincethisportionofthedelayisminimalcomparedto
+theadderandmultiplierdelays,itisnotincludedinresource
+calculationsandcomparisons.
+InTable
+,and
+thenumberofmultipliers,adders,registers,andRAMused,
+respectively,TCindicatesthetransistorcount,andCTdenotes
+thetotalcomputationtimerequiredtoprocessasingleimage,
+measuredinunitsofthecomputationdelay
+ofoneadder.
+isconsideredasthedelayassociatedwithamultiplier,
+withacommonlyassumedrelationshipof
+.Itisworthnotingthatthenumberoftransistorsrequiredfor
+a16-bitmultiplierisapproximatelytentimeshigherthanthat
+foranadderofthesamebitwidth.Despiteourarchitecture
+utilizingmoreadders,itoutperformsexistingdesignsinterms
+ofresourceconsumptionandtimecomplexity.Theproposed
+architecturewithaparallelismof
+reducesthenumberoftransistorsbyatleast19.58%compared
+toexistingarchitectureswhen
+1,andbyatleast24.22%
+3.Althoughthenumberoftransistorsatthe
+DWTlevel
+ishigherthanthe
+existingarchitectures,thenumberofcomputationcyclesand
+D)40(AI)-350(et)-350(al.:)-350(AREA-EFFICIENT)-350(VLSI)-350(ARCHITECTURE)-350(FOR)-350(HIGH-THR)40(OUGHPUT)-350(COMPUT)92.999(A)111.001(TION)-350(OF)-350(THE)-350(2-D)-350(D)29.999(WT)-20307(1301)]TJ /T1_0 7.97 Tf 238.968 -28.195 Td [(T)93(ABLE)-350(IX)]TJ -238.768 -11.955 Td (R
+E)-62(S)-61(O)-62(U)-61(R)-62(C)-62(E)]TJ /T1_0 7.97 Tf 35.397 0 Td (C
+O)-62(N)-62(S)-61(U)-62(M)-62(P)-60.993(T)-62.013(I)-61.997(O)-61.997(N)-625.006(A)-61.997(N)-61.997(D)]TJ /T1_0 7.97 Tf 67.916 0 Td (C
+I)-62(R)-62(C)-61(U)-62(I)-62(T)]TJ /T1_0 7.97 Tf 27.211 0 Td (P
+E)-61(R)-62(F)-62(O)-61(R)-62(M)-62(A)-62(N)-61.997(C)-61.997(E)-625.006(O)-61.997(F)-625.006(T)-61.997(H)-61.997(E)]TJ /T1_0 7.97 Tf 80.805 0 Td (L
+A)49.999(T)-62(E)-60.993(S)-62.013(T)]TJ /T1_0 7.97 Tf 24.685 0 Td (S
+I)-62(N)-62(G)-61(L)-62(E)]TJ /T1_0 7.97 Tf 21.088 0 Td [(-)-49.999(L)]TJ /T1_0 6.376 Tf 8.321 0 Td [(E)-61(V)-62(E)-62(L)]TJ /T1_0 7.97 Tf 21.457 0 Td [(2)-49.999(-)-49.999(D)-500.998(D)-20(W)-49.999(T)-501.01(A)]TJ /T1_0 6.376 Tf 46.037 0 Td [(R)-62(C)-61(H)-62(I)-62(T)-62(E)-60.993(C)-62.013(T)-60.993(U)-62(R)-61.997(E)-61.009(S)-625.994(O)-61.997(N)]TJ /T1_0 7.97 Tf 69.374 0 Td [(F)-49.999(P)-49.999(G)-49.999(A)-500.998(D)]TJ /T1_0 6.376 Tf 31.713 0 Td [(E)-61(V)-62(I)-62(C)-62(E)-61(S)]TJ /T1_0 7.97 Tf 28.271 0 Td (W
+I)-62(T)-61(H)]TJ /T1_0 7.97 Tf -318.804 -8.966 Td (D
+I)-62(FF)-60.001(E)-61.997(R)-61.997(E)-61.009(N)-61.997(T)]TJ /T1_0 7.97 Tf 34.494 0 Td (C
+O)-62(M)-62(P)-62(U)-60.993(T)30.991(A)48.995(T)-60.993(I)-61.997(O)-61.997(N)-28.011(A)-61.997(L)]TJ /T1_0 7.97 Tf 55.846 0 Td (A
+C)-62(C)-61(U)-62(R)-62(A)-21.999(C)-61(I)-62(E)-62(S)]TJ ET q 1 0 0 1 50.27 568.72 cm /T1_0 6.376 Tf /Fm0 Do Q BT /T1_0 9.963 Tf 48.959 536.441 Td [(we)-514(performed)-514(a)-514.002(three-le)25.004(v)14.996(el)-513.992(2-D)-514.002(D)30.002(WT)-513.009(on)-513.992(images)-514.002(captured)]TJ 0 -11.955 TD [(from)-488(three)-487(scenes)-488(by)-487.001(dif)25.004(ferent)-488.005(resolution)-487.995(cameras)-487.001(pro)15(vided)]TJ 0 -11.956 TD [(by)-509(the)-510(T)35(ianjin)-509(K)25.001(e)14.996(y)-508.994(Laboratory)-509.004(of)-510(A)73.997(viation)-508.994(Fire)-509.004(Protection)]TJ 0 -11.955 TD [(System.)-448(Speci\002cally)65(,)-449(the)-447.995(images)-448.006(for)-448.999(Car)17.997(go)-447.995(Hold)-448.006(No.)-448.999(1)-447.995(and)]TJ T* [(No.)-418(2)-417(ha)20(v)15(e)-418(a)-417(resolution)-418(of)-417(640)]TJ /T1_1 9.963 Tf 134.74 0 Td (\002
+480,)-417(while)-418(the)-417(image)-418.003(for)]TJ -146.711 -11.955 Td [(No.)-433(3)-433(has)-432.999(a)-433(resolution)-432.999(of)-433(1920)]TJ /T1_1 9.963 Tf 135.622 0 Td (\002
+1080.)-433(The)-433(quality)-432.999(of)-433(the)]TJ -147.747 -11.955 Td [(reconstructed)-348.001(images)-348.001(from)-348.995(the)-348.001(dif)24.993(ferent)-347.991(le)24.993(v)15.006(els)-348.001(of)-348.001(components)]TJ T* [(obtained)-492(through)-493(ID)30(WT)-492(is)-492(sho)25.001(wn)-493.004(in)-492(T)79.999(able)]TJ 0 0 1 rg 187.387 0 Td (VIII
+.)-492(It)-493.004(can)-492(be)]TJ -187.387 -11.956 Td [(observ)14.996(ed)-409.993(that)-411.007(the)-409.993(three-le)24.993(v)15.006(el)-410.003(reconstructed)-410.997(image)-410.003(quality)-410.003(for)]TJ T* [(each)-528.005(scene)-527.995(is)-527.001(guaranteed)-528.005(to)-527.995(be)-528.005(abo)15.006(v)14.996(e)-527.995(40)-528.005(dB,)-527.001(pro)15.006(viding)-528.005(a)]TJ T* [(solid)-343.997(foundation)-344.007(for)-343.997(subsequent)-343.003(frequenc)15.006(y-domain)-344.007(processing)]TJ T* [(of)-265.995(images)-267.009(at)-265.995(dif)24.993(ferent)-266.999(le)25.004(v)14.996(els,)-265.995(thereby)-266.005(indicating)-266.999(the)-265.995(practicality)]TJ T* [(of)-349.999(the)-349.999(proposed)-349.999(architecture.)]TJ /T1_2 9.963 Tf 0 -24.411 TD [(B.)-399.996(Comparisons)-350.009(of)-349.999(V)111.005(arious)-349.999(Ar)36.998(c)14.996(hitectur)36.998(es)]TJ /T1_0 9.963 Tf 9.963 -15.094 Td [(Gi)25.004(v)14.996(en)-554.996(the)-555.006(scope)-554.996(of)-555.999(this)-555.006(article,)-554.996(it)-555.006(in)40(v)15.006(estig)4.999(ates)-555.006(not)-554.996(only)]TJ -9.963 -11.955 Td [(single-le)25.004(v)14.996(el)-250.999(D)30.002(WT)-250.005(architectures)-250.999(b)20.005(ut)-250.005(also)-250.999(multile)25.004(v)14.996(el)-250.999(D)30.002(WT)-250.005(archi-)]TJ 0 -11.955 TD [(tectures,)-472.999(and)-474.003(the)-472.999(architectural)-474.003(proposals)-472.999(made)-472.999(in)-474.003(this)-472.999(study)]TJ T* [(consider)-567.001(the)-567.001(contents)-567.001(of)-567.994(papers)-567.001(from)-567.001(both)-567.001(domains)-567.001(when)]TJ T* [(selecting)-520.999(the)-522.002(subjects)-520.999(for)-520.999(comparison.)-520.999(T)79.999(able)]TJ 0 0 1 rg 193.334 0 Td (IX
+sho)25.004(ws)-521.009(the)]TJ -209.035 -11.955 Td [(resource)-490.003(consumption)-489.993(a)0.994(n)-1.004(d)-488.999(circuit)-489.993(performance)-490.003(of)-488.999(the)-490.003(latest)]TJ 0 -11.956 TD [(single-le)25.004(v)14.996(el)-250.005(2-D)-248.991(D)29.992(WT)-249.995(architectures)-250.005(on)-248.991(the)-250.005(\002eld-programmable)]TJ 0 -11.955 TD [(g)4.999(ate)-314.998(array)-314.998(\(FPGA\))-316.002(de)25.004(vices)-315.008(with)-314.998(dif)25.004(ferent)-314.998(computational)-315.008(accu-)]TJ T* [(rac)14.996(y)65.003(.)-254(The)-254(\223-\224)-252.996(symbol)-254(in)-254(the)-253.006(table)-254(indicates)-254(that)-252.996(the)-254(researchers')]TJ T* [(paper)-297.001(does)-298.005(not)-296.991(pro)14.996(vide)-297.001(rele)25.004(v)24.993(ant)-297.001(data.)-297.994(From)-297.001(the)-297.001(table,)-298.005(it)-296.991(can)-297.001(be)]TJ T* [(observ)14.996(ed)-270(that)-270(under)-270.993(the)-270(same)-270(FPGA)-270(de)24.993(vice,)-270(the)-270(high-precision)]TJ 0 -11.956 TD [(architecture)-378.004(proposed)-377.994(by)-378.004(Basiri)-378.004(and)-377.994(Bharadw)9.997(aja)]TJ 0 0 1 rg 201.773 0 Td ([6]
+achie)25.004(v)14.996(es)]TJ -217.155 -11.955 Td [(a)-565.003(PSNR)-565.997(v)25.004(alue)-565.003(91.43)-565.003(dB)-565.997(higher)-565.003(than)-565.003(that)-565.997(of)-565.003(Chakraborty)]TJ 0 -11.955 TD [(and)-448.006(Banerjee)]TJ 0 0 1 rg 58.71 0 Td ([2]
+,)-447.995(b)19.995(ut)-447.995(at)-447.002(a)-448.006(resource)-446.992(cost)-448.006(2.07)-447.995(times)-447.002(greater)54.996(.)]TJ -58.71 -11.955 Td [(Compared)-346.998(to)-346.004(our)-346.998(proposed)-346.998(architecture,)]TJ 0 0 1 rg 165.837 0 Td ([6]
+achie)25.004(v)14.996(es)-346.998(a)-346.004(PSNR)]TJ -180.911 -11.955 Td [(84.18)-608.004(dB)-607(higher)-607.994(b)19.995(ut)-607.994(consum)0.994(es)-607.994(2.14)-608.004(times)-608.004(t)1.004(he)-608.004(resources.)]TJ T* [(Furthermore,)-234.005(the)-233.995(maximum)-234.005(clock)-233.995(frequenc)14.996(y)-233.995(of)-234.005(our)-233.995(architecture)]TJ 0 -11.956 TD [(is)-474.996(the)-475.006(highest)-474.996(among)-474.996(e)14.996(xisting)-474.996(des)0.994(igns,)-474.996(surpassing)-474.996(the)-475.006(other)]TJ 0 -11.955 TD [(tw)9.997(o)-511.995(by)-511.001(at)-511.001(least)-512.005(18.06%.)-510.991(The)-512.005(architecture)-511.001(proposed)-511.995(is)-511.001(also)]TJ T* [(compared)-399.002(with)-399.002(other)-399.996(w)9.997(orks)-399.002(implemented)-398.992(on)-399.002(dif)25.004(ferent)-399.002(FPGA)]TJ T* [(de)25.004(vices.)-435.007(Compared)-436.001(to)-434.997(Jana)-436.001(et)-434.997(al.)]TJ 0 0 1 rg 141.977 0 Td ([8]
+,)-436.001(our)-434.997(design)-436.001(achie)24.993(v)15.006(es)-434.997(a)]TJ -141.977 -11.955 Td [(frequenc)14.996(y)-238(impro)15.006(v)14.996(ement)-238(of)-238(3.24)-238(times)-236.996(while)-238(maintaining)-238(nearly)]TJ T* [(identical)-258.999(image)-258.999(quality)64.993(,)-258.999(making)-260.002(it)-258.999(more)-258.999(suitable)-258.999(for)-258.999(high-speed)]TJ 0 -11.956 TD [(processing.)-279.003(Compared)-278(to)-278.993(T)79.999(ausif)-279.003(et)-278(al.)]TJ 0 0 1 rg 152.547 0 Td ([3]
+,)-279.003(our)-278(design)-278.993(impro)14.996(v)14.996(es)]TJ -152.547 -11.955 Td [(the)-442.997(PSNR)-442.003(by)-442.997(21.45%)-443.007(at)-442.997(the)-442.003(cost)-442.997(of)-442.997(an)-443.007(increase)-441.993(of)-443.007(17.24%)]TJ 0 -11.955 TD [(in)-501.997(resources.)-503.001(Similarly)65.003(,)-502.007(compared)-501.997(to)-501.997(Basiri)]TJ 0 0 1 rg 187.656 0 Td ([7]
+,)-501.997(our)-501.997(design)]TJ -187.656 -11.955 Td [(achie)25.004(v)14.996(es)-351.003(a)-351.996(43.94%)-351.003(impro)15.006(v)14.996(ement)-351.003(in)-350.993(the)-351.003(PSNR)-352.006(with)-350.993(a)-351.003(48.57%)]TJ 263.014 493.801 Td [(increase)-362.004(in)-361.994(resource)-362.004(usage.)-362.998(Ho)25.004(we)24.993(v)15.006(er)40(,)-362.004(the)-362.004(architectures)-361.994(in)]TJ 0 0 1 rg 236.95 0 Td ([2]
+,
+[4]
+,)-509.004(and)]TJ 0 0 1 rg 38.625 0 Td ([7]
+produce)-508(the)-509.004(PSNR)-508(v)25.004(alues)-509.004(of)-508.994(the)-508(D)30.002(WT)91.994(-ID)30.002(WT)]TJ -55.312 -11.955 Td [(reconstructed)-407.002(image)-407.996(at)-407.002(a)-407.996(single)-407.002(le)24.993(v)15.006(el)-407.002(belo)25.004(w)-408.006(50)-407.002(dB,)-407.996(with)-407.002(the)]TJ T* [(PSNR)-444.001(v)25.004(alue)-444.001(in)]TJ 0 0 1 rg 67.267 0 Td ([7]
+e)25.004(v)14.996(en)-444.001(f)9.997(alling)-444.001(belo)25.004(w)-444.001(40)-444.001(dB.)-444.001(These)-444.001(PSNR)]TJ -83.307 -11.955 Td [(v)25.004(alues)-505.009(mak)10.007(e)-504.999(it)-504.005(unlik)9.997(ely)-504.999(to)-504.999(ensure)-504.999(ef)25.004(fecti)24.993(v)15.006(e)-504.005(performance)-504.999(in)]TJ T* [(subsequent)-460(image)-460(encoding)-460(or)-458.997(other)-460(signal-processing)-460(tasks)]TJ 0 -11.956 TD [(when)-279.997(these)-280.007(architectures)-278.993(are)-280.007(applied)-279.997(to)-279.997(multile)25.004(v)14.996(el)-279.003(D)30.002(WT)73.997(.)-279.997(Thus,)]TJ 0 -11.955 TD [(the)-300.002(architecture)-300.002(proposed)-300.996(in)-300.002(this)-300.002(article)-299.992(is)-301.006(the)-300.002(optimal)-300.002(solution)]TJ T* [(among)-316.002(the)-316.002(latest)-315.992(reduced-comple)14.996(xity)-316.002(FPGA)-316.002(hardw)10.007(are)-316.002(designs)]TJ T* [(for)-559.001(multile)25.004(v)14.996(el)-559.001(2-D)-557.997(D)30.002(WT)-559.001(implementations.)-559.001(It)-558.007(ensures)-559.001(high)]TJ T* [(image)-349.999(quality)-349.999(while)-349.999(maintaining)-349.999(hardw)9.997(are)-349.999(ef)24.993(\002cienc)15.006(y)64.993(.)]TJ 9.963 -11.955 Td [(Theoretical)-367.996(aspects)-368.006(of)-367.996(the)-368.006(proposed)-367.996(architecture)-367.996(ha)19.995(v)15.006(e)-368.006(been)]TJ -9.963 -11.956 Td [(rigorously)-357.005(e)25.004(v)25.004(aluated)-356.001(by)-357.005(comparing)-355.991(v)24.993(arious)-356.995(metrics,)-356.001(including)]TJ T* [(computational)-399.996(and)-400.006(storage)-399.996(resource)-400.006(requirements,)-399.996(number)-399.996(of)]TJ T* [(transistors)-303.003(utilized,)-301.999(computation)-302.993(time,)-302.009(critical)-302.993(path)-303.003(length,)-301.999(and)]TJ T* [(throughput)-258.005(with)-258.999(results)-257.995(reported)-258.999(in)-258.005(papers)-257.995(of)-258.999(other)-258.005(researchers.)]TJ T* [(It)-554.002(is)-552.998(assumed)-554.002(that)-552.998(the)-554.002(input)-552.998(data)-554.002(and)-552.998(bit-width)-554.002(of)-552.998(circuit)]TJ T* [(components)-244.996(for)-245.006(all)-244.003(researchers')-244.996(architectures)-244.996(are)-245.006(16)-243.993(bits.)-245.006(These)]TJ 0 -11.956 TD [(comparati)25.004(v)14.996(e)-300.996(\002ndings)-300.002(are)-301.006(tab)20.005(ulated)-300.002(in)-300.996(T)79.999(able)]TJ 0 0 1 rg 177.045 0 Td (X
+,)-300.996(and)-301.006(the)-300.002(portion)]TJ -177.045 -11.955 Td [(of)-289.001(the)-289.001(delay)-289.995(due)-289.001(to)-289.001(the)-289.001(MUX)-289.001(is)-289.001(included)-289.001(in)-289.995(the)-289.001(critical)-289.001(path)-289.001(of)]TJ 0 -11.955 TD [(current)-386.997(2-D)-387.007(D)30.002(WT)-386.997(designs)-388.001(that)-386.997(apply)-386.997(the)-387.007(folded)-386.997(architecture,)]TJ T* [(b)19.995(ut)-460.994(since)-461.004(this)-460.994(portion)-461.004(of)-460.994(the)-461.004(delay)-461.004(is)-460.994(minimal)-461.004(compared)-460.994(to)]TJ T* [(the)-345(adder)-346.004(and)-345(multiplier)-345(delays,)-345.994(it)-345(is)-345(not)-346.004(incl)1.004(uded)-346.004(in)-345(resource)]TJ T* [(calculations)-349.999(and)-349.999(comparisons.)]TJ 9.963 -11.956 Td [(In)-634.001(T)79.999(able)]TJ 0 0 1 rg 42.809 0 Td (X
+,
+N
+MUL
+,
+N
+ADD
+,
+N
+REG
+,)-634.001(and)]TJ /T1_2 9.963 Tf 30.179 0 Td (N
+RAM
+represent
+the)-402.003(number)-402.997(of)-402.003(multipliers,)-401.993(adders,)-402.003(re)14.996(gisters,)-402.997(and)-401.993(RAM)-402.003(used,)]TJ T* [(respecti)25.004(v)14.996(ely)65.003(,)-274.998(TC)-274.005(indicates)-274.998(the)-274.998(transistor)-274.005(count,)-274.998(and)-274.998(CT)-274.005(denotes)]TJ T* [(the)-309.999(total)-309.006(computation)-309.999(time)-308.996(required)-309.999(to)-309.006(process)-309.999(a)-309.999(single)-308.996(image,)]TJ T* [(measured)-375.996(in)-376.006(units)-375.996(of)-376.006(the)-375.996(computation)-375.996(delay)]TJ /T1_2 9.963 Tf 183.618 0 Td (T
+a
+of)-375.996(one)-376.006(adder)55.006(.)]TJ /T1_2 9.963 Tf -196.584 -11.956 Td (T
+m
+is)-484(considered)-484(as)-484(the)-484(delay)-484(associated)-484(with)-484(a)-484(multiplier)40(,)]TJ -16.147 -12.119 Td [(with)-480.005(a)-479.995(commonly)-480.005(assumed)-479.995(relationship)-479.995(of)]TJ /T1_2 9.963 Tf 183.331 0 Td (T
+m
+\031
+2
+T
+a
+[20]
+.
+It)-381.999(is)-383.002(w)9.997(orth)-381.999(noting)-383.002(that)-381.999(the)-381.999(number)-383.002(of)-381.999(transistors)-383.002(required)-381.999(for)]TJ T* [(a)-311.997(16-bit)-313.001(multiplier)-312.007(is)-313.001(approximately)-311.997(ten)-313.001(times)-311.997(higher)-313.001(than)-311.997(that)]TJ 0 -11.956 TD [(for)-407.002(an)-405.998(adder)-407.002(of)-407.002(the)-406.992(same)-406.008(bit)-406.992(width.)-407.002(Despite)-405.998(our)-407.002(architecture)]TJ 0 -11.955 TD [(utilizing)-294(more)-295.003(adders,)-294(it)-294.993(outperforms)-294.01(e)15.006(xisting)-294(designs)-295.003(in)-294(terms)]TJ T* [(of)-386.004(resource)-385(consumption)-385.994(and)-386.004(time)-386.004(comple)15.006(xity)64.993(.)-385(The)-385.994(proposed)]TJ T* [(architecture)-281.001(with)-281.995(a)-281.001(parallelism)-281.001(of)]TJ /T1_2 9.963 Tf 136.256 0 Td (S
+D
+8
+.
+P
+D
+16
+/
+theoretically
+reduces)-260.002(the)-260.996(number)-260.002(of)-260.996(transistors)-260.002(by)-260.996(at)-260.002(least)-261.006(19.58%)-259.992(compared)]TJ T* [(to)-351.996(e)14.996(xisting)-351.003(architectures)-351.996(when)]TJ /T1_2 9.963 Tf 126.576 0 Td (J
+D
+1,)-351.996(and)-351.003(by)-351.996(at)-351.003(least)-352.006(24.22%)]TJ -145.557 -11.956 Td (when
+J
+D
+3.)-568.004(Although)-567.001(the)-567.994(number)-568.004(of)-567.001(transistors)-567.994(at)-568.004(the)]TJ -55.128 -11.955 Td [(D)30.002(WT)-565.003(le)25.004(v)14.996(el)]TJ /T1_2 9.963 Tf 53.549 0 Td (J
+D
+1,
+S
+D
+1
+.
+P
+D
+2
+/
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+1302IEEETRANSACTIONSONVERYLARGESCALEINTEGRATION\(VLSI\SYSTEMS,VOL.33,NO.5,MAY2025
+TABLEX
+OMPARISONOF
+HEORETICAL
+STIMATION
+ETWEENTHE
+ROPOSED
+RCHITECTUREAND
+XISTING
+RCHITECTURESIN
+ARDWARE
+ESOURCES
+AND
+IME
+OMPLEXITY
+FORTHE
+9/72-DDWT
+OFTHE
+512
+512S
+IZE
+MAGE
+TABLEXI
+YNTHESIS
+ESULTSOFTHE
+ROPOSEDAND
+XISTING
+2-DDWTS
+TRUCTURE
+HEN
+totalcomputationtimeissigni\002cantlylessthanthem,and
+thesefourarchitecturesdonotapplytomultilevel2-DDWT
+architectures,whichcancauseproblemssuchasratemismatch
+andlowhardwareutilization.Thisadvantagestemsfromthe
+absenceofmultipliersinourproposedarchitecture.Asaresult,
+bothsingle-levelandmultilevel2-DDWTcanachievehigh
+InVLSIdesign,throughputisacrucialconceptthatquan-
+ti\002estheamountofdataprocessedoroperationsperformed
+byasystemorcircuitwithinagiventimeframe.Itservesas
+aperformancemetricforevaluatingandcomparingdifferent
+circuitdesignsandsystemarchitectures.Throughputmeasures
+theprocessingpowerofasystemandistypicallyexpressed
+asdatavolume/operationspersecond.Ahigherthroughput
+indicatessuperiorperformance,asitsigni\002esthesystem's
+abilitytoprocessmoredataorperformmoreoperationsin
+agiventimeperiod.Theproposedarchitectureinthisarticle
+astheCPDorthecycleperiodtoestablisha
+pipelinestructure.Consequently,itachievesathroughputthat
+isatleasttwiceashighasmostotherarchitectures.
+Thearchitectureproposedinthisarticlehasundergone
+application-speci\002cintegratedcircuit\(ASIC\circuitsynthesis
+simulations,showcasingitssuperiorperformanceintheoret-
+icalanalysiscomparedtootherresearchers.Alldesignsare
+synthesizedusingtheSynopsysDesignCompiler,employing
+theTSMC90-nmandSMIC65-nmCMOSstandardcell
+1302)-21986(IEEE)-350(TRANSA)40(CTIONS)-350(ON)-350(VER)65(Y)-350(LARGE)-350(SCALE)-350(INTEGRA)111(TION)-350(\(VLSI\))-350(SYSTEMS,)-350(V)40(OL.)-350(33,)-350(NO.)-350(5,)-350(MA)105(Y)-350(2025)]TJ /T1_0 7.97 Tf 240.295 -28.195 Td [(T)93(ABLE)-350(X)]TJ -240.095 -11.955 Td (C
+O)-62(M)-62(P)30(A)-61.997(R)-61.997(I)-62.013(S)-60.993(O)-61.997(N)-446.009(O)-61.997(F)]TJ /T1_0 7.97 Tf 54.353 0 Td (T
+H)-62(E)-61(O)-62(R)-62(E)-61(T)-62(I)-62(C)-60.993(A)-62.013(L)]TJ /T1_0 7.97 Tf 46.408 0 Td (E
+S)-62(T)-61(I)-62(M)-62(A)49(T)-61(I)-62(O)-62(N)]TJ /T1_0 7.97 Tf 40.351 0 Td (B
+E)-61(T)-62(W)-62(E)-62(E)-61(N)-447.001(T)-60.993(H)-62.013(E)]TJ /T1_0 7.97 Tf 47.044 0 Td (P
+R)-21.999(O)-61(P)-61.997(O)-61.997(S)-61.009(E)-61.997(D)]TJ /T1_0 7.97 Tf 33.999 0 Td (A
+R)-62(C)-62(H)-61(I)-62(T)-62(E)-60.993(C)-62.013(T)-60.993(U)-62(R)-61.997(E)-446.009(A)-61.997(N)-61.997(D)]TJ /T1_0 7.97 Tf 68.149 0 Td (E
+X)-62(I)-62(S)-61(T)-62(I)-62(N)-61.997(G)]TJ /T1_0 7.97 Tf 30.707 0 Td (A
+R)-62(C)-62(H)-61(I)-62(T)-62(E)-60.993(C)-62.013(T)-60.993(U)-62(R)-61.997(E)-61.009(S)-446.997(I)-61.997(N)]TJ /T1_0 7.97 Tf 64.611 0 Td (H
+A)-62(R)-62(D)-31(W)59(A)-62(R)-61.997(E)]TJ /T1_0 7.97 Tf 36.478 0 Td (R
+E)-62(S)-61(O)-62(U)-62(R)-61(C)-62(E)-61(S)]TJ -360.586 -8.966 Td [(A)-62(N)-61(D)]TJ /T1_0 7.97 Tf 16.984 0 Td (T
+I)-62(M)-62(E)]TJ /T1_0 7.97 Tf 14.864 0 Td (C
+O)-62(M)-62(P)-62(L)-60.993(E)-62.013(X)-60.993(I)-62(T)-61.997(Y)]TJ /T1_0 7.97 Tf 42.369 0 Td (\(
+F)-62(O)-61(R)-375(T)-61(H)-62(E)]TJ /T1_0 7.97 Tf 31.139 0 Td [(9)-49.999(/)-49.999(7)-299.997(2)-49.999(-)-50.012(D)-299.997(D)-20(W)-49.999(T)]TJ /T1_0 6.376 Tf 50.052 0 Td [(O)-62(F)-374(T)-61(H)-62(E)]TJ /T1_0 7.97 Tf 26.492 0 Td [(5)-49.999(1)-49.999(2)]TJ /T1_1 7.97 Tf 14.944 0 Td (\002
+5)-49.999(1)-49.999(2)-299.997(S)]TJ /T1_0 6.376 Tf 19.973 0 Td [(I)-62(Z)-61(E)]TJ /T1_0 7.97 Tf 13.086 0 Td (I
+M)-62(A)-21.999(G)-62(E)]TJ /T1_0 7.97 Tf 20.092 0 Td (\)
+T)93(ABLE)-350(XI)]TJ -144.044 -11.956 Td (S
+Y)-62(N)-61(T)-62(H)-62(E)-61(S)-62(I)-62(S)]TJ /T1_0 7.97 Tf 35.953 0 Td (R
+E)-62(S)-61(U)-62(L)30(T)-61(S)-374(O)-62(F)-374(T)-62(H)-61(E)]TJ /T1_0 7.97 Tf 53.638 0 Td (P
+R)-21.999(O)-61(P)-61.997(O)-61.997(S)-61.009(E)-61.997(D)-374(A)-62(N)-61(D)]TJ /T1_0 7.97 Tf 50.522 0 Td (E
+X)-62(I)-62(S)-61(T)-62(I)-62(N)-60.993(G)]TJ /T1_0 7.97 Tf 30.246 0 Td [(2)-49.999(-)-49.999(D)-299.997(D)-20(W)-49.999(T)-300.009(S)]TJ /T1_0 6.376 Tf 41.508 0 Td [(T)-62(R)-21(U)-62(C)-61.997(T)-61.009(U)-61.997(R)-61.997(E)]TJ /T1_0 7.97 Tf 38.535 0 Td (W
+H)-62(E)-61(N)]TJ /T1_2 7.97 Tf 16.618 0 Td (N
+D
+512
+total)-515(computation)-514(time)-515(is)-514(signi\002cantly)-514.996(less)-514.002(than)-515.006(them,)-513.992(and)]TJ 0 -11.956 TD [(these)-364(four)-364(architectures)-362.998(do)-364.001(not)-364(apply)-364(to)-364(multile)25.004(v)14.996(el)-362.998(2-D)-364.001(D)30(WT)]TJ 0 -11.955 TD [(architectures,)-252(which)-251(can)-252(cause)-250.999(problems)-252.002(such)-250.999(as)-252.002(rate)-250.999(mismatch)]TJ T* [(and)-377(lo)25.001(w)-377(hardw)9.997(are)-375.996(utilization.)-377(This)-377(adv)24.993(antage)-377(stems)-375.996(from)-377(the)]TJ T* [(absence)-233(of)-232(multipliers)-233(in)-233(our)-231.998(proposed)-233.001(architecture.)-233(As)-232(a)-233(result,)]TJ T* [(both)-419(single-le)25.001(v)15(el)-420.001(and)-419(multile)25.001(v)15(el)-419(2-D)-419(D)30(WT)-420.001(can)-419(achie)25.001(v)15(e)-419(high)]TJ T* (throughput.
+In)-353(VLSI)-353(design,)-353(throughput)-353(is)-353(a)-351.996(crucial)-353(concept)-353(that)-353(quan-)]TJ -9.963 -11.955 Td [(ti\002es)-428(the)-429(amount)-428(of)-429(data)-428(processed)-428(or)-429(operations)-428(performed)]TJ T* [(by)-343(a)-344(system)-343.003(or)-343.003(circuit)-343.997(within)-343.003(a)-342.993(gi)24.993(v)15.006(en)-344.007(time)-342.993(frame.)-343.003(It)-344(serv)14.996(es)-342.993(as)]TJ T* [(a)-390(performance)-389(metric)-389.999(for)-389.005(e)25.004(v)25.004(aluating)-390.009(and)-389.999(comparing)-388.995(dif)24.993(ferent)]TJ T* [(circuit)-270(designs)-270(and)-271(system)-270(architectures.)-270(Throughput)-270(measures)]TJ 0 -11.956 TD [(the)-404(processing)-403(po)25.001(wer)-404(of)-404(a)-402.997(system)-404.001(and)-404.001(is)-404.001(t)1.004(y)-1.004(pi)1.004(cally)-404.001(e)14.996(xpressed)]TJ 263.014 143.462 Td [(as)-472(data)-473(v)20(olume/operations)-472(per)-472.999(second.)-472(A)-473(higher)-472(throughput)]TJ 0 -11.955 TD [(indicates)-525(superior)-525(performance,)-525.003(as)-524.993(it)-525.003(signi\002es)-524.993(the)-525.003(system')54.996(s)]TJ T* [(ability)-455(to)-455(process)-453.998(more)-455.002(data)-455.002(or)-455.002(perform)-455.002(more)-453.998(operations)-455.002(in)]TJ T* [(a)-370(gi)25.001(v)14.996(en)-369.994(time)-369(period.)-370.004(The)-370.004(proposed)-369.994(architecture)-370.004(in)-369(this)-369.994(article)]TJ T* (utilizes
+T
+a
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+DAIetal.:AREA-EFFICIENTVLSIARCHITECTUREFORHIGH-THROUGHPUTCOMPUTATIONOFTHE2-DDWT1303
+libraryundertypicaloperatingconditions.Thesimulation
+resultsandcomparisonswithexistingarchitecturesarepro-
+videdinTable
+XI
+Boththearea\226delayproduct\(ADP\andenergyperimage
+\(EPI\arewidelyusedcomprehensivemetricsforevaluating
+circuitperformance.TheADPconsidersboththecircuitarea
+andtheprocessingtime,whiletheenergyconsumedbythe
+circuittoprocessanimageofsize
+isreferredtoasEPI.
+TheformulaeforADPandEPIareshowninTable
+,where
+ACTstandsforaveragecomputationtime,whichreferstothe
+numberofclockcyclesrequiredtoprocessasingleimage,and
+DATrepresentsthedataarrivaltimeindigitalcircuits
+.BasedonthecircuitsynthesisresultsprovidedinTable
+undertheconditionsof
+1and
+,the
+proposedarchitecture,althoughnotadvantageousinthearea
+comparedtoconvolutionarchitectures
+,[4],[5],achieves
+atleasta96.78%reductionintheADPandatleasta96.91%
+reductioninEPI.Inthecaseof
+1and
+whiletheproposedarchitectureshowsonlyaminoradvantage
+witha1.87%reductionintheADPanda14.35%savings
+incomputationtimecomparedtootherexistingarchitectures,
+itdemonstratesasigni\002cantimprovementinthe
+3and
+scenario,yieldingatleasta77.16%reduction
+incomputationtimeandatleasta25.41%reductioninthe
+ADPcomparedtoexisting
+3architectures.Moreover,
+comparedtoexisting
+2architectures,itachievesatleast
+a35.54%savingsincomputationtimeandatleasta27.87%
+reductionintheADPatahigherlevel.
+V.C
+ONCLUSION
+Thisarticleproposesanef\002cientmultichannelparallelcir-
+cuitstructuresuitableforbothsingle-levelandmultilevel
+DWTcomputation,resultinginacircuitHUEapproaching
+100%.Themainconceptscanbesummarizedintotwokey
+points.First,bytransformingtheDWT\003ippingformula,the
+requiredbit-widthisreducedwithoutalteringtheRAMdepth
+neededforintermediatevariables.Second,eachmultiplication
+operationisdecomposedintothreeadditionoperations,aiming
+tominimizearithmeticcomplexityandthelevelsofaddition
+operations.Thedesignedcircuitarchitectureisthoroughly
+analyzed,consideringboththeoreticalresourceconsumption
+andthehardwareimplementationattheFPGAlevel.Exten-
+sivesimulationsareperformedusingtheSynopsystoolto
+evaluatethecircuit'sperformance.Theobtainedresultsare
+furthersubjectedtoqualityanalysisbyreconstructingthe
+imagethroughtheIDWTprocess.Theresultsillustratethe
+superiorperformanceoftheproposedarchitecturecompared
+toexistingarchitectures,achievinghigh-qualityreconstruction
+oftheoriginal8-bitimage,reducingcircuitresourceconsump-
+tion,andprovidinganewstrategyforresourcesavings.The
+architecturedemonstratesahighthroughputofnearly2
+reducesthetotalcomputationtimefor2-DDWToftheimage,
+andminimizescircuitareaandresource.
+EFERENCES
+[1]S.G.Mallat,\223Atheoryformultiresolutionsignaldecomposition:
+Thewaveletrepresentation,\224
+IEEETrans.PatternAnal.Mach.Intell.
+vol.11,no.7,pp.674\226693,Jul.1989.
+[2]A.ChakrabortyandA.Banerjee,\223Areaandmemoryef\002cienttunable
+VLSIimplementationofDWT\002ltersforimagedecompositionusing
+distributedarithmetic,\224
+Int.J.Electron.
+,vol.107,no.12,pp.1913\2261939,
+Dec.2020.
+[3]M.Tausif,A.Jain,E.Khan,andM.Hasan,\223Memory-ef\002cientarchi-
+tectureforFrWF-basedDWTofhigh-resolutionimagesforIoMT
+applications,\224
+MultimediaToolsAppl.
+,vol.80,no.7,pp.11177\22611199,
+Mar.2021.
+[4]M.Tausif,A.Jain,E.Khan,andM.Hasan,\223Lowmemoryarchitectures
+offractionalwavelet\002lterforlow-costvisualsensorsandwearable
+devices,\224
+IEEESensorsJ.
+,vol.20,no.13,pp.6863\2266871,Jul.2020.
+[5]A.George,\223Hardware-ef\002cientDWTarchitectureforimageprocess-
+inginvisualsensorsnetworks,\224
+IEEESensorsJ.
+,vol.23,no.5,
+pp.5382\2265390,Mar.2023.
+[6]M.A.M.BasiriandP.Bharadwaja,\223Ef\002cientFPGAimplementations
+ofliftingbasedDWTusingpartialrecon\002guration,\224in
+Proc.36thInt.
+Conf.VLSIDesign22ndInt.Conf.EmbeddedSyst.\(VLSID\
+,Hyderabad,
+India,Jan.2023,pp.319\226324.
+[7]M.A.M.Basiri,\223Ef\002cientVLSIarchitectureof3Ddiscretetransfor-
+mation,\224
+Integr.VLSIJ.
+,vol.82,pp.136\226146,Jan.2022.
+[8]J.Jana,R.S.Chowdhury,S.Tripathi,andJ.Bhaumik,\223FPGAimple-
+mentationofcompactandlow-powermultiplierlessarchitecturesfor
+DWTandIDWT,\224
+J.Real-TimeImageProcess.
+,vol.21,no.1,p.19,
+Feb.2024.
+[9]A.ChoubeyandB.K.Mohanty,\223Noveldata-accessschemeandef\002cient
+parallelarchitectureformulti-levellifting2-DDWT,\224
+Circuits,Syst.,
+SignalProcess.
+,vol.37,no.10,pp.4482\2264503,Oct.2018.
+[10]B.K.Mohanty,\223Approximatelifting2-DDWThardwaredesignfor
+imageencoderofwirelessvisualsensors,\224
+IEEESensorsJ.
+,vol.23,
+no.7,pp.7868\2267878,Apr.2023.
+[11]W.Zhang,C.Wu,P.Zhang,andY.Liu,\223Aninternalfoldedhardware-
+ef\002cientarchitectureforlifting-basedmulti-level2-D9/7DWT,\224
+,vol.9,no.21,p.4635,Oct.2019.
+[12]Q.Li,W.Zhang,Z.Wu,Y.Dai,andY.Liu,\223Anef\002cientmulti-
+level2DDWTarchitectureforparalleltileblockprocessingwith
+integratedquantizationmodules,\224
+Electronics
+,vol.13,no.23,p.4668,
+Nov.2024.
+[13]C.-T.Huang,P.-C.Tseng,andL.-G.Chen,\223Flippingstructure:An
+ef\002cientVLSIarchitectureforlifting-baseddiscretewavelettransform,\224
+IEEETrans.SignalProcess.
+,vol.52,no.4,pp.1080\2261089,Apr.2004.
+[14]N.H.E.WesteandD.Harris,
+CMOSVLSIDesign:ACircuitsand
+SystemsPerspective
+.Boston,MA,USA:Addison-Wesley,2005.
+[15]C.Chakrabarti,\223ADWT-basedencoderarchitectureforsymmetrically
+extendedimages,\224in
+Proc.IEEEInt.Symp.CircuitsSyst.VLSI
+,vol.4,
+Orlando,FL,USA,Jun.1999,pp.123\226126.
+[16]H.Liao,M.Kr.Mandal,andB.F.Cockburn,\223Ef\002cientarchitectures
+for1-Dand2-Dlifting-basedwavelettransforms,\224
+IEEETrans.Signal
+Process.
+,vol.52,no.5,pp.1315\2261326,May2004.
+[17]N.N.Nagornov,M.V.Bergerman,D.V.Minenkov,andD.I.Kaplun,
+\223ComparativeanalysisofvariousmethodstocircuitdesignforDWT
+withCDF9/7wavelet,\224in
+Proc.11thMedit.Conf.EmbeddedComput.
+,Budva,Montenegro,Jun.2022,pp.1\2264.
+[18]Y.-H.SeoandD.-W.Kim,\223VLSIarchitectureofline-basedlifting
+wavelettransformformotionJPEG2000,\224
+IEEEJ.Solid-StateCircuits
+vol.42,no.2,pp.431\226440,Feb.2007.
+[19]B.K.MohantyandP.K.Meher,\223Memory-ef\002cienthigh-speed
+convolution-basedgenericstructureformultilevel2-DDWT,\224
+Trans.CircuitsSyst.VideoTechnol.
+,vol.23,no.2,pp.353\226363,
+Feb.2013.
+[20]N.D.Zervas,G.P.Anagnostopoulos,V.Spiliotopoulos,
+Y.Andreopoulos,andC.E.Goutis,\223Evaluationofdesignalternatives
+forthe2-D-discretewavelettransform,\224
+IEEETrans.CircuitsSyst.
+VideoTechnol.
+,vol.11,no.12,pp.1246\2261262,Dec.2001.
+D)40(AI)-350(et)-350(al.:)-350(AREA-EFFICIENT)-350(VLSI)-350(ARCHITECTURE)-350(FOR)-350(HIGH-THR)40(OUGHPUT)-350(COMPUT)92.999(A)111.001(TION)-350(OF)-350(THE)-350(2-D)-350(D)29.999(WT)-20307(1303)]TJ /T1_0 9.963 Tf 0 -29.888 TD [(library)-594(under)-594(typical)-594.002(operating)-592.998(conditions.)-594.002(The)-594(simulation)]TJ 0 -11.956 TD [(results)-452(and)-452(comparisons)-452(with)-452(e)15.006(xisting)-452(architectures)-452(are)-452(pro-)]TJ 0 -11.955 TD [(vided)-350(in)-350(T)80(able)]TJ 0 0 1 rg [-350(XI)]TJ 0 g (.
+Both)-389(the)-389(area\226delay)-389(product)-389.999(\(ADP\))-389.005(and)-388.995(ener)17.997(gy)-389(per)-389(image)]TJ -9.963 -11.955 Td [(\(EPI\))-431(are)-431(widely)-431(used)-432(comprehensi)25.004(v)14.996(e)-431(metrics)-431(for)-431(e)25.001(v)25.004(aluating)]TJ T* [(circuit)-349(performance.)-349(The)-348.001(ADP)-348.995(considers)-349.005(both)-348.995(the)-348.001(circuit)-349.005(area)]TJ T* [(and)-423(the)-423(processing)-422(time,)-423(while)-423(the)-423(ener)18(gy)-423(consumed)-422(by)-423(the)]TJ 0 -11.956 TD [(circuit)-244(to)-244(process)-244.003(an)-242.999(image)-244(of)-244(size)]TJ /T1_1 9.963 Tf 138.311 0 Td (N
+\002
+N
+is)-244(referred)-244(to)-244.003(as)-242.999(EPI.)]TJ -169.69 -11.955 Td [(The)-309(formulae)-308(for)-309(ADP)-309.006(and)-307.992(EPI)-309.006(are)-308.996(sho)24.993(wn)-307.992(in)-309.006(T)79.999(able)]TJ 0 0 1 rg 210.639 0 Td (XI
+,)-308.996(where)]TJ -210.639 -11.955 Td [(A)40(CT)-306.004(stands)-305.994(for)-305.001(a)19.995(v)15.006(erage)-306.004(computation)-305.994(time,)-306.004(which)-305.994(refers)-305.001(to)-306.004(the)]TJ 0 -11.955 TD [(number)-258.005(of)-257.995(clock)-258.999(c)14.996(ycles)-257.995(required)-258.005(to)-257.995(process)-258.999(a)-258.005(single)-258.005(image,)-257.995(and)]TJ T* [(D)40(A)110.995(T)-424.999(represents)-423.996(the)-424.999(data)-424.999(arri)25.004(v)24.993(al)-423.996(time)-424.999(in)-424.999(digital)-424.006(circuits)]TJ 0 0 1 rg 231.969 0 Td ([19]
+.
+Based)-431.002(on)-431.996(the)-431.002(circuit)-431.002(synthesis)-431.002(results)-431.002(pro)15.006(vided)-432.006(in)-430.992(T)79.999(able)]TJ 0 0 1 rg 238.056 0 Td (XI
+,
+under)-517.997(the)-519.001(conditions)-517.997(of)]TJ /T1_1 9.963 Tf 106.262 0 Td (J
+D
+1)-517.997(and)]TJ /T1_1 9.963 Tf 30.202 0 Td (S
+D
+1
+.
+P
+D
+2
+/
+,)-517.997(the)]TJ -222.533 -11.955 Td [(proposed)-386.004(architecture,)-385.994(although)-387.007(not)-385.994(adv)24.993(antageous)-385.994(in)-386.004(the)-385.994(area)]TJ T* [(compared)-429.004(to)-428.994(con)40(v)19.995(olution)-428.001(architectures)]TJ 0 0 1 rg 162.022 0 Td ([3]
+,
+[4]
+,
+[5]
+,)-429.004(achie)25.004(v)15.006(es)]TJ -198.774 -11.955 Td [(at)-317.999(least)-317.999(a)-317.999(96.78%)-317.999(reduction)-317.999(in)-317.999(the)-317.999(ADP)-317.006(and)-317.999(at)-317.999(least)-317.999(a)-317.999(96.91%)]TJ T* [(reduction)-383.002(in)-381.999(EPI.)-383.002(In)-381.999(the)-383.002(case)-381.999(of)]TJ /T1_1 9.963 Tf 136.346 0 Td (J
+D
+1)-383.002(and)]TJ /T1_1 9.963 Tf 27.498 0 Td (S
+D
+8
+.
+P
+D
+16
+/
+,
+while)-282.005(the)-281.995(proposed)-282.005(architecture)-281.995(sho)24.993(ws)-280.991(only)-282.005(a)-282.005(minor)-281.995(adv)25.004(antage)]TJ T* [(with)-466.997(a)-466.003(1.87%)-466.997(reduction)-467.007(in)-466.997(the)-466.003(ADP)-466.997(and)-467.007(a)-465.993(14.35%)-467.007(sa)20.005(vings)]TJ T* [(in)-337(computation)-337(ti)1.004(me)-337(compared)-337(to)-337(other)-336.007(e)15.006(xisting)-337(architectures,)]TJ T* [(it)-410.997(demonstrates)-411.007(a)-410.997(signi\002cant)-412.001(impro)15.006(v)14.996(ement)-410.997(in)-411.007(the)]TJ /T1_1 9.963 Tf 206.415 0 Td (J
+D
+3)-410.997(and)]TJ /T1_1 9.963 Tf -227.087 -11.955 Td (S
+D
+8
+.
+P
+D
+16
+/
+scenario,)-311.997(yielding)-313.001(at)-312.007(least)-313.001(a)-311.997(77.16%)-313.001(reduction)]TJ -65.819 -11.955 Td [(in)-434.003(computation)-433.993(time)-434.003(and)-434.003(at)-434.997(least)-434.003(a)-433.993(25.41%)-434.003(reduction)-434.003(in)-434.003(the)]TJ 0 -11.956 TD [(ADP)-479.001(compared)-479.001(to)-479.001(e)15.006(xisting)]TJ /T1_1 9.963 Tf 118.384 0 Td (J
+D
+3)-479.001(architectures.)-479.001(Moreo)15.006(v)14.996(er)40(,)]TJ -142.068 -11.955 Td [(compared)-364.001(to)-362.998(e)14.996(xisting)]TJ /T1_1 9.963 Tf 90.243 0 Td (J
+D
+2)-364.001(architectures,)-362.998(it)-364.001(achie)25.004(v)14.996(es)-364.001(at)-364.001(least)]TJ -109.674 -11.955 Td [(a)-361(35.54%)-361(sa)19.995(vings)-360.99(in)-361(computation)-362.004(time)-361(and)-361(at)-361(least)-361(a)-361(27.87%)]TJ 0 -11.955 TD [(reduction)-349.999(in)-349.999(the)-349.999(ADP)-349.999(at)-350.009(a)-349.999(higher)-349.999(le)25.004(v)14.996(el.)]TJ 89.784 -25.405 Td [(V)78.995(.)-549.997(C)]TJ /T1_0 7.97 Tf 21.519 0 Td [(O)-62.007(N)-61.994(C)-61.003(L)-61.994(U)-61.003(S)-61.994(I)-62.007(O)-61.994(N)]TJ /T1_0 9.963 Tf -101.34 -15.093 Td [(This)-369(article)-369(proposes)-369(an)-369(ef)25.004(\002cient)-369(multichannel)-369(parallel)-369(cir)19.995(-)]TJ -9.963 -11.955 Td [(cuit)-579.999(structure)-579.999(suitable)-579.999(for)-579.999(both)-579.999(single-le)24.993(v)15.006(el)-580.009(and)-579.999(multile)25.004(v)14.996(el)]TJ T* [(D)30.002(WT)-490.003(computation,)-488.999(resulting)-490.003(in)-490.003(a)-489.993(circuit)-490.003(HUE)-488.999(approaching)]TJ 0 -11.956 TD [(100%.)-431.002(The)-431.002(main)-430.992(concepts)-431.002(can)-431.002(be)-429.998(summarized)-431.002(into)-431.002(tw)9.997(o)-430.992(k)9.997(e)14.996(y)]TJ 0 -11.955 TD [(points.)-380.001(First,)-378.997(by)-380.001(transforming)-378.997(the)-380.001(D)30.002(WT)-379.007(\003ipping)-380.001(formula,)-378.997(the)]TJ T* [(required)-316.996(bit-width)-317.006(is)-316.996(reduced)-317.006(without)-316.996(altering)-317.006(the)-316.996(RAM)-317.006(depth)]TJ T* [(needed)-287.997(for)-289.001(intermediate)-288.007(v)25.004(ariables.)-287.997(Second,)-289.001(each)-287.997(multiplication)]TJ T* [(operation)-247.004(is)-246.994(decomposed)-247.997(into)-247.004(three)-247.004(addition)-246.994(operations,)-247.004(aiming)]TJ 0 -11.956 TD [(to)-378.997(minimize)-380.001(arithmetic)-378.997(comple)14.996(xity)-378.997(and)-379.007(the)-379.991(le)24.993(v)15.006(els)-379.007(of)-378.997(addition)]TJ 0 -11.955 TD [(operations.)-557.003(The)-556.993(designed)-558.007(circuit)-556.993(architecture)-557.003(is)-557.003(thoroughly)]TJ T* [(analyzed,)-434.997(considering)-436.001(both)-435.007(theoretical)-436.001(resource)-434.997(consumption)]TJ T* [(and)-402.997(the)-404.001(hardw)9.997(are)-402.997(implementation)-403.007(at)-402.997(the)-404.001(FPGA)-402.997(le)25.004(v)14.996(el.)-402.997(Exten-)]TJ T* [(si)25.004(v)14.996(e)-509.004(simulations)-509.997(are)-509.004(performed)-508.994(using)-509.004(the)-509.997(Synopsys)-509.004(tool)-508.994(to)]TJ T* [(e)25.004(v)24.993(aluate)-476.994(the)-477.004(circuit')55.006(s)-478.008(pe)1.004(rformance.)-477.998(The)-477.004(obtained)-477.004(results)-476.994(are)]TJ 0 -11.956 TD [(further)-568.998(subjected)-568.004(to)-568.998(quality)-568.998(analysis)-568.998(by)-568.004(reconstructing)-568.998(the)]TJ 0 -11.955 TD [(image)-463.002(through)-463.995(the)-463.002(ID)30.002(WT)-463.002(process.)-463.002(The)-464.005(results)-462.992(illustrate)-463.002(the)]TJ T* [(superior)-413.998(performance)-415.002(of)-413.998(the)-413.998(proposed)-415.002(architecture)-413.998(compared)]TJ T* [(to)-287.997(e)14.996(xisting)-287.003(architectures,)-287.997(achie)25.004(ving)-288.007(high-quality)-286.993(reconstruction)]TJ T* [(of)-258.005(the)-258.999(original)-257.995(8-bit)-258.005(image,)-257.995(reducing)-258.999(circuit)-258.005(resource)-257.995(consump-)]TJ T* [(tion,)-389.005(and)-388.995(pro)14.996(viding)-388.995(a)-389.999(ne)24.993(w)-388.995(strate)14.996(gy)-388.995(for)-389.005(resource)-388.995(sa)19.995(vings.)-388.995(The)]TJ 0 -11.956 TD [(architecture)-353(demonstrates)-353(a)-354.004(high)-353(throughput)-353(of)-353(nearly)-353.994(2)]TJ /T1_1 9.963 Tf 228.777 0 Td (S
+=
+T
+a
+,
+reduces)-265.001(the)-265.001(total)-265.001(computation)-265.001(time)-265.995(for)-265.001(2-D)-265.001(D)30.002(WT)-265.001(of)-265.001(the)-265.001(image,)]TJ 0 -11.955 TD [(and)-349.999(minimizes)-349.999(circuit)-349.999(area)-349.999(and)-350.009(resource.)]TJ 360.648 626.301 Td (R
+E)-62.007(F)-60.991(E)-62.007(R)-60.991(E)-62.007(N)-61.003(C)-61.994(E)-62.007(S)]TJ -100.792 -14.794 Td [([1])-624.999(S.)-637.006(G.)-636.994(Mallat,)-637.006(\223)80.012(A)-636.003(theory)-637.006(for)-636.994(multiresolution)-637.006(signal)-636.994(decomposition:)]TJ 14.274 -8.967 Td [(The)-429.995(w)10(a)20(v)14.994(elet)-429.995(representation,)69.999(\224)]TJ /T1_1 7.97 Tf 97.222 0 Td [(IEEE)-429.995(T)54.993(r)15.006(ans.)-429.004(P)79.999(attern)-429.995(Anal.)-430.008(Mac)15.006(h.)-430.008(Intell.)]TJ /T1_0 7.97 Tf (,
+v)20(ol.)-349.996(11,)-350.008(no.)-349.996(7,)-349.996(pp.)-350.008(674\226693,)-349.996(Jul.)-349.996(1989.)]TJ -14.274 -10.692 Td [([2])-624.999(A.)-415.001(Chakraborty)-416.005(and)-414.989(A.)-415.001(Banerjee,)-416.005(\223)79.999(Area)-415.001(and)-415.001(memory)-415.993(ef)24.993(\002cient)-415.001(tunable)]TJ 14.274 -8.966 Td [(VLSI)-460.998(implementation)-460.007(of)-460.998(D)30(WT)-459.995(\002lters)-460.998(for)-460.998(image)-460.007(decomposition)-460.998(using)]TJ 0 -8.967 TD [(distrib)20(uted)-248.002(arithmetic,)69.999(\224)]TJ /T1_1 7.97 Tf 75.187 0 Td [(Int.)-248.002(J)25.006(.)-249.006(Electr)45.006(on.)]TJ /T1_0 7.97 Tf [(,)-248.002(v)20(ol.)-249.006(107,)-247.99(no.)-248.002(12,)-249.006(pp.)-349.996(1913\2261939,)]TJ -75.187 -8.966 Td [(Dec.)-349.996(2020.)]TJ -14.274 -9.963 Td [([3])-624.999(M.)-410.008(T)80.012(ausif,)-410.008(A.)-408.991(Jain,)-410.008(E.)-409.995(Khan,)-410.008(and)-409.995(M.)-409.995(Has)0.991(an,)-409.995(\223Memory-ef)24.993(\002cient)-409.995(archi-)]TJ 14.274 -8.966 Td [(tecture)-600.006(for)-599.993(FrWF-based)-600.006(D)30(WT)-599.993(of)-600.006(high-resolution)-599.993(images)-600.006(for)-599.993(IoMT)]TJ 0 -8.966 TD [(applications,)69.999(\224)]TJ /T1_1 7.97 Tf 45.997 0 Td [(Multimedia)-313.999(T)91.994(ools)-313.999(Appl.)]TJ /T1_0 7.97 Tf [(,)-313.999(v)20(ol.)-313.999(80,)-313.999(no.)-315.003(7,)-313.999(pp.)-349.996(11177\22611199,)]TJ -45.997 -8.967 Td [(Mar)55.006(.)-350.008(2021.)]TJ -14.274 -9.962 Td [([4])-624.999(M.)-292.004(T)79.999(ausif,)-291(A.)-291.992(Jain,)-292.004(E.)-292.004(Khan,)-291(and)-291.992(M.)-292.004(Hasan,)-292.004(\223Lo)25.006(w)-291(memory)-292.004(architectures)]TJ 14.274 -8.967 Td [(of)-513.005(fractional)-513.997(w)10(a)20(v)15.006(elet)-513.005(\002lter)-513.005(for)-512.993(lo)24.993(w-cost)-512.993(visual)-513.997(sensors)-513.005(and)-513.005(wearable)]TJ T* [(de)24.993(vices,)70.012(\224)]TJ /T1_1 7.97 Tf 31.466 0 Td [(IEEE)-349.996(Sensor)10(s)-350.008(J)25.006(.)]TJ /T1_0 7.97 Tf [(,)-349.996(v)20(ol.)-349.996(20,)-350.008(no.)-349.996(13,)-349.996(pp.)-350.008(6863\2266871,)-349.996(Jul.)-349.996(2020.)]TJ -45.74 -10.692 Td [([5])-624.999(A.)-456.005(Geor)18.005(ge,)-456.005(\223Hardw)10(are-ef)25.006(\002cient)-456.005(D)30(WT)-455.992(architecture)-456.005(for)-456.005(image)-455.992(process-)]TJ 14.274 -8.966 Td [(ing)-600.006(in)-598.989(visual)-600.006(sensors)-600.006(netw)10(orks,)69.999(\224)]TJ /T1_1 7.97 Tf 116.9 0 Td [(IEEE)-599.002(Sensor)10(s)-599.993(J)24.993(.)]TJ /T1_0 7.97 Tf [(,)-599.993(v)20(ol.)-599.002(23,)-600.006(no.)-599.993(5,)]TJ -116.9 -8.967 Td [(pp.)-349.996(5382\2265390,)-350.008(Mar)55.006(.)-349.996(2023.)]TJ -14.274 -10.692 Td [([6])-624.999(M.)-369.996(A.)-370.008(M.)-369.996(Basiri)-370.008(and)-369.996(P)111.002(.)-369.004(Bharadw)10(aja,)-369.996(\223Ef)25.006(\002cient)-370.008(FPGA)-369.996(implementations)]TJ 14.274 -8.966 Td [(of)-389.004(lifting)-388.001(based)-388.992(D)30(WT)-388.001(using)-389.004(partial)-388.001(recon\002guration,)69.999(\224)-388.992(in)]TJ /T1_1 7.97 Tf 184.461 0 Td [(Pr)45.006(oc.)-388.001(36th)-389.004(Int.)]TJ -184.461 -8.966 Td [(Conf)14.994(.)-254.991(VLSI)-256.007(Design)-254.991(22nd)-255.003(Int.)-256.007(Conf)15.006(.)-255.003(Embedded)-255.003(Syst.)-255.995(\(VLSID\))]TJ /T1_0 7.97 Tf [(,)-254.991(Hyderabad,)]TJ 0 -8.967 TD [(India,)-349.996(Jan.)-350.008(2023,)-349.996(pp.)-349.996(319\226324.)]TJ -14.274 -10.691 Td [([7])-624.999(M.)-393.007(A.)-391.99(M.)-393.007(Basiri,)-392.994(\223Ef)24.993(\002cient)-392.994(VLSI)-392.003(architecture)-392.994(of)-393.007(3D)-392.003(discrete)-392.994(transfor)20(-)]TJ 14.274 -8.967 Td [(mation,)69.999(\224)]TJ /T1_1 7.97 Tf 29.904 0 Td [(Inte)40(gr)111.002(.)-350.008(VLSI)-349.996(J)25.006(.)]TJ /T1_0 7.97 Tf [(,)-350.008(v)20(ol.)-349.996(82,)-349.996(pp.)-350.008(136\226146,)-349.996(Jan.)-349.996(2022.)]TJ -44.178 -10.692 Td [([8])-624.999(J.)-370.999(Jana,)-372.003(R.)-370.999(S.)-370.999(Cho)25.006(wdhury)64.993(,)-370.999(S.)-372.003(T)35.006(ripathi,)-370.999(and)-370.999(J.)-372.003(Bhaumik,)-370.999(\223FPGA)-370.999(imple-)]TJ 14.274 -8.966 Td [(mentation)-506.004(of)-505.992(compact)-506.004(and)-506.004(lo)25.006(w-po)24.993(wer)-505.992(multiplierless)-506.004(architectures)-506.004(for)]TJ 0 -8.966 TD [(D)30(WT)-399.995(and)-400.008(ID)30(WT)74.002(,)69.999(\224)]TJ /T1_1 7.97 Tf 63.928 0 Td [(J)24.993(.)-399.995(Real-T)55.006(ime)-400.008(Ima)10(g)10(e)-399.995(Pr)45.006(ocess.)]TJ /T1_0 7.97 Tf [(,)-400.008(v)20(ol.)-399.995(21,)-400.008(no.)-399.995(1,)-399.995(p.)-350.008(19,)]TJ -63.928 -8.967 Td [(Feb)40(.)-349.996(2024.)]TJ -14.274 -9.962 Td [([9])-624.999(A.)-241.001(Choube)14.994(y)-239.997(and)-241.001(B.)-239.997(K.)-241.001(Mohanty)65.006(,)-241.001(\223No)14.994(v)15.006(el)-239.997(data-access)-241.001(scheme)-240.01(and)-240.988(ef)24.993(\002cient)]TJ 14.274 -8.967 Td [(parallel)-453.997(architecture)-453.997(for)-454.01(multi-le)25.006(v)14.994(el)-453.997(lifting)-453.997(2-D)-453.006(D)30(WT)74.002(,)69.999(\224)]TJ /T1_1 7.97 Tf 184.972 0 Td [(Cir)37.001(cuits,)-453.997(Syst.,)]TJ -184.972 -8.966 Td [(Signal)-349.996(Pr)44.993(ocess.)]TJ /T1_0 7.97 Tf [(,)-349.996(v)20(ol.)-350.008(37,)-349.996(no.)-349.996(10,)-350.008(pp.)-349.996(4482\2264503,)-349.996(Oct.)-350.008(2018.)]TJ -18.259 -10.692 Td [([10])-624.999(B.)-460.998(K.)-460.998(Mohanty)64.993(,)-460.998(\223)79.999(Approximate)-460.998(lifting)-460.998(2-D)-460.998(D)30(WT)-460.998(hardw)10(are)-460.998(design)-461.011(for)]TJ 18.259 -8.966 Td [(image)-459.003(encoder)-459.003(of)-458.991(wireless)-459.003(visual)-459.003(sensors,)69.999(\224)]TJ /T1_1 7.97 Tf 146.885 0 Td [(IEEE)-459.003(Sensor)10(s)-458.991(J)24.993(.)]TJ /T1_0 7.97 Tf [(,)-459.003(v)20(ol.)-458.991(23,)]TJ -146.885 -8.967 Td [(no.)-349.996(7,)-350.008(pp.)-349.996(7868\2267878,)-349.996(Apr)54.993(.)-349.996(2023.)]TJ -18.259 -10.692 Td [([11])-624.999(W)91.994(.)-339.996(Zhang,)-339.005(C.)-339.996(W)49.999(u,)-339.996(P)111.002(.)-339.005(Zhang,)-339.996(and)-340.009(Y)129.007(.)-339.005(Liu,)-339.996(\223)79.999(An)-339.996(internal)-339.005(folded)-339.996(hardw)10(are-)]TJ 18.259 -8.966 Td [(ef)24.993(\002cient)-361.991(architecture)-363.007(for)-361.991(lifting-based)-362.003(multi-le)24.993(v)15.006(el)-362.003(2-D)-362.995(9/7)-362.003(D)30(WT)74.002(,)69.999(\224)]TJ /T1_1 7.97 Tf 215.751 0 Td (Appl.
+Sci.
+,)-350.008(v)20.012(ol.)-350.008(9,)-349.996(no.)-350.008(21,)-349.996(p.)-349.996(4635,)-350.008(Oct.)-349.996(2019.)]TJ -18.259 -10.692 Td [([12])-624.999(Q.)-533.996(Li,)-534.009(W)92.006(.)-534.009(Zhang,)-532.993(Z.)-533.996(W)49.999(u,)-534.009(Y)129.007(.)-534.009(Dai,)-533.996(and)-533.996(Y)128.995(.)-533.996(Liu,)-533.005(\223)80.012(An)-534.009(ef)25.006(\002cient)-534.009(multi-)]TJ 18.259 -8.967 Td [(le)24.993(v)15.006(el)-600.006(2D)-598.989(D)30(WT)-599.002(architecture)-600.006(for)-599.993(parallel)-599.002(tile)-600.006(block)-599.993(proces)0.991(sing)-599.993(with)]TJ T* [(inte)14.994(grated)-362.995(quantizat)1.004(ion)-363.007(modules,)69.999(\224)]TJ /T1_1 7.97 Tf 111.809 0 Td [(Electr)45.006(onics)]TJ /T1_0 7.97 Tf [(,)-363.007(v)20(ol.)-361.991(13,)-363.007(no.)-362.003(23,)-362.995(p.)-349.996(4668,)]TJ -111.809 -8.966 Td [(No)14.994(v)65.006(.)-349.996(2024.)]TJ -18.259 -9.963 Td [([13])-624.999(C.-T)74.002(.)-535(Huang,)-535(P)111.002(.-C.)-534.009(Tseng,)-535(and)-535(L.-G.)-535(Chen,)-535(\223Fl)1.004(ipping)-535(structure:)-535(An)]TJ 18.259 -8.966 Td [(ef)24.993(\002cient)-301(VLSI)-300.988(architecture)-301(for)-301(lifting-based)-301(discrete)-301(w)10(a)20(v)14.994(elet)-301(transform,)69.999(\224)]TJ /T1_1 7.97 Tf 0 -8.967 TD [(IEEE)-323.999(T)54.993(r)15.006(ans.)-325.002(Signal)-323.999(Pr)45.006(ocess.)]TJ /T1_0 7.97 Tf [(,)-323.999(v)20(ol.)-324.99(52,)-324.011(no.)-324.99(4,)-324.011(pp.)-349.996(1080\2261089,)-323.999(Apr)55.006(.)-325.002(2004.)]TJ -18.259 -10.692 Td [([14])-624.999(N.)-470.007(H.)-468.991(E.)-470.007(W)79.999(este)-468.991(and)-470.007(D.)-469.995(Harris,)]TJ /T1_1 7.97 Tf 127.261 0 Td [(CMOS)-469.995(VLSI)-469.003(Design:)-470.007(A)-468.991(Cir)37.001(cuits)-470.007(and)]TJ -109.002 -8.966 Td [(Systems)-349.996(P)79.999(er)10(spective)]TJ /T1_0 7.97 Tf [(.)-349.996(Boston,)-350.008(MA,)-349.996(USA:)-349.996(Addison-W)79.999(esle)14.994(y)65.006(,)-350.008(2005.)]TJ -18.259 -10.692 Td [([15])-624.999(C.)-385.002(Chakrabarti,)-386.006(\223)80.012(A)-385.002(D)30(WT)91.994(-based)-385.002(encoder)-385.993(archit)0.991(ecture)-385.993(for)-385.002(symmetrically)]TJ 18.259 -8.966 Td [(e)14.994(xtended)-338.992(images,)69.999(\224)-339.996(in)]TJ /T1_1 7.97 Tf 70.518 0 Td [(Pr)45.006(oc.)-339.005(IEEE)-339.996(Int.)-339.005(Symp.)-339.005(Cir)37.001(cuits)-338.992(Syst.)-340.009(VLSI)]TJ /T1_0 7.97 Tf [(,)-339.005(v)20(ol.)-339.996(4,)]TJ -70.518 -8.967 Td [(Orlando,)-349.996(FL,)-350.008(USA,)-349.996(Jun.)-349.996(1999,)-350.008(pp.)-349.996(123\226126.)]TJ -18.259 -10.691 Td [([16])-624.999(H.)-423.006(Liao,)-421.99(M.)-423.006(Kr)55.006(.)-423.006(Mandal,)-422.994(and)-422.003(B.)-423.006(F)80.012(.)-423.006(Cockb)20(urn,)-422.003(\223Ef)25.006(\002cient)-423.006(architectures)]TJ 18.259 -8.967 Td [(for)-359.005(1-D)-358.992(and)-359.005(2-D)-359.996(lifting-base)0.991(d)-359.996(w)10(a)20(v)15.006(elet)-359.005(transforms,)69.999(\224)]TJ /T1_1 7.97 Tf 169.403 0 Td [(IEEE)-359.005(T)55.006(r)14.994(ans.)-358.992(Signal)]TJ -169.403 -8.966 Td [(Pr)45.006(ocess.)]TJ /T1_0 7.97 Tf [(,)-349.996(v)20(ol.)-349.996(52,)-350.008(no.)-349.996(5,)-349.996(pp.)-350.008(1315\2261326,)-349.996(May)-349.996(2004.)]TJ -18.259 -10.692 Td [([17])-624.999(N.)-346.997(N.)-346.006(Nagorno)15.006(v)64.993(,)-346.997(M.)-346.997(V)128.995(.)-345.993(Ber)17.992(german,)-346.997(D.)-346.997(V)128.995(.)-345.993(Minenk)10(o)14.994(v)65.006(,)-346.997(and)-347.01(D.)-345.993(I.)-346.997(Kaplun,)]TJ 18.259 -8.966 Td [(\223Comparati)24.993(v)15.006(e)-435.001(analysis)-436.005(of)-434.989(v)24.993(arious)-436.005(methods)-434.989(to)-436.005(circuit)-435.001(design)-436.005(for)-434.989(D)30(WT)]TJ T* [(with)-341(CDF)-342.004(9/7)-341(w)10(a)20(v)15.006(elet,)69.999(\224)-341(in)]TJ /T1_1 7.97 Tf 89.062 0 Td [(Pr)45.006(oc.)-341.012(11th)-341.991(Medit.)-341(Conf)14.994(.)-341(Embedded)-341.991(Comput.)]TJ -89.062 -8.966 Td (\(MECO\)
+,)-349.996(Budv)25.006(a,)-350.008(Montene)15.006(gro,)-349.996(Jun.)-350.008(2022,)-349.996(pp.)-349.996(1\2264.)]TJ -18.259 -10.692 Td [([18])-624.999(Y)128.995(.-H.)-545(Seo)-545.991(and)-545(D.-W)91.994(.)-545(Kim,)-546.004(\223VLSI)-545(architecture)-545(of)-545.991(line-based)-545(lifting)]TJ 18.259 -8.966 Td [(w)10(a)20(v)14.994(elet)-336.997(transform)-336.997(for)-335.994(motion)-337.01(JPEG2000,)69.999(\224)]TJ /T1_1 7.97 Tf 139.786 0 Td [(IEEE)-336.997(J)24.993(.)-336.997(Solid-State)-335.994(Cir)36.988(cuits)]TJ /T1_0 7.97 Tf (,
+v)20(ol.)-349.996(42,)-350.008(no.)-349.996(2,)-349.996(pp.)-350.008(431\226440,)-349.996(Feb)40(.)-349.996(2007.)]TJ -18.259 -10.691 Td [([19])-624.999(B.)-740.004(K.)-739(Mohanty)-739.991(and)-740.004(P)111.002(.)-739(K.)-740.004(Meher)40(,)-739(\223Memory-ef)25.006(\002cient)-740.004(high-speed)]TJ 18.259 -8.967 Td [(con)40(v)20(olution-based)-533.996(generic)-534.009(structure)-535(for)-533.996(multile)25.006(v)14.994(el)-533.996(2-D)-533.996(D)30(WT)73.989(,)70.012(\224)]TJ /T1_1 7.97 Tf 215.536 0 Td (IEEE
+Authorized licensed use limited to: Vasavi College of Engineering. Downloaded on July 03,2026 at 10:03:55 UTC from IEEE Xplore.  Restrictions apply. 
+  &!]q7G~vgVdjtj@}vQ>O:;J2"G9h6m8H&& !x^5 $1'GT1" &   !&"h7 MMMM\&M[[[[Z[   &mT%KTI8H'J &&&&&&&   ;"5+7	M\\7 &&M\MMMM\M\\MMM9",Y]%ST<GUdgJ&    & &KG< && LJ M\\\MMMM\ZZM\\Z&\Z[[\   M]mT1x,ooq.ye6xt¬C­v9		 & 	&& 2W-p &M&M& &M&&&MM*:((I		 M     I_kk^:=#V/02:fI!MM %8JH]+*IK®¯°FJ	G±¦R"	LNh<		1aº­·h]+T9J9523F-nsz¤laf7K     K!Uh	   GL!<;Nbd0N"GK5N,N3P_¤ROwOWg2m]z`gfJL]x,FqW1,@k^g#Nf4J!	10/fS & 8hh6!N`cY& &&&8 >47G	Lpx65%G' %<9w(*H	7yUTG3I!!JH:FF=T!&&  J1L!	TeX2V³»=F394zpI*4;,A0h111=5*S	eFS <<S(7!%N78L && 8I`t0%xµÁ¢k_cpexYxN5IJ*<L!8H%]-v§-H'4353:7 &&&	 	LGfT  Kx:"i?vaP1K'z@Y9*x; ]5L  N^:J$-+!{p58](6L]r­ªiN	oU3H5"5	G+NY1$"(f="Nh";9*%YUxXf33(f((ILH3=YnEv`>NK'vW9!&&&&9;G			S%!JL	mFN3",wh:'<&]:  NUfJTI78<G%!L  &&&&m% &&&&&  	S*<*mt«kEB¢²C¨£³£ªR^$(	 8h,*K%]O*KK:46G	&hY1+GL(<%	 -§lkbnrcY%H<!m$$N(mHh,Ksd>XJ1X+;7KLS-go09	<		     &     &    G99T6]5*L<V"]f:3443f$wx8&&'(XXV#PN=4H9K	xK  H/c@_g:#^dxsPY$$1K<'*;]*K	&qgweNwW^|>wm4 6xq`TJ 	<!X55I%39	'{rmSS S9%9GJI7**+HHesd>|2Im  S535HLT3UW"IK977IJ  5ntdd   !6*;7 &  Tqyddjj;TJS87$|bc_tN9JT]];TT;+;6'*;SG?cY7H+TJI'HHH67JH(*]2(6"=V#9J];87433Y{iW;-zzAaO+596]N#7   7L61$epoVOPoj@^6JqdP6wTJS	&G'I1dO9L$dn^,H 66J8GG%<9"W#e"^*IT*5"0O,x:HJ]3m00"U=<<S;fh0Yh3G&&&78*G  &	9:5%;h>µEp	KX>4  <SJL !%9T7I,@§d2<Wkz@H<94+5IXVx+(>RDj~sUq­¬®ºº£¾£­Ë¡c3%S	Jocav(8GSK  c§}p3G<}R>S%2P+9]9!!=#x35(hh:=exXPt²¨Æ¯¯ÊÊ¦¸vcjP79J! **X/1OVUW¾´·«A|e;GY#U1""X4;m:6<npFe:m2e/o^F7<58K;G;  8+JJ8G3=O#XSJ8L+z"KG%S<!L<KKL	8mTIG74w9KpX*;J	$o:922=$1NN$$hehXN>Å#":4"(mh|i_uj>]		7(:22m(xF;	mmm*    	L*,:Hj@u`$J	%xFUx""8L5	  ($JB&86K '"3+211"""=X1E$2f3<G;5]'97*+66'g}dn^VF(]"!!X"+'S   LK8J9HT8LL<<G+/E¬¡¨ÅD]<<KSfN9GJH+4](2H!	X"µ^ =mGf`}}uNWFSS3(6J;Oq(%G%%G88Usu2*6],/$h=+S<Kxx2P1F>qNSjlR~--³¦§xN13SLKKGI:1x	<GK}«i7	L8<!LLG*lCQ=Gh.d./e=2I!K,VgF0:V0f0^wX4]'<	Lp³ç³kÈ±ÓÉÇ°_f,nx]SLG8GLH=NN;	!]0-yQsoUi_/6:uOG8:_W¬³Ë¥°¯´´±¨²®]Gw@@iij:%<µ¹@VyD¢Ê»Ë´È¡oHS=$.o5<f?bt||.W,$/,o^P{W{_ac>L<2YY48	',w]	$1% !]X2123+JnOP³Ë´¥¯±ÆÅªi=SNwe:e9HtRkz³Ø	8JhN=9	  9°_K!!	I96i|P2-z¬¸Á²º²§¢»ñÛûÙîû½Æ²ÒÕ¥«¤m+ <f-d.O3%L8<<7L7qkka7b@{0:<JW·Ry#*		!GIffI<3j.-sQ_";/~ElÅ~7L,0(7<L6=6SI62$"('+<ittQW* 	Tq|~ÈâÔéÝöëôóÖÔj847Ho~E_tEI9*8GG*NP7dk{f6](7J8%7w_¤Å«n$2]]4S(3+6;;*6'6TT6+;]6HITI9SL  Tr@A+=(+IHT*]+]]5;***6*66HII9<    WEµEq,*<K8L		ou¸«t/HK%GK<<L!S676:+1XmTJJ8<	8h>wm]N>OfIHm1S:_bjo:JNo#(K5I	!%KK26%H9<LNHS;WÁ´².^fK	Hho1K9S  *_jH80O2+*%	7L4Fo:4;6;5(XYFF,,/VV²RT'+'T'9h>_}J  J5+J:qpY5TI6UFowYP"VwTWJ%4wgFwpopxewppe/c3%6gdnX<  &        5eK5-i«£°OJGTX^£½¯li3'IH76wEz`njz?q3;H9    &     GU_§zVxXLL#oYPP,Ohh20P>{-#d~²±Á¡C¶¢¸k;<	^P6L]T	HhhYxYPe$f3:hN"X7X((f]T3X0wTX3	  !"9   &&&&  +=f5Nk¨¾Èº®®QT85LNX(7	x.P< &&&&&&&     +GFÅ¦ ¡ ÈÆ±°ÆªkyOHLL<L2fmf=XNh$f"2S  !8;fpWVV-q#NXX+2=T  &&&&&&&&&&  & &B¬CBtVN]6I%L%*0>_B¡ÌÍ²-9K]LJ7(X4N0YLSrÈ`:7wº  §n%KSJ79!%ISJK%J<!!8ÐúÛèáëÑÛùãÚùúÜÂÛúâÏÀÎ´³©Æiqwn·¢Å¦C`cyc|$PUeXN$2]H%   &&&&&&&&D®¬l}qhT<fy«¼áõÞôêÀFJ9GKTO:L<J98GJ]1/t®B¦© ©¥»É®½ç ®°¸#x·Á°ûÄËÉC``E3!<	82,,wF,*Tu¼ÙË£´oS!/-d#IS?wNz¨ÅÏêÝÚlÍ¯Á È ®gK8833ff+9'JTmfhYx(677I'T8G9*432"3I7:on|@zisQryQs{bC³Ç us·ÈËÊÈBR§¹Ë½¦a{/NryQQi:S"hh23;7"m'GK%KG4g"8!	!Xs|iQi`ssn|RªËÒÉ¡«Å°¼Ê¶«B @A^^N(/^V.|iv}|q-Y+J9S	S3h$IF~3L%"]e¨ÀëÞÞ×6LW¡¤E*<!!<K%3p/=:xgF0xNfff=21ePFp/,x:+HG 	 			8^di4	    &&     LHGL!IHI82e=;UN6]f+JH68<+3;7GLmdnqVUggVoW>º¥¾°³´¼ÙñûÌ»¢dUcb·bqVWoO$*G-.#x(5677HJ%(:5f:=5*5+*]]+]+*6H]+KLG88KL! &&&  ~PU/w"69I*+6J<!!<9]:224]3SJS!S(+J%<Lq>-|isV#«©ÇËÆ¥É½ÏØ÷ÀÂey^WOFh4<!9421$N=m]H6]7H,e:5T+;J9/r+88K<89T'6;'eÎÑâÏ³>x6L/z¡´¼Óa+7G<J6HGK!<7H7J%		GS8S';6;Tf>eT(w3H¬Å£H!8i®¸®eHG	 !8HIH6T'+;T!	H>b`rbkW.uvtzau¤«µrEnqff!    		L_-Yj~µ¹lban0H!   &&& '$Ph111fm==(;]2X3m2xe254m(==e,PYmH'5:4;4:34TX1"*KWUh$$Nf367H'I']5N2;5mm"=233:5]3553IL8S8		XFOJLK		GS]46IT3:*JS]xpq+8%<G=Y,we/14mkj.os¶¾ÉÒÊ¡Ë£§z`²E®ûòßøÝùk6!8K!8(o||]	  &&&&&&8m53=123N1=mm]4*6*+3:43;*f*52(]6IIT;'<
